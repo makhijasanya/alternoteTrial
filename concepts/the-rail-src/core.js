@@ -103,14 +103,14 @@ const CLIENT_LIMIT = { solo: 50, studio: 150 };
 const planAllows = (f) => biz.plan === 'free_trial' || biz.plan === 'couture' || (PLAN_FEATURES[biz.plan] || []).includes(f);
 const upgradeFor = (f) => ({ whatsapp: 'Studio', reminders: 'Studio', shiprocket: 'Studio', analytics: 'Growth', teamchat: 'Growth', web: 'Growth', customRoles: 'Pro', hideNames: 'Pro', calls: 'Pro' }[f]);
 const lockNote = (f, what) => planAllows(f) ? '' : `<div class="banner soon" role="note">${icon('lock', 16, 2)}<span>${what} ${what.endsWith('s') ? 'are' : 'is'} on the ${upgradeFor(f)} plan and above. <button type="button" class="linkish" data-a="go" data-to="plan">See plans</button></span></div>`;
-const gstOn = (inv) => inv.gstOn ?? !!biz.gstin;
+const gstOn = (inv) => !!inv.gstOn;
 const upiLink = (inv) => `upi://pay?pa=${biz.upi}&pn=${encodeURIComponent(biz.name)}&am=${calc(inv).bal}&tn=${inv.id}`;
 /* ── Invoice maths: subtotal − discount + extras + GST = total ── */
 function calc(inv) {
   if (inv.mergedInto) return { sub: 0, disc: 0, extras: 0, base: 0, gst: 0, total: 0, paid: 0, paidIn: 0, refunded: 0, bal: 0, credit: 0, status: 'merged' };
   const live = (l) => !l.order || !isCancelled(order(l.order) || {});
   const sub = inv.lines.filter(live).reduce((s, l) => s + (Number(l.a) || 0), 0);
-  const disc = inv.discounts.filter(live).reduce((s, d) => s + (Number(d.a) || 0), 0);
+  const disc = inv.discounts.filter(d => d.order ? live(d) : inv.lines.some(live)).reduce((s, d) => s + (Number(d.a) || 0), 0);
   const extras = inv.extras.reduce((s, x) => s + (Number(x.a) || 0), 0);
   const base = Math.max(0, sub - disc + extras);
   const gst = gstOn(inv) ? Math.round(base * inv.gst / 100) : 0;
@@ -121,7 +121,7 @@ function calc(inv) {
   const bal = Math.max(0, total - paid);
   const credit = Math.max(0, paid - total);
   const allCancelled = inv.lines.length > 0 && inv.lines.every(l => !live(l));
-  const status = credit > 0 ? 'refund_due' : allCancelled && bal === 0 ? 'void' : total > 0 && bal === 0 ? 'paid' : paid > 0 ? 'partially_paid' : 'pending';
+  const status = credit > 0 ? 'refund_due' : allCancelled && bal === 0 && paid === 0 ? 'void' : total > 0 && bal === 0 ? 'paid' : paid > 0 ? 'partially_paid' : 'pending';
   return { sub, disc, extras, base, gst, total, paid, paidIn, refunded, bal, credit, status };
 }
 const PAY_LABEL = { paid: 'Paid', partially_paid: 'Part paid', pending: 'Pending', void: 'Cancelled', merged: 'Merged', refund_due: 'Refund due' };

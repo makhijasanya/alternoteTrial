@@ -1312,15 +1312,15 @@ const orders = [
 const pay = (amt, method, wk, at, kind = 'payment', by = 'Priya Mehta', order = null) => ({ amt, method, wk, at, by, kind, order });
 const line = (order, l, a) => ({ order, l, a });
 const invoices = [
-  { id: 'INV-2025-0041', lines: [line('ORD-2025-0089-1', 'Bridal set (blouse, lehenga, dupatta)', 36500), line('ORD-2025-0089-2', 'Reception blouse', 6500)], extras: [{ l: 'Rush charge', a: 2500 }], discounts: [], gst: 5, payments: [pay(10000, 'UPI', 2, '10 Apr, 4:12 PM', 'advance', 'Priya Mehta', 'ORD-2025-0089-1')], by: 'Priya Mehta', at: '10 Apr 2025, 4:10 PM' },
-  { id: 'INV-2025-0029', lines: [line('ORD-2025-0071-1', 'Mehendi kurti', 7800)], extras: [], discounts: [], gst: 5, payments: [pay(3000, 'Cash', 5, '22 Mar, 12:10 PM', 'advance', 'Priya Mehta', 'ORD-2025-0071-1')], by: 'Priya Mehta', at: '22 Mar 2025, 12:05 PM' },
-  { id: 'INV-2025-0038', lines: [line('ORD-2025-0083-1', 'Anarkali suit', 12000)], extras: [], discounts: [], gst: 5, payments: [pay(5000, 'Cash', 0, '22 Apr, 11:05 AM')], by: 'Priya Mehta', at: '8 Apr 2025, 12:30 PM' },
+  { id: 'INV-2025-0041', lines: [line('ORD-2025-0089-1', 'Bridal set (blouse, lehenga, dupatta)', 36500), line('ORD-2025-0089-2', 'Reception blouse', 6500)], extras: [{ l: 'Rush charge', a: 2500 }], discounts: [], gst: 5, gstOn: true, payments: [pay(10000, 'UPI', 2, '10 Apr, 4:12 PM', 'advance', 'Priya Mehta', 'ORD-2025-0089-1')], by: 'Priya Mehta', at: '10 Apr 2025, 4:10 PM' },
+  { id: 'INV-2025-0029', lines: [line('ORD-2025-0071-1', 'Mehendi kurti', 7800)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(3000, 'Cash', 5, '22 Mar, 12:10 PM', 'advance', 'Priya Mehta', 'ORD-2025-0071-1')], by: 'Priya Mehta', at: '22 Mar 2025, 12:05 PM' },
+  { id: 'INV-2025-0038', lines: [line('ORD-2025-0083-1', 'Anarkali suit', 12000)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(5000, 'Cash', 0, '22 Apr, 11:05 AM')], by: 'Priya Mehta', at: '8 Apr 2025, 12:30 PM' },
   { id: 'INV-2025-0037', lines: [line('ORD-2025-0082-1', 'Zari lace edging, 4 sides', 1800)], extras: [], discounts: [], gst: 5, payments: [pay(1800, 'UPI', 0, '21 Apr, 6:40 PM')], gstOn: false, by: 'Priya Mehta', at: '15 Apr 2025, 5:02 PM' },
-  { id: 'INV-2025-0040', lines: [line('ORD-2025-0088-1', 'Blouse and petticoat', 4800)], extras: [], discounts: [], gst: 5, payments: [], by: 'Priya Mehta', at: '12 Apr 2025, 3:15 PM' },
-  { id: 'INV-2025-0039', lines: [line('ORD-2025-0086-1', 'Silk blouse, boat neck', 8500)], extras: [], discounts: [{ l: 'Loyalty', a: 425 }], gst: 5, payments: [pay(3000, 'Cash', 1, '14 Apr, 1:20 PM')], by: 'Priya Mehta', at: '14 Apr 2025, 1:18 PM' },
-  { id: 'INV-2025-0042', lines: [line('ORD-2025-0087-1', 'Sharara set', 28000)], extras: [], discounts: [], gst: 5, payments: [], by: 'Priya Mehta', at: '21 Apr 2025, 10:45 AM' },
-  { id: 'INV-2025-0036', lines: [line('ORD-2025-0085-1', 'Cotton kurti set with patchwork', 4200)], extras: [], discounts: [], gst: 5, payments: [pay(4410, 'UPI', 0, '20 Apr, 5:30 PM')], by: 'Priya Mehta', at: '2 Apr 2025, 11:00 AM' },
-  { id: 'INV-2025-0035', lines: [line('ORD-2025-0084-1', 'Cotton blouse', 3000)], extras: [{ l: 'Cancellation charge · ORD-2025-0084-1 · Client changed her mind', a: 500 }], discounts: [], gst: 5,
+  { id: 'INV-2025-0040', lines: [line('ORD-2025-0088-1', 'Blouse and petticoat', 4800)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [], by: 'Priya Mehta', at: '12 Apr 2025, 3:15 PM' },
+  { id: 'INV-2025-0039', lines: [line('ORD-2025-0086-1', 'Silk blouse, boat neck', 8500)], extras: [], discounts: [{ l: 'Loyalty', a: 425 }], gst: 5, gstOn: true, payments: [pay(3000, 'Cash', 1, '14 Apr, 1:20 PM')], by: 'Priya Mehta', at: '14 Apr 2025, 1:18 PM' },
+  { id: 'INV-2025-0042', lines: [line('ORD-2025-0087-1', 'Sharara set', 28000)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [], by: 'Priya Mehta', at: '21 Apr 2025, 10:45 AM' },
+  { id: 'INV-2025-0036', lines: [line('ORD-2025-0085-1', 'Cotton kurti set with patchwork', 4200)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(4410, 'UPI', 0, '20 Apr, 5:30 PM')], by: 'Priya Mehta', at: '2 Apr 2025, 11:00 AM' },
+  { id: 'INV-2025-0035', lines: [line('ORD-2025-0084-1', 'Cotton blouse', 3000)], extras: [{ l: 'Cancellation charge · ORD-2025-0084-1 · Client changed her mind', a: 500 }], discounts: [], gst: 5, gstOn: true,
     payments: [pay(1000, 'Cash', 3, '5 Apr, 12:00 PM', 'advance', 'Priya Mehta', 'ORD-2025-0084-1')], by: 'Priya Mehta', at: '5 Apr 2025, 12:00 PM' },
 ];
 const WEEK_BASE = [9800, 14200, 21500, 38500, 61000, 42000];
@@ -1357,7 +1357,7 @@ const orderChats = {
   ] },
 };
 const alertLog = [
-  { to: ['priya', 'anika', 'ramesh', 'salma'], tone: 'info', title: 'New order ORD-2025-0087-1', body: 'Anita Sharma · Sharara set · assigned to Ramesh and Salma', open: 'ORD-2025-0087-1', t: 'Mon' },
+  { to: ['priya', 'anika', 'ramesh', 'salma'], tone: 'info', title: 'New order ORD-2025-0087-1', body: 'Sharara set · assigned to Ramesh and Salma', open: 'ORD-2025-0087-1', t: 'Mon' },
   { to: ['priya'], tone: 'info', title: 'Missed call from Mohan', body: 'Yesterday, 7:42 PM', go: 'thread', id: 'workroom', t: 'Yesterday' },
   { to: ['priya'], tone: 'info', title: 'Weekly summary', body: '₹9,800 collected · 3 orders placed · 1 delivered', go: 'analytics', t: 'Mon' },
 ];
@@ -1497,14 +1497,14 @@ const CLIENT_LIMIT = { solo: 50, studio: 150 };
 const planAllows = (f) => biz.plan === 'free_trial' || biz.plan === 'couture' || (PLAN_FEATURES[biz.plan] || []).includes(f);
 const upgradeFor = (f) => ({ whatsapp: 'Studio', reminders: 'Studio', shiprocket: 'Studio', analytics: 'Growth', teamchat: 'Growth', web: 'Growth', customRoles: 'Pro', hideNames: 'Pro', calls: 'Pro' }[f]);
 const lockNote = (f, what) => planAllows(f) ? '' : `<div class="banner soon" role="note">${icon('lock', 16, 2)}<span>${what} ${what.endsWith('s') ? 'are' : 'is'} on the ${upgradeFor(f)} plan and above. <button type="button" class="linkish" data-a="go" data-to="plan">See plans</button></span></div>`;
-const gstOn = (inv) => inv.gstOn ?? !!biz.gstin;
+const gstOn = (inv) => !!inv.gstOn;
 const upiLink = (inv) => `upi://pay?pa=${biz.upi}&pn=${encodeURIComponent(biz.name)}&am=${calc(inv).bal}&tn=${inv.id}`;
 /* ── Invoice maths: subtotal − discount + extras + GST = total ── */
 function calc(inv) {
   if (inv.mergedInto) return { sub: 0, disc: 0, extras: 0, base: 0, gst: 0, total: 0, paid: 0, paidIn: 0, refunded: 0, bal: 0, credit: 0, status: 'merged' };
   const live = (l) => !l.order || !isCancelled(order(l.order) || {});
   const sub = inv.lines.filter(live).reduce((s, l) => s + (Number(l.a) || 0), 0);
-  const disc = inv.discounts.filter(live).reduce((s, d) => s + (Number(d.a) || 0), 0);
+  const disc = inv.discounts.filter(d => d.order ? live(d) : inv.lines.some(live)).reduce((s, d) => s + (Number(d.a) || 0), 0);
   const extras = inv.extras.reduce((s, x) => s + (Number(x.a) || 0), 0);
   const base = Math.max(0, sub - disc + extras);
   const gst = gstOn(inv) ? Math.round(base * inv.gst / 100) : 0;
@@ -1515,7 +1515,7 @@ function calc(inv) {
   const bal = Math.max(0, total - paid);
   const credit = Math.max(0, paid - total);
   const allCancelled = inv.lines.length > 0 && inv.lines.every(l => !live(l));
-  const status = credit > 0 ? 'refund_due' : allCancelled && bal === 0 ? 'void' : total > 0 && bal === 0 ? 'paid' : paid > 0 ? 'partially_paid' : 'pending';
+  const status = credit > 0 ? 'refund_due' : allCancelled && bal === 0 && paid === 0 ? 'void' : total > 0 && bal === 0 ? 'paid' : paid > 0 ? 'partially_paid' : 'pending';
   return { sub, disc, extras, base, gst, total, paid, paidIn, refunded, bal, credit, status };
 }
 const PAY_LABEL = { paid: 'Paid', partially_paid: 'Part paid', pending: 'Pending', void: 'Cancelled', merged: 'Merged', refund_due: 'Refund due' };
@@ -2177,7 +2177,7 @@ function prefillPart(p, c) {
 const nextNumbers = () => {
   const g = S.d.grp;
   const base = g.group ?? seq.ord;
-  const start = g.inv ? Math.max(...orders.filter(o => o.inv === g.inv).map(o => o.suffix)) + 1 : 1;
+  const start = g.group != null ? Math.max(...orders.filter(o => o.group === base).map(o => o.suffix)) + 1 : 1;
   return g.items.map((_, i) => `ORD-2025-${String(base).padStart(4, '0')}-${start + i}`);
 };
 
@@ -2234,9 +2234,11 @@ const refPicker = (model, list, max) => `<div class="field"><span class="flabel"
 
 SC.orderReview = () => {
   const g = S.d.grp, c = client(g.client), nums = nextNumbers();
-  const tot = g.items.reduce((s, d) => s + (+d.total || 0) - (+d.discount || 0), 0);
+  const before = g.inv ? invoice(g.inv) : { lines: [], discounts: [], extras: [], payments: [], gst: biz.gstRate, gstOn: !!biz.gstin };
+  /* The bill with the new orders on it, so Review shows exactly what they add under the bill's own GST setting. */
+  const after = { ...before, lines: [...before.lines, ...g.items.map((d, i) => line(nums[i], '', +d.total || 0))], discounts: [...before.discounts, ...g.items.map((d, i) => ({ a: +d.discount || 0, order: nums[i] }))] };
+  const k0 = calc(before), k1 = calc(after), gstAdded = k1.gst - k0.gst;
   const adv = g.items.reduce((s, d) => s + (+d.advance || 0), 0);
-  const gst = Math.round(tot * biz.gstRate / 100);
   return `${head('Review', { sub: `${esc(c.name)} · ${plural(g.items.length, 'order')} on ${g.inv ? `bill <span class="mono">${g.inv}</span>` : 'one new bill'}` })}
     ${g.items.map((d, i) => `<div class="ticket review-tag"><div class="tag"><div class="tag-in${d.tags.length ? ' has-stamps' : ''}"><span class="hole"></span>
       <div class="stamps">${d.tags.map(stampFor).join('')}</div>
@@ -2249,8 +2251,8 @@ SC.orderReview = () => {
       <p class="hint">Each product gets its own order number, stage and tailors. They share one invoice.</p></div>
     ${canMoney() ? sec('Bill', `
       ${g.items.map((d, i) => `<div class="pay-row"><span class="mono">${nums[i]}</span><b class="mono">${inr(+d.total || 0)}</b></div>${+d.discount ? `<div class="pay-row"><span>Discount</span><b class="mono">− ${inr(+d.discount)}</b></div>` : ''}`).join('')}
-      <div class="pay-row"><span>GST ${biz.gstRate}%</span><b class="mono">+ ${inr(gst)}</b></div>
-      <div class="pay-row strong"><span>Total</span><b class="mono">${inr(tot + gst)}</b></div>
+      ${gstAdded ? `<div class="pay-row"><span>GST ${before.gst}%</span><b class="mono">+ ${inr(gstAdded)}</b></div>` : ''}
+      <div class="pay-row strong"><span>Total</span><b class="mono">${inr(k1.total - k0.total)}</b></div>
       ${adv ? `<div class="pay-row"><span>Advance received</span><b class="mono">${inr(adv)}</b></div>` : ''}`) : ''}
     <div class="pad">
       ${toggle('no-notify', `Send order confirmation to ${firstName(c.name)} on WhatsApp`, '', g.notify, 'grpNotify')}
@@ -3043,8 +3045,8 @@ SH.stageConfirm = () => {
   const o = order(N().p.id), c = client(o.client), to = S.sheet.to, apr = S.sheet.apr ? approvals.find(a => a.id === S.sheet.apr) : null;
   const msgKey = CLIENT_STAGE_MSG[to];
   const open = o.parts.filter(p => !p.done).length;
-  return `${sheetHead(apr ? `Approve ${esc(firstName(person(apr.from).name))}’s request` : `Move to ${STAGES[to].toLowerCase()}?`, `<span class="mono">${o.id}</span> · ${esc(c.name)} · now ${STAGES[o.stage].toLowerCase()}`)}
-    ${to >= 3 && open ? `<div class="banner soon flush" role="note">${icon('tape', 16, 2)}<span>${plural(open, 'part')} not marked done yet. You can still move it.</span></div>` : ''}
+  return `${sheetHead(apr ? `Approve ${esc(firstName(person(apr.from).name))}’s request` : `Move to ${STAGES[to].toLowerCase()}?`, `<span class="mono">${o.id}</span> · ${esc(clientLabel(c))} · now ${STAGES[o.stage].toLowerCase()}`)}
+    ${to >= FITTING && open ? `<div class="banner soon flush" role="note">${icon('tape', 16, 2)}<span>${plural(open, 'part')} not marked done yet. You can still move it.</span></div>` : ''}
     ${msgKey && !S.sheet.silent ? `${toggle('sc-send', `Send WhatsApp update to ${firstName(c.name)}`, '', S.sheet.send, 'scSend')}
       ${S.sheet.send ? `<div class="wa-bubble preview">${esc(fillMsg(waTemplates[msgKey].text, o)).replace(/\n/g, '<br>')}</div>` : '<p class="hint">The client won’t be told about this change.</p>'}`
       : `<p class="hint">${S.sheet.silent ? 'Sends it back to the workshop.' : `${STAGES[to]} is an internal stage.`} The client isn’t messaged.</p>`}
@@ -3525,13 +3527,13 @@ function applyCancel(o, d) {
   o.cancel = { reason: d.reason, charge: d.charge || 0, by, at: '24 Apr, 9:41 AM' };
   let inv = invoiceFor(o);
   if (!inv && d.charge) {
-    inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, payments: [], by, at: NOW_STAMP };
+    inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by, at: NOW_STAMP };
     invoices.push(inv); o.inv = inv.id;
     inv.lines.push(line(o.id, o.title, 0));
   }
   if (inv && d.charge) inv.extras.push({ l: `Cancellation charge · ${o.id} · ${d.reason}`, a: d.charge });
   const refund = inv ? calc(inv).credit : 0;
-  pushAlert(leadersFor(o), { title: `Cancelled: ${o.id}`, body: `${client(o.client).name} · ${o.title} · ${d.reason}`, open: o.id });
+  pushAlert(leadersFor(o), { title: `Cancelled: ${o.id}`, body: `${o.title} · ${d.reason}`, open: o.id });
   return refund;
 }
 
@@ -3706,7 +3708,7 @@ const A = {
     const apr2 = aprId ? approvals.find(a => a.id === aprId) : null;
     if (to === FIT_OK) (o.fitNotes ??= []).push({ result: 'Fitting approved', text: '', by: me().name, at: '24 Apr, 9:41 AM' });
     if (apr2?.fit) (o.fitNotes ??= []).push({ result: 'Needs changes', text: apr2.note, by: `${person(apr2.from).name}, approved by ${me().name}`, at: '24 Apr, 9:41 AM' });
-    pushAlert(alertTargets(o).filter(x => x !== S.user), { title: `${o.id} moved to ${STAGES[to].toLowerCase()}`, body: `${c.name} · ${o.title} · by ${me().name}`, open: o.id });
+    pushAlert(alertTargets(o).filter(x => x !== S.user), { title: `${o.id} moved to ${STAGES[to].toLowerCase()}`, body: `${o.title} · by ${me().name}`, open: o.id });
     const msg = CLIENT_STAGE_MSG[to] && send && !S.sheet.silent;
     closeSheet(); render();
     toast(`Moved to ${STAGES[to].toLowerCase()}${msg ? `. ${firstName(c.name)} was sent an update on WhatsApp` : ''}.`);
@@ -3774,7 +3776,7 @@ const A = {
     const nums = nextNumbers();
     const base = g.group ?? seq.ord++;
     let inv = g.inv ? invoice(g.inv) : null;
-    if (!inv) { inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, payments: [], by: me().name, at: NOW_STAMP }; invoices.push(inv); }
+    if (!inv) { inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by: me().name, at: NOW_STAMP }; invoices.push(inv); }
     const ids = g.items.map((d, i) => {
       const id = nums[i], suffix = Number(id.split('-').pop());
       const title = d.title.trim() || autoTitle(d);
@@ -3783,7 +3785,7 @@ const A = {
       inv.lines.push(line(id, title, Number(d.total)));
       if (Number(d.discount)) inv.discounts.push({ l: `Discount · ${id}`, a: Number(d.discount), order: id });
       if (Number(d.advance)) inv.payments.push({ amt: Number(d.advance), method: 'Cash', wk: 0, at: '24 Apr, 9:41 AM', by: me().name, kind: 'advance', order: id });
-      pushAlert(leadersFor(order(id)), { title: `New order ${id}`, body: `${client(g.client).name} · ${title}`, open: id });
+      pushAlert(leadersFor(order(id)), { title: `New order ${id}`, body: title, open: id });
       return id;
     });
     const notify = g.notify, who = firstName(client(g.client).name);
@@ -3816,7 +3818,7 @@ const A = {
   createAltInvoice() {
     if (!guard()) return;
     const o = order(N().p.id), invId = `INV-2025-${String(seq.inv++).padStart(4, '0')}`;
-    invoices.push({ id: invId, lines: [line(o.id, `Alteration: ${o.title}`, o.amount || 0)], extras: [], discounts: [], gst: biz.gstRate, payments: [], by: me().name, at: NOW_STAMP });
+    invoices.push({ id: invId, lines: [line(o.id, `Alteration: ${o.title}`, o.amount || 0)], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by: me().name, at: NOW_STAMP });
     o.inv = invId; go('invoice', { id: invId }); toast(`Invoice ${invId} created`);
   },
 
@@ -4087,7 +4089,7 @@ const F_ = {
     if (needsApproverPick()) ok = setErr('no-appr', d.manager ? '' : 'Pick who approves this order’s requests.') && ok;
     ok = setErr('no-brief', d.brief.trim() ? '' : 'Add a brief so the tailor knows what to make.') && ok;
     ok = setErr('no-total', /^\d+$/.test(d.total) && +d.total > 0 ? '' : 'Enter the total in rupees, like 4500.') && ok;
-    ok = setErr('no-adv', !d.advance || (/^\d+$/.test(d.advance) && +d.advance <= +d.total) ? '' : 'The advance can’t be more than the total.') && ok;
+    ok = setErr('no-adv', !d.advance || (/^\d+$/.test(d.advance) && +d.advance <= +d.total - (+d.discount || 0)) ? '' : 'The advance can’t be more than the total after discount.') && ok;
     ok = setErr('no-disc', !d.discount || (/^\d+$/.test(d.discount) && +d.discount < +d.total) ? '' : 'The discount has to be less than the total.') && ok;
     if (!ok) return firstBad();
     if (N().stack.at(-1)?.screen === 'orderReview') back(); else go('orderReview');
@@ -4104,7 +4106,7 @@ const F_ = {
     const id = `ALT-2025-${String(seq.alt++).padStart(4, '0')}`;
     orders.push({ id, type: 'alteration', status: 'active', client: d.client, title: d.garment.trim(), madeHere: d.madeHere, tailors: d.tailors.slice(), manager: null, stage: 0, tags: [], due: fromIso(d.due), refs: d.refs.length, inv: null, amount: Number(d.charge) || 0, by: firstName(me().name), at: '24 Apr', pending: null, cancel: null, parts: [],
       brief: d.instructions.trim(), changes: d.changes.filter(c => c.field.trim()).map(c => ({ field: c.field.trim(), cur: c.cur || '—', tgt: c.tgt || '—' })) });
-    pushAlert(leadersFor(order(id)), { title: `New alteration ${id}`, body: `${client(d.client).name} · ${d.garment.trim()}`, open: id });
+    pushAlert(leadersFor(order(id)), { title: `New alteration ${id}`, body: d.garment.trim(), open: id });
     S.d.na = null; afterCreate(id);
     toast(`${id} added. Create its invoice when you’re ready.`);
   },
@@ -4438,7 +4440,7 @@ function jump(v) {
 $('#jump').innerHTML = '<option value="">Jump to a screen…</option>' + JUMPS.map(([g, list], gi) => `<optgroup label="${g}">${list.map(([l], i) => `<option value="${gi}:${i}">${l}</option>`).join('')}</optgroup>`).join('');
 
 render({ scrollTop: true });
-if (location.hash === '#test') window.__t = { S, A, F_, render, order, client, invoice, calc, part, prefillPart, staff, biz, templates, field };
+if (location.hash === '#test') window.__t = { S, A, F_, SC, SH, go, render, order, client, invoice, calc, part, prefillPart, staff, biz, templates, field, alertLog, nextNumbers };
 
 })();
 </script>

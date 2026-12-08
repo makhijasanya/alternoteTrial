@@ -224,7 +224,7 @@ function prefillPart(p, c) {
 const nextNumbers = () => {
   const g = S.d.grp;
   const base = g.group ?? seq.ord;
-  const start = g.inv ? Math.max(...orders.filter(o => o.inv === g.inv).map(o => o.suffix)) + 1 : 1;
+  const start = g.group != null ? Math.max(...orders.filter(o => o.group === base).map(o => o.suffix)) + 1 : 1;
   return g.items.map((_, i) => `ORD-2025-${String(base).padStart(4, '0')}-${start + i}`);
 };
 
@@ -281,9 +281,11 @@ const refPicker = (model, list, max) => `<div class="field"><span class="flabel"
 
 SC.orderReview = () => {
   const g = S.d.grp, c = client(g.client), nums = nextNumbers();
-  const tot = g.items.reduce((s, d) => s + (+d.total || 0) - (+d.discount || 0), 0);
+  const before = g.inv ? invoice(g.inv) : { lines: [], discounts: [], extras: [], payments: [], gst: biz.gstRate, gstOn: !!biz.gstin };
+  /* The bill with the new orders on it, so Review shows exactly what they add under the bill's own GST setting. */
+  const after = { ...before, lines: [...before.lines, ...g.items.map((d, i) => line(nums[i], '', +d.total || 0))], discounts: [...before.discounts, ...g.items.map((d, i) => ({ a: +d.discount || 0, order: nums[i] }))] };
+  const k0 = calc(before), k1 = calc(after), gstAdded = k1.gst - k0.gst;
   const adv = g.items.reduce((s, d) => s + (+d.advance || 0), 0);
-  const gst = Math.round(tot * biz.gstRate / 100);
   return `${head('Review', { sub: `${esc(c.name)} · ${plural(g.items.length, 'order')} on ${g.inv ? `bill <span class="mono">${g.inv}</span>` : 'one new bill'}` })}
     ${g.items.map((d, i) => `<div class="ticket review-tag"><div class="tag"><div class="tag-in${d.tags.length ? ' has-stamps' : ''}"><span class="hole"></span>
       <div class="stamps">${d.tags.map(stampFor).join('')}</div>
@@ -296,8 +298,8 @@ SC.orderReview = () => {
       <p class="hint">Each product gets its own order number, stage and tailors. They share one invoice.</p></div>
     ${canMoney() ? sec('Bill', `
       ${g.items.map((d, i) => `<div class="pay-row"><span class="mono">${nums[i]}</span><b class="mono">${inr(+d.total || 0)}</b></div>${+d.discount ? `<div class="pay-row"><span>Discount</span><b class="mono">− ${inr(+d.discount)}</b></div>` : ''}`).join('')}
-      <div class="pay-row"><span>GST ${biz.gstRate}%</span><b class="mono">+ ${inr(gst)}</b></div>
-      <div class="pay-row strong"><span>Total</span><b class="mono">${inr(tot + gst)}</b></div>
+      ${gstAdded ? `<div class="pay-row"><span>GST ${before.gst}%</span><b class="mono">+ ${inr(gstAdded)}</b></div>` : ''}
+      <div class="pay-row strong"><span>Total</span><b class="mono">${inr(k1.total - k0.total)}</b></div>
       ${adv ? `<div class="pay-row"><span>Advance received</span><b class="mono">${inr(adv)}</b></div>` : ''}`) : ''}
     <div class="pad">
       ${toggle('no-notify', `Send order confirmation to ${firstName(c.name)} on WhatsApp`, '', g.notify, 'grpNotify')}

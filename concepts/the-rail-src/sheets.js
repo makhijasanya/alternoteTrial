@@ -93,8 +93,8 @@ SH.stageConfirm = () => {
   const o = order(N().p.id), c = client(o.client), to = S.sheet.to, apr = S.sheet.apr ? approvals.find(a => a.id === S.sheet.apr) : null;
   const msgKey = CLIENT_STAGE_MSG[to];
   const open = o.parts.filter(p => !p.done).length;
-  return `${sheetHead(apr ? `Approve ${esc(firstName(person(apr.from).name))}’s request` : `Move to ${STAGES[to].toLowerCase()}?`, `<span class="mono">${o.id}</span> · ${esc(c.name)} · now ${STAGES[o.stage].toLowerCase()}`)}
-    ${to >= 3 && open ? `<div class="banner soon flush" role="note">${icon('tape', 16, 2)}<span>${plural(open, 'part')} not marked done yet. You can still move it.</span></div>` : ''}
+  return `${sheetHead(apr ? `Approve ${esc(firstName(person(apr.from).name))}’s request` : `Move to ${STAGES[to].toLowerCase()}?`, `<span class="mono">${o.id}</span> · ${esc(clientLabel(c))} · now ${STAGES[o.stage].toLowerCase()}`)}
+    ${to >= FITTING && open ? `<div class="banner soon flush" role="note">${icon('tape', 16, 2)}<span>${plural(open, 'part')} not marked done yet. You can still move it.</span></div>` : ''}
     ${msgKey && !S.sheet.silent ? `${toggle('sc-send', `Send WhatsApp update to ${firstName(c.name)}`, '', S.sheet.send, 'scSend')}
       ${S.sheet.send ? `<div class="wa-bubble preview">${esc(fillMsg(waTemplates[msgKey].text, o)).replace(/\n/g, '<br>')}</div>` : '<p class="hint">The client won’t be told about this change.</p>'}`
       : `<p class="hint">${S.sheet.silent ? 'Sends it back to the workshop.' : `${STAGES[to]} is an internal stage.`} The client isn’t messaged.</p>`}

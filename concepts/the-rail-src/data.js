@@ -159,15 +159,15 @@ const orders = [
 const pay = (amt, method, wk, at, kind = 'payment', by = 'Priya Mehta', order = null) => ({ amt, method, wk, at, by, kind, order });
 const line = (order, l, a) => ({ order, l, a });
 const invoices = [
-  { id: 'INV-2025-0041', lines: [line('ORD-2025-0089-1', 'Bridal set (blouse, lehenga, dupatta)', 36500), line('ORD-2025-0089-2', 'Reception blouse', 6500)], extras: [{ l: 'Rush charge', a: 2500 }], discounts: [], gst: 5, payments: [pay(10000, 'UPI', 2, '10 Apr, 4:12 PM', 'advance', 'Priya Mehta', 'ORD-2025-0089-1')], by: 'Priya Mehta', at: '10 Apr 2025, 4:10 PM' },
-  { id: 'INV-2025-0029', lines: [line('ORD-2025-0071-1', 'Mehendi kurti', 7800)], extras: [], discounts: [], gst: 5, payments: [pay(3000, 'Cash', 5, '22 Mar, 12:10 PM', 'advance', 'Priya Mehta', 'ORD-2025-0071-1')], by: 'Priya Mehta', at: '22 Mar 2025, 12:05 PM' },
-  { id: 'INV-2025-0038', lines: [line('ORD-2025-0083-1', 'Anarkali suit', 12000)], extras: [], discounts: [], gst: 5, payments: [pay(5000, 'Cash', 0, '22 Apr, 11:05 AM')], by: 'Priya Mehta', at: '8 Apr 2025, 12:30 PM' },
+  { id: 'INV-2025-0041', lines: [line('ORD-2025-0089-1', 'Bridal set (blouse, lehenga, dupatta)', 36500), line('ORD-2025-0089-2', 'Reception blouse', 6500)], extras: [{ l: 'Rush charge', a: 2500 }], discounts: [], gst: 5, gstOn: true, payments: [pay(10000, 'UPI', 2, '10 Apr, 4:12 PM', 'advance', 'Priya Mehta', 'ORD-2025-0089-1')], by: 'Priya Mehta', at: '10 Apr 2025, 4:10 PM' },
+  { id: 'INV-2025-0029', lines: [line('ORD-2025-0071-1', 'Mehendi kurti', 7800)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(3000, 'Cash', 5, '22 Mar, 12:10 PM', 'advance', 'Priya Mehta', 'ORD-2025-0071-1')], by: 'Priya Mehta', at: '22 Mar 2025, 12:05 PM' },
+  { id: 'INV-2025-0038', lines: [line('ORD-2025-0083-1', 'Anarkali suit', 12000)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(5000, 'Cash', 0, '22 Apr, 11:05 AM')], by: 'Priya Mehta', at: '8 Apr 2025, 12:30 PM' },
   { id: 'INV-2025-0037', lines: [line('ORD-2025-0082-1', 'Zari lace edging, 4 sides', 1800)], extras: [], discounts: [], gst: 5, payments: [pay(1800, 'UPI', 0, '21 Apr, 6:40 PM')], gstOn: false, by: 'Priya Mehta', at: '15 Apr 2025, 5:02 PM' },
-  { id: 'INV-2025-0040', lines: [line('ORD-2025-0088-1', 'Blouse and petticoat', 4800)], extras: [], discounts: [], gst: 5, payments: [], by: 'Priya Mehta', at: '12 Apr 2025, 3:15 PM' },
-  { id: 'INV-2025-0039', lines: [line('ORD-2025-0086-1', 'Silk blouse, boat neck', 8500)], extras: [], discounts: [{ l: 'Loyalty', a: 425 }], gst: 5, payments: [pay(3000, 'Cash', 1, '14 Apr, 1:20 PM')], by: 'Priya Mehta', at: '14 Apr 2025, 1:18 PM' },
-  { id: 'INV-2025-0042', lines: [line('ORD-2025-0087-1', 'Sharara set', 28000)], extras: [], discounts: [], gst: 5, payments: [], by: 'Priya Mehta', at: '21 Apr 2025, 10:45 AM' },
-  { id: 'INV-2025-0036', lines: [line('ORD-2025-0085-1', 'Cotton kurti set with patchwork', 4200)], extras: [], discounts: [], gst: 5, payments: [pay(4410, 'UPI', 0, '20 Apr, 5:30 PM')], by: 'Priya Mehta', at: '2 Apr 2025, 11:00 AM' },
-  { id: 'INV-2025-0035', lines: [line('ORD-2025-0084-1', 'Cotton blouse', 3000)], extras: [{ l: 'Cancellation charge · ORD-2025-0084-1 · Client changed her mind', a: 500 }], discounts: [], gst: 5,
+  { id: 'INV-2025-0040', lines: [line('ORD-2025-0088-1', 'Blouse and petticoat', 4800)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [], by: 'Priya Mehta', at: '12 Apr 2025, 3:15 PM' },
+  { id: 'INV-2025-0039', lines: [line('ORD-2025-0086-1', 'Silk blouse, boat neck', 8500)], extras: [], discounts: [{ l: 'Loyalty', a: 425 }], gst: 5, gstOn: true, payments: [pay(3000, 'Cash', 1, '14 Apr, 1:20 PM')], by: 'Priya Mehta', at: '14 Apr 2025, 1:18 PM' },
+  { id: 'INV-2025-0042', lines: [line('ORD-2025-0087-1', 'Sharara set', 28000)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [], by: 'Priya Mehta', at: '21 Apr 2025, 10:45 AM' },
+  { id: 'INV-2025-0036', lines: [line('ORD-2025-0085-1', 'Cotton kurti set with patchwork', 4200)], extras: [], discounts: [], gst: 5, gstOn: true, payments: [pay(4410, 'UPI', 0, '20 Apr, 5:30 PM')], by: 'Priya Mehta', at: '2 Apr 2025, 11:00 AM' },
+  { id: 'INV-2025-0035', lines: [line('ORD-2025-0084-1', 'Cotton blouse', 3000)], extras: [{ l: 'Cancellation charge · ORD-2025-0084-1 · Client changed her mind', a: 500 }], discounts: [], gst: 5, gstOn: true,
     payments: [pay(1000, 'Cash', 3, '5 Apr, 12:00 PM', 'advance', 'Priya Mehta', 'ORD-2025-0084-1')], by: 'Priya Mehta', at: '5 Apr 2025, 12:00 PM' },
 ];
 const WEEK_BASE = [9800, 14200, 21500, 38500, 61000, 42000];
@@ -204,7 +204,7 @@ const orderChats = {
   ] },
 };
 const alertLog = [
-  { to: ['priya', 'anika', 'ramesh', 'salma'], tone: 'info', title: 'New order ORD-2025-0087-1', body: 'Anita Sharma · Sharara set · assigned to Ramesh and Salma', open: 'ORD-2025-0087-1', t: 'Mon' },
+  { to: ['priya', 'anika', 'ramesh', 'salma'], tone: 'info', title: 'New order ORD-2025-0087-1', body: 'Sharara set · assigned to Ramesh and Salma', open: 'ORD-2025-0087-1', t: 'Mon' },
   { to: ['priya'], tone: 'info', title: 'Missed call from Mohan', body: 'Yesterday, 7:42 PM', go: 'thread', id: 'workroom', t: 'Yesterday' },
   { to: ['priya'], tone: 'info', title: 'Weekly summary', body: '₹9,800 collected · 3 orders placed · 1 delivered', go: 'analytics', t: 'Mon' },
 ];

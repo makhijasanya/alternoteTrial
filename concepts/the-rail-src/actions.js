@@ -157,13 +157,13 @@ function applyCancel(o, d) {
   o.cancel = { reason: d.reason, charge: d.charge || 0, by, at: '24 Apr, 9:41 AM' };
   let inv = invoiceFor(o);
   if (!inv && d.charge) {
-    inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, payments: [], by, at: NOW_STAMP };
+    inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by, at: NOW_STAMP };
     invoices.push(inv); o.inv = inv.id;
     inv.lines.push(line(o.id, o.title, 0));
   }
   if (inv && d.charge) inv.extras.push({ l: `Cancellation charge · ${o.id} · ${d.reason}`, a: d.charge });
   const refund = inv ? calc(inv).credit : 0;
-  pushAlert(leadersFor(o), { title: `Cancelled: ${o.id}`, body: `${client(o.client).name} · ${o.title} · ${d.reason}`, open: o.id });
+  pushAlert(leadersFor(o), { title: `Cancelled: ${o.id}`, body: `${o.title} · ${d.reason}`, open: o.id });
   return refund;
 }
 
@@ -338,7 +338,7 @@ const A = {
     const apr2 = aprId ? approvals.find(a => a.id === aprId) : null;
     if (to === FIT_OK) (o.fitNotes ??= []).push({ result: 'Fitting approved', text: '', by: me().name, at: '24 Apr, 9:41 AM' });
     if (apr2?.fit) (o.fitNotes ??= []).push({ result: 'Needs changes', text: apr2.note, by: `${person(apr2.from).name}, approved by ${me().name}`, at: '24 Apr, 9:41 AM' });
-    pushAlert(alertTargets(o).filter(x => x !== S.user), { title: `${o.id} moved to ${STAGES[to].toLowerCase()}`, body: `${c.name} · ${o.title} · by ${me().name}`, open: o.id });
+    pushAlert(alertTargets(o).filter(x => x !== S.user), { title: `${o.id} moved to ${STAGES[to].toLowerCase()}`, body: `${o.title} · by ${me().name}`, open: o.id });
     const msg = CLIENT_STAGE_MSG[to] && send && !S.sheet.silent;
     closeSheet(); render();
     toast(`Moved to ${STAGES[to].toLowerCase()}${msg ? `. ${firstName(c.name)} was sent an update on WhatsApp` : ''}.`);
@@ -406,7 +406,7 @@ const A = {
     const nums = nextNumbers();
     const base = g.group ?? seq.ord++;
     let inv = g.inv ? invoice(g.inv) : null;
-    if (!inv) { inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, payments: [], by: me().name, at: NOW_STAMP }; invoices.push(inv); }
+    if (!inv) { inv = { id: `INV-2025-${String(seq.inv++).padStart(4, '0')}`, lines: [], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by: me().name, at: NOW_STAMP }; invoices.push(inv); }
     const ids = g.items.map((d, i) => {
       const id = nums[i], suffix = Number(id.split('-').pop());
       const title = d.title.trim() || autoTitle(d);
@@ -415,7 +415,7 @@ const A = {
       inv.lines.push(line(id, title, Number(d.total)));
       if (Number(d.discount)) inv.discounts.push({ l: `Discount · ${id}`, a: Number(d.discount), order: id });
       if (Number(d.advance)) inv.payments.push({ amt: Number(d.advance), method: 'Cash', wk: 0, at: '24 Apr, 9:41 AM', by: me().name, kind: 'advance', order: id });
-      pushAlert(leadersFor(order(id)), { title: `New order ${id}`, body: `${client(g.client).name} · ${title}`, open: id });
+      pushAlert(leadersFor(order(id)), { title: `New order ${id}`, body: title, open: id });
       return id;
     });
     const notify = g.notify, who = firstName(client(g.client).name);
@@ -448,7 +448,7 @@ const A = {
   createAltInvoice() {
     if (!guard()) return;
     const o = order(N().p.id), invId = `INV-2025-${String(seq.inv++).padStart(4, '0')}`;
-    invoices.push({ id: invId, lines: [line(o.id, `Alteration: ${o.title}`, o.amount || 0)], extras: [], discounts: [], gst: biz.gstRate, payments: [], by: me().name, at: NOW_STAMP });
+    invoices.push({ id: invId, lines: [line(o.id, `Alteration: ${o.title}`, o.amount || 0)], extras: [], discounts: [], gst: biz.gstRate, gstOn: !!biz.gstin, payments: [], by: me().name, at: NOW_STAMP });
     o.inv = invId; go('invoice', { id: invId }); toast(`Invoice ${invId} created`);
   },
 
@@ -719,7 +719,7 @@ const F_ = {
     if (needsApproverPick()) ok = setErr('no-appr', d.manager ? '' : 'Pick who approves this order’s requests.') && ok;
     ok = setErr('no-brief', d.brief.trim() ? '' : 'Add a brief so the tailor knows what to make.') && ok;
     ok = setErr('no-total', /^\d+$/.test(d.total) && +d.total > 0 ? '' : 'Enter the total in rupees, like 4500.') && ok;
-    ok = setErr('no-adv', !d.advance || (/^\d+$/.test(d.advance) && +d.advance <= +d.total) ? '' : 'The advance can’t be more than the total.') && ok;
+    ok = setErr('no-adv', !d.advance || (/^\d+$/.test(d.advance) && +d.advance <= +d.total - (+d.discount || 0)) ? '' : 'The advance can’t be more than the total after discount.') && ok;
     ok = setErr('no-disc', !d.discount || (/^\d+$/.test(d.discount) && +d.discount < +d.total) ? '' : 'The discount has to be less than the total.') && ok;
     if (!ok) return firstBad();
     if (N().stack.at(-1)?.screen === 'orderReview') back(); else go('orderReview');
@@ -736,7 +736,7 @@ const F_ = {
     const id = `ALT-2025-${String(seq.alt++).padStart(4, '0')}`;
     orders.push({ id, type: 'alteration', status: 'active', client: d.client, title: d.garment.trim(), madeHere: d.madeHere, tailors: d.tailors.slice(), manager: null, stage: 0, tags: [], due: fromIso(d.due), refs: d.refs.length, inv: null, amount: Number(d.charge) || 0, by: firstName(me().name), at: '24 Apr', pending: null, cancel: null, parts: [],
       brief: d.instructions.trim(), changes: d.changes.filter(c => c.field.trim()).map(c => ({ field: c.field.trim(), cur: c.cur || '—', tgt: c.tgt || '—' })) });
-    pushAlert(leadersFor(order(id)), { title: `New alteration ${id}`, body: `${client(d.client).name} · ${d.garment.trim()}`, open: id });
+    pushAlert(leadersFor(order(id)), { title: `New alteration ${id}`, body: d.garment.trim(), open: id });
     S.d.na = null; afterCreate(id);
     toast(`${id} added. Create its invoice when you’re ready.`);
   },
@@ -1070,4 +1070,4 @@ function jump(v) {
 $('#jump').innerHTML = '<option value="">Jump to a screen…</option>' + JUMPS.map(([g, list], gi) => `<optgroup label="${g}">${list.map(([l], i) => `<option value="${gi}:${i}">${l}</option>`).join('')}</optgroup>`).join('');
 
 render({ scrollTop: true });
-if (location.hash === '#test') window.__t = { S, A, F_, render, order, client, invoice, calc, part, prefillPart, staff, biz, templates, field };
+if (location.hash === '#test') window.__t = { S, A, F_, SC, SH, go, render, order, client, invoice, calc, part, prefillPart, staff, biz, templates, field, alertLog, nextNumbers };
