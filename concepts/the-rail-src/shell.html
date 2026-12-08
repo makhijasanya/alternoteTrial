@@ -1,0 +1,76 @@
+<div class="stage">
+  <section class="notes" aria-label="About this prototype">
+    <div>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#d9385e" stroke-width="8" stroke-linecap="round"><line x1="63" y1="50" x2="84" y2="50"/><line x1="59.19" y1="59.19" x2="67.68" y2="67.68"/><line x1="50" y1="63" x2="50" y2="84"/><line x1="40.81" y1="59.19" x2="32.32" y2="67.68"/><line x1="37" y1="50" x2="16" y2="50"/><line x1="40.81" y1="40.81" x2="32.32" y2="32.32"/><line x1="50" y1="37" x2="50" y2="16"/><line x1="59.19" y1="40.81" x2="67.68" y2="32.32"/></g></svg>
+        <span class="wordmark">AlterNote</span>
+      </div>
+      <div class="tagline">Every stitch, noted</div>
+    </div>
+    <div>
+      <div class="eyebrow">Working prototype · round 4</div>
+      <h1>Orders, tags and fittings</h1>
+    </div>
+    <p>Every boutique keeps its orders as tagged garments on a hanger. This app works the same way. Each order hangs as a tag in delivery order, and you can try every flow from sign-up to invoices.</p>
+
+    <div class="ctl">
+      <span class="ctl-label" id="lbl-as">Signed in as</span>
+      <div class="seg wrap" role="group" aria-labelledby="lbl-as">
+        <button type="button" data-a="asUser" data-v="priya" aria-pressed="true">Priya · Admin</button>
+        <button type="button" data-a="asUser" data-v="anika" aria-pressed="false">Anika · Manager</button>
+        <button type="button" data-a="asUser" data-v="ramesh" aria-pressed="false">Ramesh · Tailor</button>
+        <button type="button" data-a="asUser" data-v="salma" aria-pressed="false">Salma · Embroiderer</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <div class="ctl">
+        <span class="ctl-label" id="lbl-dev">Device</span>
+        <div class="seg" role="group" aria-labelledby="lbl-dev">
+          <button type="button" data-a="device" data-v="phone" aria-pressed="true">Phone</button>
+          <button type="button" data-a="device" data-v="web" aria-pressed="false">Web</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="ctl-label" id="lbl-trial">Trial day</span>
+        <div class="seg" role="group" aria-labelledby="lbl-trial">
+          <button type="button" data-a="trial" data-v="3" aria-pressed="true">3</button>
+          <button type="button" data-a="trial" data-v="11" aria-pressed="false">11</button>
+          <button type="button" data-a="trial" data-v="14" aria-pressed="false">14</button>
+          <button type="button" data-a="trial" data-v="15" aria-pressed="false">15+</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="ctl-label" id="lbl-plan">Plan</span>
+        <div class="seg" role="group" aria-labelledby="lbl-plan">
+          <button type="button" data-a="planDemo" data-v="solo" aria-pressed="false">Solo</button>
+          <button type="button" data-a="planDemo" data-v="studio" aria-pressed="false">Studio</button>
+          <button type="button" data-a="planDemo" data-v="growth" aria-pressed="false">Growth</button>
+        </div>
+      </div>
+    </div>
+    <div class="ctl">
+      <label class="ctl-label" for="jump">Go to any screen</label>
+      <select id="jump" class="jump"></select>
+    </div>
+    <div class="ctl-row">
+      <button type="button" class="ghost sm" data-a="restart" data-v="splash">Start from sign-up</button>
+      <button type="button" class="ghost sm" data-a="restart" data-v="login">Start from sign-in</button>
+    </div>
+    <p class="fine">Sample boutique data. Changes last until you reload. Demo sign-in: <span class="mono">priyacouture</span> / <span class="mono">boutique</span>, PIN <span class="mono">1234</span>, code <span class="mono">482913</span>.</p>
+  </section>
+
+  <div class="device-area">
+    <div id="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="app">
+          <div class="statusbar" aria-hidden="true"><span>9:41</span><span>Thu 24 Apr</span></div>
+          <main class="screen" id="screen" tabindex="-1"></main>
+          <nav class="dock" id="dock" aria-label="Main"></nav>
+          <div id="overlay"></div>
+          <div id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div id="web-wrap" hidden><div id="web" class="web"></div></div>
+  </div>
+</div>
