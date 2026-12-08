@@ -7,8 +7,8 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 ```
  Mobile app (Expo, all roles) ─┐                        ┌─ Postgres (Supabase, Mumbai)
                                ├─ HTTPS /api/v1 ─▶ Backend API ─┼─ File storage (private, per boutique)
- Web dashboard (Next.js, Admin)┘        ▲            │           ├─ Redis (permission versions, rate limits, denylist)
-                                        │            │           └─ Job queue (scheduled sends, retries)
+ Web dashboard (Next.js, Admin)┘        ▲            │           ├─ Outbox + worker (scheduled sends, retries)
+                                        │            │           └─ File storage: AWS S3, Mumbai
                Realtime channel per boutique ◀───────┘
  Outside: SMS OTP (MSG91) · WhatsApp provider · Expo push · Razorpay subscriptions · Sentry
 ```
@@ -17,11 +17,11 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 
 | Repo | Holds |
 |---|---|
-| backend | API, database schema + migrations, jobs, integrations, PDF generation, OpenAPI spec |
+| backend — `makhijasanya/alternote_backend` | API, database schema + migrations, jobs, integrations, PDF generation, OpenAPI spec |
 | mobile — `makhijasanya/alternote_beta` | Expo app for every role (Expo Router), offline cache, push, i18n strings |
 | web dashboard | Next.js admin-only dashboard (min 1280×800), same API |
 
-**API contract (Proposed):** the backend publishes an OpenAPI spec each release; both apps generate their typed client from it, so a renamed field fails the app build, not the live app. Old app versions in the field are why this matters.
+**API contract (Settled, B6):** the backend publishes an OpenAPI spec each release; both apps generate their typed client from it, so a renamed field fails the app build, not the live app. Old app versions in the field are why this matters.
 
 ## Stack
 
@@ -30,9 +30,10 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 | Language | TypeScript everywhere | Settled (Q30) |
 | Mobile | React Native + Expo (EAS builds, OTA updates) | Settled |
 | Web dashboard | Next.js | Settled |
-| Backend | Separate repo; shape (API server vs serverless) and host are the user's call | Settled: separate; Open: shape/host |
-| Database | Supabase Postgres, Mumbai region | Proposed (R7) |
-| Cache/queue | Redis + a job queue (e.g. Upstash Redis + QStash) | Proposed (R6) |
+| Backend | Separate repo; Hono + Drizzle on Vercel functions, Mumbai region; MVC + services | Settled (B3) |
+| Database | Supabase Postgres, Mumbai region; Supabase for live updates; local Postgres 16 while building | Settled (B4) |
+| Files | AWS S3, Mumbai; private, server-signed uploads, short-lived links | Settled (B5) |
+| Scheduled work | Outbox table + worker; Supabase's scheduler starts it every minute; no Redis yet | Outbox Settled (D4); scheduler Proposed |
 | Errors | Sentry on app, web, backend | Proposed (R10) |
 
 ## Tenancy and identity (Settled)
@@ -54,7 +55,7 @@ Ramesh ───────────── Ramesh ↔ Silk Route  · Tailor 
 - No boutique ever sees another boutique's links. Owner signup on a number that already has a user adds the new boutique to that user.
 - Owners may also use Google sign-in (A15).
 - Every query is scoped by the boutique from the session, never from the request.
-- **Proposed (R2):** Postgres row-level security as a second lock; the same session scopes realtime.
+- **Accepted (R2):** Postgres row-level security as a second lock; the same session scopes realtime.
 
 ## Login and sessions
 
@@ -65,11 +66,11 @@ Settled:
 - **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes block OTP for 30 minutes.
 - **Dormant 15+ days:** a reset also needs each linked boutique's Admin to confirm, which guards against a recycled phone number. **Exception:** where the person is that boutique's only active Admin, the owner's Google sign-in replaces that confirmation, or AlterNote support if they have no Google sign-in.
 
-**Proposed (R3):**
+**Accepted (R3, B7):**
 - Access token 15 min; refresh token 30 days, rotating, stored hashed, bound to the device.
 - PIN/biometric unlocks the device's refresh; the PIN is checked server-side; 5 wrong PINs → full password.
-- Permission changes: a per-user permission version in Redis, checked each request; stale → forced refresh (meets "within 60 s").
-- Logout/removal revokes the refresh token and denylists the access token.
+- Every request reads the session and the membership record (link status, role) from the database, so a role change applies on the next request and a removal at once. No cache and no token blocklist yet.
+- Logout/removal ends the session on that record; the door check refuses it.
 - Storage: Expo SecureStore on mobile; httpOnly cookie on web.
 
 ## Permissions (Settled)
@@ -116,7 +117,7 @@ app ──▶ door check ──▶ Controller ──▶ Service ──▶ Model 
 Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push · WhatsApp
 ```
 
-- **Door check (Settled).** One step before every route: token valid → the person's `user_business_map` link is active (read from the database with a short Redis cache, cleared on revoke) → role current → the boutique is set for the request. This is the common pattern for shared-database multi-tenant apps (AWS and Supabase guidance). Details: the boutique is set at the start of each transaction, because pooled connections could carry the last one; every table uses `FORCE ROW LEVEL SECURITY`; a record from another boutique answers 404, not 403.
+- **Door check (Settled).** One step before every route: token valid → the person's `user_business_map` link is active (read from the database on every request; a cache can come later if load needs it) → role current → the boutique is set for the request. This is the common pattern for shared-database multi-tenant apps (AWS and Supabase guidance). Details: the boutique is set at the start of each transaction, because pooled connections could carry the last one; every table uses `FORCE ROW LEVEL SECURITY`; a record from another boutique answers 404, not 403.
 - **MVC + services (Settled).** Controllers read the request, call one service and return the view. Services hold the rules: **Order stage** (moves, approvals, fitting, cancel), **Bill** (payments, refunds, GST, merge, preview), **Order team** (tailors, approver, who is alerted, removal), **Notifications** (run by the worker), **Measurements** (only if booking and editing repeat the logic). Models only load and save rows.
 - **Allowed actions (Settled).** The apps never get permission keys. The server sends a defined catalog as a parent slug with an array of child slugs, only the allowed ones:
   ```json
@@ -172,9 +173,27 @@ String keys + ICU MessageFormat in every app from the first screen; English fall
 
 Local / staging / production; preview builds per change; EAS preview + production channels. Tests: unit tests on rules (money, stages, permissions); an API test per route that uses another boutique's token and must fail; end-to-end on mobile (Maestro) and web (Playwright); all in CI. Sentry + append-only audit log for money, permission, stage and cancel events.
 
-## Hosting (Open)
+## Hosting (Settled: B3–B5)
 
-Requirements: Mumbai region, managed Postgres, a process that can run scheduled jobs and hold realtime connections (or managed equivalents). Options and costs go in the costing doc.
+Vercel functions for the API, Supabase for Postgres and live updates, AWS S3 for files, all in Mumbai. Accounts and plans go in the costing doc; the user creates them when a milestone needs them.
+
+## Build plan
+
+Each milestone ends tested, pushed, and with a preview link. A doc or account listed under "needs" is done before that milestone starts.
+
+| # | Milestone | Needs first |
+|---|---|---|
+| 0 | Foundations: both repos, CI, local database, health check, theme, API contract | — |
+| 1 | Sign-in and teams: boutiques, `user_business_map`, sign-in, OTP, PIN, invite, roles, instant removal, door check | — |
+| 2 | Register and measurements: clients A–Z, body measurements, templates, logo and photo uploads | AWS S3 bucket; security doc; first test server (Vercel, Supabase, MSG91) |
+| 3 | Orders: booking sets, parts with tailors, stages, approvals, fitting, move back/reopen, removal of a member's open work | UI/UX design doc |
+| 4 | Bills: invoices, GST switch, payments, refunds, cancel charges, merge, UPI link + QR, PDF | — |
+| 5 | Messages: chats, order chat, live updates | — |
+| 6 | Alerts and reminders: outbox worker, scheduler, push, WhatsApp, payment reminders, overdue sweep | WhatsApp provider; Expo account |
+| 7 | Plans and trial: plan limits, trial states, Razorpay subscriptions | costing doc; Razorpay |
+| 8 | Hindi everywhere and offline viewing | Hindi checked by 2–3 boutique staff |
+| 9 | Web dashboard (admin) | web repo |
+| 10 | Pilot launch | DevOps doc; store accounts |
 
 ## Changes from ADR v1.0
 

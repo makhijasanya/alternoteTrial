@@ -6,12 +6,19 @@ Newest first within each group. "Settled" = the user decided. Add new rows here 
 
 | ID | Decision | When |
 |---|---|---|
+| B9 | While building: fake SMS (the OTP is written to the server log; MSG91 before the first test server); Google sign-in after number sign-in works. Preview = a published web build of the app with a built-in stand-in server, plus end-to-end tests against the real local server. App styling: our own components with a typed theme from the tokens. GitHub Actions in both repos. | Dec 2026 |
+| B8 | **Coding starts** with Milestones 0–1 (backend + mobile). Replaces Q31: each remaining doc (security, costing, DevOps, UI/UX) is written just before the milestone that needs it. | Dec 2026 |
+| B7 | Sign-in internals: one membership record per person per boutique, read from the database on every request (no cache yet); no token blocklist: logout and removal end the session on that record and the door check refuses it. Replaces the per-user permission version and the denylist. | Dec 2026 |
+| B6 | Accepted: R1 `/api/v1`, R2 row-level security, R3 15-min access token + device-bound 30-day refresh unlocked by PIN, R7 data in Mumbai, R8 local/test/live setups, R9 rule tests incl. another boutique's login failing on every route; the API contract (OpenAPI from the backend → generated client in the apps). | Dec 2026 |
+| B5 | Files in **AWS S3, Mumbai**: private bucket, server-signed uploads, a folder per boutique, short-lived links; the phone shrinks photos before upload. Not Cloudinary (files would sit outside India). From Milestone 2. | Dec 2026 |
+| B4 | **Supabase** (Mumbai) for the database and live updates; our own sign-in, not Supabase Auth. Local Postgres 16 while building; the Supabase project from the first test server. | Dec 2026 |
+| B3 | Server on **Vercel functions** (Mumbai region), written with **Hono + Drizzle** (OpenAPI from the same route rules; migrations as SQL files). | Dec 2026 |
 | B2 | One repo per app: **backend**, **mobile** (`makhijasanya/alternote_beta`), **web dashboard**. Not a monorepo. | Nov 2026 |
 | B1 | Hosting/deploy target is the user's separate call. Docs stay host-neutral; options go in the costing doc. | Nov 2026 |
 | A15 | Google sign-in for **owners only**; staff use number + password. | Nov 2026 |
 | A8 | Automatic WhatsApp to clients is **configurable per boutique**; default = the boutique's own number (via a WhatsApp provider, Studio plan+). Other settings: one AlterNote number, or prefilled-only (opens WhatsApp with text ready). | Nov 2026 |
 | Q30 | **React Native + Expo, TypeScript** for the app (Android + iPhone). Next.js for the admin web dashboard. Flutter and the CRED NeoPOP library were considered and dropped; NeoPOP's pressed-button feel may be borrowed for primary actions. | Nov 2026 |
-| Q31 | Docs before code, then build. No code without an approved plan. Doc set: architecture design, flows, build plan, DevOps, security, costing, UI/UX design system. | Nov 2026 |
+| Q31 | (Replaced by B8.) Docs before code, then build. No code without an approved plan. Doc set: architecture design, flows, build plan, DevOps, security, costing, UI/UX design system. | Nov 2026 |
 | Q32 | Concurrency: version check on save, row lock before write, stage moves check the current stage, payments append-only, DB counters for numbers, the loser's screen refreshes to the winning version with a note. | Nov 2026 |
 | Q3 | Real backend from day one. | Oct 2026 |
 | Q1 | Mobile app first; admin web dashboard after. | Oct 2026 |
@@ -21,7 +28,7 @@ Newest first within each group. "Settled" = the user decided. Add new rows here 
 
 | ID | Decision | When |
 |---|---|---|
-| D1 | **Door check** before every route (token, active link, current role, boutique set per transaction) + Postgres row-level security as the backup lock; membership read from the database with a short cache cleared on revoke; another boutique's record → 404. | Nov 2026 |
+| D1 | **Door check** before every route (token, active link, current role, boutique set per transaction) + Postgres row-level security as the backup lock; membership read from the database on every request (B7); another boutique's record → 404. | Nov 2026 |
 | D2 | Backend is **MVC + a service layer**: thin controllers, rules in services (Order stage, Bill, Order team, Notifications), models only load and save. | Nov 2026 |
 | D3 | Apps get **allowed actions, never permission keys**: one catalog of parent slugs with arrays of child slugs; the role's list at sign-in, each order and bill carries its own list; the server re-checks every action. | Nov 2026 |
 | D4 | Alerts and WhatsApp go through an **outbox row saved with the change + a worker**. | Nov 2026 |
@@ -84,8 +91,8 @@ Newest first within each group. "Settled" = the user decided. Add new rows here 
 | Q36 | Stage on the whole order (current) vs per part. |
 | Q38 | Work record fields per part, for future payouts. |
 | Q54 | ADR v1.1 replaces ADR v1.0's login and repo sections — confirm after the architecture review. |
-| R1–R11 | Technical recommendations in `architecture.md` marked Proposed — the user wants to review the whole architecture first. |
-| Hosting | Deploy target (user's call; costing doc). |
+| R4–R6, R10, R11 | Still Proposed: offline viewing, live updates detail, scheduled work (now outbox + worker; Supabase's scheduler every minute is Claude's call), Sentry + audit log, Razorpay subscriptions. |
+| Accounts | Vercel, Supabase, AWS, MSG91, Expo accounts and plans (costing doc), created by the user when a milestone needs them. |
 | Figma | Whether design moves to Figma (Dev Mode / MCP). Not decided; prototype + design doc remain the design source. |
 | Renames | Proposed column names: `delivery_date`, `fitting_date`, `reference_images`, named stages, `order_part_tailors`, `message_templates`, `made_by_boutique`, `chats.kind` + `order_id`. |
-| Plan check | Findings from the plan review, not yet decided: one cached member record instead of a separate permission version; drop the access-token denylist (the door check already refuses ended sessions); outbox `send_at` instead of a separate job-queue product (depends on hosting); fold the Member service into the door check; send `actions` only on detail responses, not lists; one test that the action list matches what the server accepts; version check alone for ordinary saves, row locks only for counters and money. |
+| Plan check | Findings from the plan review, not yet decided (the member record and the denylist were settled in B7): outbox `send_at` instead of a separate job-queue product (depends on hosting); fold the Member service into the door check; send `actions` only on detail responses, not lists; one test that the action list matches what the server accepts; version check alone for ordinary saves, row locks only for counters and money. |
