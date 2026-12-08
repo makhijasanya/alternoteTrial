@@ -42,6 +42,17 @@ total = Σ live lines − discounts + extras + GST(if gst_on)        balance = t
 - Alteration measurements (current → target) live on the alteration only.
 - Removing a field from a sheet never deletes stored values.
 
+## Removing a member
+Removing someone from a boutique archives their link (instant; see `architecture.md`). Their open work:
+
+| They had | What happens |
+|---|---|
+| Parts not yet done | Part shows **"Needs a tailor"**; the order keeps its stage; the order's approver (or Admin when there is none) is alerted and reassigns with one tap. |
+| Parts already done | Nothing changes. |
+| Orders they approve | Requests go to Admin; the order shows "Approver removed. Requests come to you." until a new approver is picked. |
+| Requests they raised, still waiting | Stay open, marked "Raised by a removed member"; approved or rejected as usual. |
+| Messages, history, payments they recorded | Kept; their name shows as "Name (removed)". |
+
 ## Register
 - Opens A to Z: plain list, name + grey mono phone, rose dot if orders in work, side A–Z index (tap/drag; dimmed letters disabled; hidden while searching). Second view: By upcoming work cards.
 

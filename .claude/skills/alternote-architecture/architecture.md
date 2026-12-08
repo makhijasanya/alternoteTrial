@@ -37,15 +37,33 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 
 ## Tenancy and identity (Settled)
 
-- Tenant = boutique (`businesses`). **Users live inside one tenant**; `users` is unique on `(business_id, phone)`. The same number in two boutiques is two users.
-- Login lookup by phone across tenants returns only that number's boutiques (name + city), never others.
-- Owners may also use Google sign-in (maps the Google email to their owner user).
-- Every query is scoped by the `business_id` from the token, never from the request.
-- **Proposed (R2):** Postgres row-level security keyed on the token's `business_id` as a second lock; the same token scopes realtime.
+```
+users                 user_business_map                     businesses
+(the person)          (the link)                            (the boutique)
+Ramesh ───────────── Ramesh ↔ Silk Route  · Tailor · active ── Silk Route
+  one phone,         Ramesh ↔ Meher Studio · Tailor · active ── Meher Studio
+  one password,
+  one PIN
+```
+
+- **People and boutiques are separate.** `users` is the person: one phone number (unique), one password, one PIN. `businesses` is the tenant (boutique). `user_business_map` links them and holds the role and status for that boutique. Ramesh stitching for two boutiques is one user with two links; he can be a Tailor at one and a Manager at the other.
+- Inviting a number that already has a user only adds a link (no new password; the boutique appears at their next sign-in). A new number gets a user with a temporary password.
+- An Admin manages only their own boutique's link to a person: invite, role, remove, lock/unlock. Name, phone and password belong to the person.
+- Every boutique keeps at least one active Admin; the last active Admin can't be removed or demoted.
+- **Removing someone is instant.** The link is archived, never deleted; that boutique's sessions for the person end at once through the live channel; every request re-checks that the link is still active. The person's account and their other boutiques are untouched. Their open work follows "Removing a member" in `business-rules.md`.
+- No boutique ever sees another boutique's links. Owner signup on a number that already has a user adds the new boutique to that user.
+- Owners may also use Google sign-in (A15).
+- Every query is scoped by the boutique from the session, never from the request.
+- **Proposed (R2):** Postgres row-level security as a second lock; the same session scopes realtime.
 
 ## Login and sessions
 
-Settled: number + password; admin-set temporary password; first sign-in OTP → own password + PIN; forgot password via OTP; 5 wrong passwords → 10-min lock; no profile picker; daily PIN or biometric; full password after logout / 30 days / new phone.
+Settled:
+- Sign-in: number → password (one per person) → pick a boutique from only that person's active links (the last one used is remembered; "Switch boutique" in the app). No active link → "No boutique has added this number" (ask your boutique, or start one).
+- First sign-in with a temporary password: OTP, then the person sets their own password and PIN.
+- 5 wrong passwords → 10-minute lock on that person. No profile picker; daily PIN or biometric; full password after logout, 30 days or a new phone.
+- **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes block OTP for 30 minutes.
+- **Dormant 15+ days:** a reset also needs each linked boutique's Admin to confirm, which guards against a recycled phone number. **Exception:** where the person is that boutique's only active Admin, the owner's Google sign-in replaces that confirmation, or AlterNote support if they have no Google sign-in.
 
 **Proposed (R3):**
 - Access token 15 min; refresh token 30 days, rotating, stored hashed, bound to the device.
@@ -67,20 +85,55 @@ Settled: number + password; admin-set temporary password; first sign-in OTP → 
 | Table | Key fields |
 |---|---|
 | businesses | id, name, code (unique handle), city, phone, email, logo, gstin (nullable), gst_rate, upi_id, address, unit (in/cm), wa_lang, wa_mode (own/alternote/prefill), reminder settings, plan, trial_ends_at, tailor_names_visible |
-| users | id, business_id, name, phone, password_hash, temp_password_hash, pin_hash, role_id, lang, google_email (owners), is_active, locked_until |
+| users | id, name, phone (unique), password_hash, temp_password_hash, pin_hash, lang, google_email (owners), locked_until, last_seen_at |
+| user_business_map | user_id, business_id, role_id, status (active/archived), invited_by, joined_at, archived_by/at; unique (user_id, business_id) |
 | roles / role_permissions | name (unique per boutique, case-insensitive), color, stage_mode, cancel_mode / permission key, granted_by |
 | clients | name, phone (warn on duplicate), email, tags[], notes, birthday, anniversary, wa_lang, body (json field→value), body_updated_by/at, deleted_at |
 | fields / templates | label, unit, kind (body/garment), zone / name, field_ids[] |
 | invoices | invoice_number INV-YYYY-NNNN, client_id, gst_on, gst_rate, extras[], discounts[], merged_into, created_by/at |
-| orders | group_no + suffix → ORD-YYYY-NNNN-S, invoice_id, client_id, title, brief, refs[], tags[], due, fit (nullable), stage 0–5, approver_id, status (active/cancelled), cancel {reason, charge, by, at}, version |
-| order_parts | order_id, template_id, name, values (json), done, tailor_ids[] |
-| alterations | ALT-YYYY-NNNN, made_here, instructions, changes [{field, current, target}], invoice_id (manual) |
+| orders | group_no + suffix → ORD-YYYY-NNNN-S, invoice_id, client_id, title, brief, reference_images[], tags[], delivery_date, fitting_date (nullable), stage (received / in_progress / for_fitting / fitting_approved / completed / delivered), approver_id, status (active/cancelled), cancel {reason, charge, by, at}, version |
+| order_parts | order_id, template_id, name, values (json), done |
+| order_part_tailors | order_part_id, member_id (→ `user_business_map`); a join table, so a removed member's open parts can be found and reassigned (Proposed) |
+| alterations | ALT-YYYY-NNNN, made_by_boutique, instructions, changes [{field, current, target}], invoice_id (manual) |
 | payments | invoice_id, order_id, kind (advance/payment/full/refund/reversal), method, amount, created_by/at — **append-only** |
 | approvals | order_id, kind (stage/cancel), from/to stage, requested_by, approver_id, status, note |
-| chats / messages | ref (`dm:…`, `group:…`, `order:<id>`), members / kind (text/photo/doc/voice/order card/system) |
+| chats / messages | kind (dm/group/order), order_id (nullable), members / kind (text/photo/doc/voice/order card/system) |
 | audit_log | actor, action, entity, before/after, at — append-only (Proposed R10) |
 | counters | business_id, kind (ORD/INV/ALT), year, next — row-locked |
-| wa_templates | business_id, key, lang, text, provider_status |
+| message_templates | business_id, channel, key, lang, text, provider_status |
+| outbox | business_id, event, payload, send_at, status — written in the same transaction as the change |
+
+Names changed from the first draft (Proposed): `due` → `delivery_date`, `fit` → `fitting_date`, `refs` → `reference_images`, numbered stages → named stages, `tailor_ids[]` → `order_part_tailors`, `wa_templates` → `message_templates`, `made_here` → `made_by_boutique`, `chats.ref` strings → `kind` + `order_id`.
+
+## Where the rules live
+
+Each business rule has one home in the backend, so the two apps and every route agree.
+
+```
+app ──▶ door check ──▶ Controller ──▶ Service ──▶ Model ──▶ Postgres
+                         (thin)       (rules)     (rows)
+         ◀────────── View: the response data, with allowed actions
+Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push · WhatsApp
+```
+
+- **Door check (Settled).** One step before every route: token valid → the person's `user_business_map` link is active (read from the database with a short Redis cache, cleared on revoke) → role current → the boutique is set for the request. This is the common pattern for shared-database multi-tenant apps (AWS and Supabase guidance). Details: the boutique is set at the start of each transaction, because pooled connections could carry the last one; every table uses `FORCE ROW LEVEL SECURITY`; a record from another boutique answers 404, not 403.
+- **MVC + services (Settled).** Controllers read the request, call one service and return the view. Services hold the rules: **Order stage** (moves, approvals, fitting, cancel), **Bill** (payments, refunds, GST, merge, preview), **Order team** (tailors, approver, who is alerted, removal), **Notifications** (run by the worker), **Measurements** (only if booking and editing repeat the logic). Models only load and save rows.
+- **Allowed actions (Settled).** The apps never get permission keys. The server sends a defined catalog as a parent slug with an array of child slugs, only the allowed ones:
+  ```json
+  {
+    "clients":   ["view", "add", "edit", "delete"],
+    "orders":    ["view", "book", "edit", "assign_tailor", "mark_part_done", "move_forward", "request_move",
+                  "move_back", "reopen", "fitting_approved", "fitting_needs_changes", "cancel", "request_cancel",
+                  "approve_request", "reject_request", "open_chat"],
+    "bills":     ["view", "record_payment", "mark_paid", "refund", "add_discount", "add_extra", "switch_gst",
+                  "add_earlier_order", "send_reminder", "share"],
+    "analytics": ["view"],
+    "settings":  ["team", "roles", "templates", "boutique"]
+  }
+  ```
+  At sign-in the role's list decides which tabs and screens exist (a missing parent means the tab is absent); it is sent again when the role changes. Each order and bill carries `actions` in the same shape, cut down to what applies to it now. Money changes have a preview call that runs the real maths without saving. The server re-checks every action.
+- **Outbox + worker (Settled).** Each change saves an event row in the same transaction; a worker sends push and WhatsApp from those rows, retries, and moves reminders when a date changes. WhatsApp sits behind one seam with three adapters (own number, AlterNote number, prefilled link), since `wa_mode` differs per boutique.
+- **No wrapper yet (Proposed).** MSG91, Razorpay, Shiprocket, the PDF renderer, the number counters and file storage each have one provider: call them directly; add a seam only when a second provider arrives.
 
 ## API conventions
 
@@ -127,7 +180,7 @@ Requirements: Mumbai region, managed Postgres, a process that can run scheduled 
 
 | Area | ADR v1.0 | Now |
 |---|---|---|
-| Login | Boutique username + password → profile picker → PIN | Own number + password per user inside a boutique; PIN/biometric daily |
+| Login | Boutique username + password → profile picker → PIN | Own number + password per person, linked to boutiques through `user_business_map`; pick a boutique after the password; PIN/biometric daily |
 | Repos | Mobile repo + web/API repo | Backend, mobile, web dashboard repos |
 | Backend | Next.js API routes on Vercel | Separate backend; shape and host open |
 | Roles | Admin, Help, Tailor + custom | + Manager/approver; stage and cancel modes; approver routing |

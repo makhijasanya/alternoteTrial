@@ -17,17 +17,30 @@ Newest first within each group. "Settled" = the user decided. Add new rows here 
 | Q1 | Mobile app first; admin web dashboard after. | Oct 2026 |
 | Q4 | Offline is view-only in v1. | Oct 2026 |
 
+## Where the rules live
+
+| ID | Decision | When |
+|---|---|---|
+| D1 | **Door check** before every route (token, active link, current role, boutique set per transaction) + Postgres row-level security as the backup lock; membership read from the database with a short cache cleared on revoke; another boutique's record → 404. | Nov 2026 |
+| D2 | Backend is **MVC + a service layer**: thin controllers, rules in services (Order stage, Bill, Order team, Notifications), models only load and save. | Nov 2026 |
+| D3 | Apps get **allowed actions, never permission keys**: one catalog of parent slugs with arrays of child slugs; the role's list at sign-in, each order and bill carries its own list; the server re-checks every action. | Nov 2026 |
+| D4 | Alerts and WhatsApp go through an **outbox row saved with the change + a worker**. | Nov 2026 |
+
 ## Identity and login
 
 | ID | Decision |
 |---|---|
-| Tenancy | Tenants (boutiques) are separate; **users live inside one tenant**. The same phone number in two boutiques = two separate users with separate passwords, roles and data. |
-| Q46/Q55 | Login finds the boutique from the mobile number: one → password; several → list of only that number's boutiques; none → "No boutique has added this number" (ask your boutique, or start one). |
+| Tenancy | People and boutiques are separate entities, linked by **`user_business_map`** (keep this name). `users` = the person (unique phone, one password, one PIN); `businesses` = the tenant; the link holds role and status (active/archived), invited_by, joined_at. Replaces the earlier "users live inside one tenant" model. |
+| Links | An Admin manages only their own boutique's link to a person; name, phone and password belong to the person. Inviting an existing number only adds a link. Every boutique keeps at least one active Admin. No boutique sees another boutique's links. |
+| Revoke | Removing someone archives the link and is instant: that boutique's sessions end through the live channel and every request re-checks the link. The account and other boutiques are untouched. |
+| Removed member's work | Their unfinished parts become **"Needs a tailor"** at the same stage, and the order's approver (or Admin) is alerted to reassign. Orders they approve fall back to Admin with a banner. Their waiting requests stay open, marked "Raised by a removed member". Chats and history stay, shown as "Name (removed)". |
+| Reset | Forgot password by OTP: valid 5 min, single use, 60 s resend, 5 wrong codes block OTP for 30 min. Dormant 15+ days → each linked boutique's Admin confirms. Sole-Admin exception: the owner's Google sign-in replaces that confirmation, else AlterNote support. |
+| Q46/Q55 | Sign-in: number → password → pick from only that person's boutiques (last used remembered); none → "No boutique has added this number" (ask your boutique, or start one). |
 | Q47 | Login = mobile + password. Admin sets a temporary password when adding staff; first sign-in confirms by OTP and the person sets their own password. Forgot password → OTP. 5 wrong → 10-minute lock. |
 | Q48 | No profile picker. Daily open by PIN or fingerprint/face; full password after logout, 30 days, or a new phone. |
 | Q50 | The boutique username becomes a unique **boutique code / handle** (invite links, future public page), not a login field. |
 | Q51 | Staff and future customers are **separate** login systems. |
-| Q52 | Removing a person deactivates their user in that boutique only. |
+| Q52 | Removing a person archives only that boutique's link (see Revoke). |
 | Q53 | Owner signs up with their own number + password (OTP), then creates the boutique. |
 | Q21 | Each staff member has their own phone. |
 
@@ -74,3 +87,5 @@ Newest first within each group. "Settled" = the user decided. Add new rows here 
 | R1–R11 | Technical recommendations in `architecture.md` marked Proposed — the user wants to review the whole architecture first. |
 | Hosting | Deploy target (user's call; costing doc). |
 | Figma | Whether design moves to Figma (Dev Mode / MCP). Not decided; prototype + design doc remain the design source. |
+| Renames | Proposed column names: `delivery_date`, `fitting_date`, `reference_images`, named stages, `order_part_tailors`, `message_templates`, `made_by_boutique`, `chats.kind` + `order_id`. |
+| Plan check | Findings from the plan review, not yet decided: one cached member record instead of a separate permission version; drop the access-token denylist (the door check already refuses ended sessions); outbox `send_at` instead of a separate job-queue product (depends on hosting); fold the Member service into the door check; send `actions` only on detail responses, not lists; one test that the action list matches what the server accepts; version check alone for ordinary saves, row locks only for counters and money. |
