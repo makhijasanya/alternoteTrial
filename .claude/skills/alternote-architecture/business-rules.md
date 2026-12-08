@@ -1,0 +1,50 @@
+# Business rules
+
+All Settled. The prototype (`concepts/the-rail-src/`) implements each one; `core.js` `calc()` is the reference for bill maths.
+
+## Numbering
+- `ORD-YYYY-NNNN-S`: NNNN = booking group (yearly counter per boutique, resets 1 Jan), S = sibling suffix -1, -2. `INV-YYYY-NNNN` and `ALT-YYYY-NNNN` have their own counters. All immutable.
+- Sibling orders share one invoice and link to each other.
+
+## Orders and stages
+- Invoice → orders → parts. Each part has one measurement sheet, values, a done tick and its tailors. One stage per order (Q36 open).
+- Stages: 0 Received, 1 In progress, 2 For fitting, 3 Fitting approved, 4 Completed, 5 Delivered.
+- Client WhatsApp only on entering In progress, For fitting, Delivered (staff can skip on the confirm sheet). Fitting approved and Completed are internal.
+- At For fitting: **Fitting approved** (moves on, no message) or **Needs changes** (optional note → back to In progress; part tailors alerted).
+- Direct mode moves forward after a confirm sheet; request mode raises an approval to the order's approver. Moving to fitting with parts not done shows a warning.
+- Back one stage, or reopen Delivered → Completed: Admin + approvers only, reason required, alerts sent.
+- Only `orders.create` roles book orders. Overdue = due before today and not Delivered/Cancelled; swept daily 00:01 IST; 48 h delivery alert; fitting reminder the day before.
+
+## Cancel and refund
+- Orders are cancelled, never deleted. Reason required (default "Prefer not to say"); optional cancellation charge; cancel mode per role.
+- The cancelled order's lines drop off the bill; its charge is added as an extra. Siblings stay.
+- Charge > money received → the difference is owed. Money received > new total → **Refund due**. Mark refunded takes an amount (partial allowed) and a method.
+- Alerts to the order's tailors, approver and Admin.
+
+## Bills
+```
+total = Σ live lines − discounts + extras + GST(if gst_on)        balance = total − (payments − refunds)
+```
+- Status: paid (balance 0), partially paid, pending, refund due (credit > 0), void (all lines cancelled, nothing held), merged.
+- GST switch per invoice: on → "Tax invoice" with GSTIN; off → "Bill". Turning on without GSTIN prompts for it.
+- Payments: advance / payment / full / refund / reversal, with method, order link, who, when. Append-only.
+- Mark fully paid records the balance with a method. Only `billing.record_payment` roles.
+- Add an earlier order (`billing.merge`): same client, moves its lines, discounts, extras, payments and notes; the old invoice becomes "merged into"; Admin notified when non-admins do it.
+- Alteration invoices are created by hand.
+
+## Payment collection and reminders
+- UPI "Pay now" deep link + QR in payment requests and reminders; staff mark received.
+- Reminders while a balance is due: at For fitting; N days before delivery; N and M days after; each configurable (on/off, days); stop after the last.
+
+## Measurements
+- Body measurements on the client (zones upper / lower / full). Sheet values on each order part, prefilled from body fields.
+- On saving an order whose body fields differ: popup "Update {name}'s saved measurements too?" — Update (primary) / Only this order.
+- Alteration measurements (current → target) live on the alteration only.
+- Removing a field from a sheet never deletes stored values.
+
+## Register
+- Opens A to Z: plain list, name + grey mono phone, rose dot if orders in work, side A–Z index (tap/drag; dimmed letters disabled; hidden while searching). Second view: By upcoming work cards.
+
+## Plans and trial
+- Locked features visible with a lock + upgrade prompt; limits (clients 50 Solo / 150 Studio; staff) block new adds only.
+- Trial 14 days: banner + push day 11, full-screen reminder day 14, read-only from day 15; data never deleted.

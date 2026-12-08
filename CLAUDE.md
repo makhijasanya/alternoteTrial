@@ -5,6 +5,46 @@ Feed this file to every Claude Code session before writing any code.
 
 ---
 
+## Planning Rule (required)
+
+Every planning or design task uses **both** skills, in this order, before anything is built or written:
+
+1. **Grilling** (`grilling` skill, same method as grill-me): question the plan in rounds. Number each question, give a recommended answer worded so "yes" accepts it, and ask only questions whose prerequisites are settled. Wait for answers before the next round. Look up facts yourself; put decisions to the user.
+2. **Brainstorming** (`brainstorming` skill): once grilling settles the decisions, explore 2–3 approaches for each design (UI/UX, architecture, flows), recommend one, and get the user's sign-off before writing the doc or code.
+
+Before any AlterNote planning, design, docs or code, load the `alternote-architecture` skill: it holds every settled decision, the proposed architecture, business rules and design, and it outranks the older sections of this file and the v2 docs where they conflict.
+
+Do not skip either step, even for "small" planning tasks. **No code change of any size is made without a plan the user has approved.** Run `stop-slop` on any prose written for the user.
+
+---
+
+## Code quality (required)
+
+- Add a helper, wrapper, util or abstraction only when it's used in 2+ places today or hides real complexity. Otherwise inline it.
+- No speculative code: no options, layers or files "for later". Prefer editing an existing file over adding a new one.
+- Match the surrounding code's naming, structure and comment density; delete dead code you replace.
+- Every change is checked with code-review before it's called done.
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown under `.scratch/<feature>/` (no remote tracker yet). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix), recorded as `Status:` lines. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the root, created when first needed. See `docs/agents/domain.md`.
+
+### Third-party skills
+
+ponytail (+ review/audit/debt/gain/help, no hooks), archify, graphify (soft hooks in `.claude/settings.json`), and the claude-code-best-practice demo skills. Overlaps: ponytail and ponytail-review sit alongside the Code quality rule and code-review; archify alongside artifact-diagramming.
+
+---
+
 ## What This Is
 
 Alternote is a business CRM built exclusively for India's boutique and couture ecosystem — replacing WhatsApp threads, physical measurement registers, and handwritten invoices with a structured, role-based, mobile-first platform.
@@ -446,3 +486,14 @@ def add_border(cell):
 ```
 
 To read a `.docx` as text: `textutil -convert txt file.docx -output out.txt` (macOS).
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- When graphify-out/graph.json exists, use the graph before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. For a precise structural lookup, run a terse `file:line` command — `graphify def NAME`, `graphify callers NAME` / `graphify callees NAME` (add `--depth 3` for callers of callers), `graphify chain FROM TO`, `graphify importers FILE`, `graphify tests NAME`, or `graphify outline FILE`; `callers` already cross-checks with rg, so do not grep again to confirm. Use `graphify query "<question>"` for a broad question about how a feature spans files. Read raw files only for the lines these commands point to. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
