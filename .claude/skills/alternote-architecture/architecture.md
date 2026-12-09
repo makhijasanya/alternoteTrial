@@ -56,6 +56,7 @@ Ramesh ───────────── Ramesh ↔ Silk Route  · Tailor 
 - Owners may also use Google sign-in (A15).
 - Every query is scoped by the boutique from the session, never from the request.
 - **Accepted (R2):** Postgres row-level security as a second lock; the same session scopes realtime.
+- **How the lock is set (B10):** the server connects as `alternote_app`, which owns nothing; every boutique table has FORCE row-level security. A transaction sets either `app.business_id` (one boutique, from the session) or `app.user_id` (one person's own links, boutiques and sessions, used only by sign-in and password reset). Migrations run as the owner.
 
 ## Login and sessions
 
@@ -63,7 +64,7 @@ Settled:
 - Sign-in: number → password (one per person) → pick a boutique from only that person's active links (the last one used is remembered; "Switch boutique" in the app). No active link → "No boutique has added this number" (ask your boutique, or start one).
 - First sign-in with a temporary password: OTP, then the person sets their own password and PIN.
 - 5 wrong passwords → 10-minute lock on that person. No profile picker; daily PIN or biometric; full password after logout, 30 days or a new phone.
-- **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes block OTP for 30 minutes.
+- **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes (counted across resends) block OTP for 30 minutes.
 - **Dormant 15+ days:** a reset also needs each linked boutique's Admin to confirm, which guards against a recycled phone number. **Exception:** where the person is that boutique's only active Admin, the owner's Google sign-in replaces that confirmation, or AlterNote support if they have no Google sign-in.
 
 **Accepted (R3, B7):**
@@ -87,7 +88,7 @@ Settled:
 |---|---|
 | businesses | id, name, code (unique handle), city, phone, email, logo, gstin (nullable), gst_rate, upi_id, address, unit (in/cm), wa_lang, wa_mode (own/alternote/prefill), reminder settings, plan, trial_ends_at, tailor_names_visible |
 | users | id, name, phone (unique), password_hash, temp_password_hash, pin_hash, lang, google_email (owners), locked_until, last_seen_at |
-| user_business_map | user_id, business_id, role_id, status (active/archived), invited_by, joined_at, archived_by/at; unique (user_id, business_id) |
+| user_business_map | user_id, business_id, role_id, status (active/locked/archived), invited_by, joined_at, archived_by/at; unique (user_id, business_id) |
 | roles / role_permissions | name (unique per boutique, case-insensitive), color, stage_mode, cancel_mode / permission key, granted_by |
 | clients | name, phone (warn on duplicate), email, tags[], notes, birthday, anniversary, wa_lang, body (json field→value), body_updated_by/at, deleted_at |
 | fields / templates | label, unit, kind (body/garment), zone / name, field_ids[] |
@@ -139,7 +140,7 @@ Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push 
 ## API conventions
 
 - REST under `/api/v1/…` (Proposed R1; versioned so old app versions keep working).
-- Error shape `{ error, code }`; 401 unauthenticated, 403 not allowed (before revealing existence), 404, 409 conflict (version clash, role in use), 410 OTP expired, 422 business rule.
+- Error shape `{ error, code }` plus details where useful (`field`, `triesLeft`, `retryAfter`, `reason`, `boutique`); 401 unauthenticated, 403 not allowed (before revealing existence), 404, 409 conflict (version clash, role in use), 410 OTP expired or used, 422 business rule, 429 too many tries (password lock, SMS-code cooldown and block).
 
 ## Concurrency (Settled Q32)
 
