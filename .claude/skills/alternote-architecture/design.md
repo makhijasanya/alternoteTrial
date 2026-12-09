@@ -1,6 +1,6 @@
 # Design
 
-Settled: keep the prototype's look and polish it (no redesign). Source of truth for values: `concepts/the-rail-src/styles-base.css` (`:root` + dark block) and `styles-round3.css`. The full UI/UX design system doc is still to be written; until then, this file and the prototype are the reference.
+Settled: keep the prototype's look and polish it (no redesign). Source of truth for values: `concepts/the-rail-src/styles-base.css` (`:root` + dark block) and `styles-round3.css`. Navigation, the screen list, the measurement settings (Q16), components and wording are in `docs/ui-ux.md` (Milestone 3 on); this file holds the tokens, type and Hindi style.
 
 ## Brand
 - Name **AlterNote**. Mark: the eight-arm stitch-star + wordmark in Hanken Grotesk 800.
