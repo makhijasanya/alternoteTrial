@@ -17,6 +17,7 @@ AlterNote is a CRM for Indian boutiques: clients and measurements, orders split 
 - `architecture.md`: repos, stack, tenancy and login, permissions, data model, API, concurrency, jobs, integrations, languages, environments, what changed from ADR v1.0.
 - `business-rules.md`: numbering, stages, cancel and refund, bill maths, reminders, measurements, plans and trial.
 - `design.md`: brand, Wine & Ivory tokens, type, key components, Hindi style.
+- Docs written just before the milestone that needs them (B8), in the planning repo's `docs/`: `security.md` (before Milestone 2).
 
 ## Reference
 - Clickable prototype: `concepts/the-rail-src/` (build with `python3 concepts/the-rail-src/build.py` → `concepts/the-rail.html`). Its `core.js` `calc()` is the reference for bill maths.

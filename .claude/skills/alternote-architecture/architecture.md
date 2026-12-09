@@ -130,7 +130,8 @@ Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push 
     "bills":     ["view", "record_payment", "mark_paid", "refund", "add_discount", "add_extra", "switch_gst",
                   "add_earlier_order", "send_reminder", "share"],
     "analytics": ["view"],
-    "settings":  ["team", "roles", "templates", "boutique"]
+    "settings":  ["team", "roles", "templates", "boutique"],
+    "measurements": ["view", "edit"]
   }
   ```
   At sign-in the role's list decides which tabs and screens exist (a missing parent means the tab is absent); it is sent again when the role changes. Each order and bill carries `actions` in the same shape, cut down to what applies to it now. Money changes have a preview call that runs the real maths without saving. The server re-checks every action.
