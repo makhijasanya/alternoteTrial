@@ -136,7 +136,7 @@ Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push 
   ```
   At sign-in the role's list decides which tabs and screens exist (a missing parent means the tab is absent); it is sent again when the role changes. Each order and bill carries `actions` in the same shape, cut down to what applies to it now. Money changes have a preview call that runs the real maths without saving. The server re-checks every action.
 - **Outbox + worker (Settled).** Each change saves an event row in the same transaction; a worker sends push and WhatsApp from those rows, retries, and moves reminders when a date changes. WhatsApp sits behind one seam with three adapters (own number, AlterNote number, prefilled link), since `wa_mode` differs per boutique.
-- **No wrapper yet (Proposed).** MSG91, Razorpay, Shiprocket, the PDF renderer, the number counters and file storage each have one provider: call them directly; add a seam only when a second provider arrives.
+- **No wrapper yet (Proposed).** MSG91, Razorpay, Shiprocket, the PDF renderer, the number counters and file storage each have one provider: call them directly; add a seam only when a second provider arrives. (`src/storage.ts` is where the backend calls S3; it is not a seam.)
 
 ## API conventions
 

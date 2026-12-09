@@ -39,10 +39,10 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 
 ## Files
 
-- One private bucket; each boutique's files sit under its own folder (`b/<boutique id>/…`).
+- One private bucket; each boutique's files sit under its own folder (`<boutique id>/<use>/<random id>`, where the use is `logo`, `client_photo` and later order and chat files). The server signs an upload form for one new file in the caller's own folder, valid 5 minutes, up to 5 MB, images only; a save attaches a file only after the server has checked it is in that folder, uploaded, an image and under 5 MB.
 - The phone asks the server for an upload link. The server checks the person's role, then signs a 5-minute link for one file, in that boutique's folder, with a size limit and an image or document type.
 - Files are shown through read links the server signs for 15 minutes, after the same role check. There are no public links.
-- Photos are shrunk on the phone before upload.
+- Photos are shrunk on the phone before upload, and a client's photo is uploaded only when the client is saved. Files no record points to (a save that failed after its upload) are deleted by a daily sweep (Milestone 6).
 
 ## Secrets and logs
 
@@ -59,7 +59,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 
 India's Digital Personal Data Protection Act lets a person ask a boutique to erase their data.
 - **Delete** (roles with `clients.delete`) hides the client from the register and keeps their history.
-- **Erase** (Admin only) removes the phone, email, birthday, anniversary, notes, measurements and photos for good, and marks the client "Erased". The name stays on past bills, because GST law requires tax invoices to be kept for at least 6 years.
+- **Erase** (Admin only) removes the phone, email, birthday, anniversary, notes, measurements and photos for good, and marks the client "Erased". The name stays on past bills, because GST law requires tax invoices to be kept for at least 6 years. The photo file is deleted before the record is wiped (so a failure can be retried); the bucket's 30-day version history then ages it out, as backups do for the database.
 
 ## What we guard against
 
