@@ -30,14 +30,14 @@ Rules:
 
 Milestone tags say when each arrives. ✓ means built.
 
-**Orders** (M3), the landing screen:
+**Orders** ✓ (M3), the landing screen:
 - a dateline and the role's numbers: in work, due this week, overdue, and "to collect" with `bills.view`;
 - search (client, order number, garment) and filter chips with counts: All, Rush, Overdue, Waiting approval, Alterations, Cancelled;
 - arranged **by delivery date** (day groups on a thread, late ones in the late colour, near ones in zari) or **by stage** (one group per stage);
 - delivered orders fold into "Delivered recently";
 - tailors see only their assigned orders, titled My orders.
 
-**Order ticket** (M3): the tag card at full size.
+**Order ticket** ✓ (M3): the tag card at full size.
 - client (first name only for tailors), order number in mono, delivery countdown, fitting date line;
 - the 6-stop stage bar;
 - parts with their tailors and done ticks, reference photos, brief, tags;
@@ -45,7 +45,7 @@ Milestone tags say when each arrives. ✓ means built.
 - sibling orders of a booking set;
 - the order chat entry (M5) and the bill link (M4, `bills.view`).
 
-**Booking** (M3), from + → New order: client → parts → details → review.
+**Booking** ✓ (M3), from + → New order: client → parts → details → review.
 - **Client:** search, or add one inline.
 - **Parts:** pick a sheet per part; body values prefill from the client, garment values are typed; a tailor per part.
 - **Details:** delivery date, fitting date, tags, brief, up to 5 reference photos, the approver when there are two or more.
@@ -53,15 +53,15 @@ Milestone tags say when each arrives. ✓ means built.
 - After saving, the **measurement sync sheet** asks to update the client's saved measurements: **Update** is primary, "Only this order" secondary (Q18).
 - A booking set (several garments for one client) makes sibling orders sharing one bill.
 
-**Alteration** (M3), from + → New alteration: client, garment description, made by us or not, instructions, up to 3 photos, target measurements (current → target), tailors, delivery date.
+**Alteration** ✓ (M3), from + → New alteration: client, garment description, made by us or not, instructions, up to 3 photos, target measurements (current → target), tailors, delivery date.
 
-**Approvals** (M3): the Waiting approval filter on Orders. Each request shows who asked, what, and the reason, with Approve / Decline. Alerts (M6) also open them.
+**Approvals** ✓ (M3): the Waiting approval filter on Orders. Each request shows who asked, what, and the reason, with Approve / Decline. Alerts (M6) also open them.
 
 **Clients** ✓ (M2a), with these additions:
 - an "In work" dot and a "By upcoming work" arrangement (M3);
 - the client card gains an Orders section (M3) and an Account section (M4).
 
-**Workshop / Bench** (M3): who is making what, by delivery date. For tailors it is their own bench.
+**Workshop / Bench** ✓ (M3): who is making what, by delivery date. For tailors it is their own bench.
 
 **Studio** ✓ (M2a):
 - tiles for Team, Roles, Measurement sheets, Measurements library and Boutique profile;
