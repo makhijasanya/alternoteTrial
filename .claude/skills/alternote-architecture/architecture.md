@@ -123,7 +123,7 @@ Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push 
 - **Allowed actions (Settled).** The apps never get permission keys. The server sends a defined catalog as a parent slug with an array of child slugs, only the allowed ones:
   ```json
   {
-    "clients":   ["view", "add", "edit", "delete"],
+    "clients":   ["view", "add", "edit", "delete", "erase"],
     "orders":    ["view", "book", "edit", "assign_tailor", "mark_part_done", "move_forward", "request_move",
                   "move_back", "reopen", "fitting_approved", "fitting_needs_changes", "cancel", "request_cancel",
                   "approve_request", "reject_request", "open_chat"],
