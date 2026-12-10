@@ -10,9 +10,10 @@ Milestone 10's DevOps doc: where each part runs, what it needs, how to deploy it
 | Database | Postgres 16 on this machine | Supabase Pro, Mumbai (`ap-south-1`), through its poolers |
 | Files (photos, logo, chat files) | the local S3 stand-in (`npm run s3:local`) | a private AWS S3 bucket in Mumbai |
 | Scheduled sends (the worker) | the dev server, every minute | Supabase Cron calls `POST /api/v1/internal/outbox/run` every minute (`ops/supabase-cron.sql`) |
-| SMS codes | written to the server log | MSG91 (the sender still has to be built; see below) |
-| Push alerts | written to the log | Expo push, once the app has an Expo project |
+| SMS codes | written to the server log | MSG91, once `MSG91_AUTH_KEY` and `MSG91_FLOW_ID` are set |
+| Push alerts | none (no Expo project yet) | Expo push, once the app has an Expo project; Android also needs a free Firebase key, iPhones the paid Apple account |
 | WhatsApp to clients | written to the log, or opened on the phone | a provider, once one is chosen |
+| Error reports | none | Sentry (free Developer plan), once each part has its DSN |
 | Web dashboard (`alternote_web`) | `npm run dev` | a second Vercel project in Mumbai |
 | Phone app (`alternote_beta`) | Expo, and the web preview | EAS builds: `preview` (installed directly on pilot phones) and `production` (the stores) |
 
@@ -26,22 +27,23 @@ A staging copy, meaning a second Supabase project and Vercel preview deployments
 | | `MIGRATE_DATABASE_URL` | Supabase's session pooler (port 5432) as the owner `postgres.<project ref>`; only for migrations, never given to the running API |
 | | `JWT_SECRET`, `WORKER_SECRET` | long random strings; the setup script makes them |
 | | `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the Mumbai bucket and an IAM user that may only use it. No `S3_ENDPOINT` in production |
+| | `MSG91_AUTH_KEY`, `MSG91_FLOW_ID` | MSG91's key and the Flow that uses the DLT-approved template (the code is its `OTP` variable) |
+| | `SENTRY_DSN` | the alternote-api Sentry project |
 | | `OTP_MODE` | not set in production (`log` is refused there) |
-| Dashboard (Vercel) | `BACKEND_URL` | the API's address |
-| App (EAS) | `EXPO_PUBLIC_API_URL` | the API's address, in the `preview` and `production` environments on expo.dev |
+| Dashboard (Vercel) | `BACKEND_URL`, `NEXT_PUBLIC_SENTRY_DSN` | the API's address; the alternote-web Sentry project |
+| App (EAS) | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SENTRY_DSN` | the API's address and the alternote-app Sentry project, in the `preview` and `production` environments on expo.dev |
 
 The code reads `S3_*`, not `AWS_*`, names, because hosts keep those for themselves. The setup script keeps every value in `alternote_backend/.env.production`, which is git-ignored. Keep a copy in the owner's password manager.
 
 ## Still to build before real users
 
-- **SMS codes:**
-  - the MSG91 sender in `src/services/otp.ts`;
-  - India's DLT rules mean the message template, its id and the sender id come from the MSG91 account after registration;
-  - so the sender is written and tested against that account (decision B21);
-  - until then, production refuses to start a signup.
-- **Push alerts:** registering the phone's push token with `expo-notifications`, once `eas init` has given the app a project id.
 - **WhatsApp:** the provider's adapter, once one is chosen.
-- **Later, each when its account exists:** Razorpay (subscriptions and payment links), and Sentry (error reports, R10).
+- **Razorpay:** subscriptions and payment links, once its account exists.
+
+The SMS sender, push alerts and error reports are built (decision B23) but have never met the real services. At go-live:
+- **MSG91:** sign up with your own number and see the code arrive. The sender follows MSG91's API as their npm package calls it, so check it against their current documentation too.
+- **Push:** book an order on one pilot phone and see the tailor's alert arrive; tap it and the order opens.
+- **Sentry:** each project shows its first error once something fails. Reports carry the kind of error, its stack and the route, never names, phones or measurements.
 
 ## Deploying
 
@@ -82,7 +84,7 @@ The order matters: migrations go out before the code that needs them.
 - **Uptime:** any uptime checker on `GET /api/v1/health`, every 5 minutes, alerting the owner.
 - **Logs:** Vercel's function logs for errors, and Supabase's logs and usage page (database size, connections).
 - **The worker:** a weekly look at what failed to send, as the owner in the SQL editor: `select kind, count(*) from outbox where status = 'failed' group by kind;`.
-- **Errors:** Sentry on the API, dashboard and app, once there is an account (R10).
+- **Errors:** Sentry on the API, dashboard and phones, once each has its DSN (B23).
 
 ## When something breaks
 

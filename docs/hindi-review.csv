@@ -1,0 +1,889 @@
+﻿Screen area,English,Hindi,Staff's comment,Key
+App: Common,Show,दिखाएँ,,app:common.show
+App: Common,Hide,छिपाएँ,,app:common.hide
+App: Common,Back,वापस,,app:common.back
+App: Common,Cancel,रहने दें,,app:common.cancel
+App: Common,Preview: {text},Preview: {text},,app:common.demo
+App: Common,Save,Save करें,,app:common.save
+App: Welcome,"Orders, measurements and bills for your boutique, in one place.","आपके boutique के orders, नाप और bills, एक ही जगह।",,app:welcome.tagline
+App: Welcome,Sign in,Sign in करें,,app:welcome.signIn
+App: Welcome,Create boutique account,Boutique account बनाएँ,,app:welcome.start
+App: Sign in,Sign in,Sign in करें,,app:signIn.title
+App: Sign in,Use your own mobile number. We find your boutique from it.,अपना mobile number डालें। उसी से आपका boutique मिल जाएगा।,,app:signIn.sub
+App: Sign in,Mobile number,Mobile number,,app:signIn.phone
+App: Sign in,Enter your 10-digit mobile number.,10 अंकों का mobile number डालें।,,app:signIn.phoneInvalid
+App: Sign in,Continue,आगे बढ़ें,,app:signIn.continue
+App: Sign in,"Priya 98765 43210 · Ramesh, in two boutiques 98765 43212 · Salma, first sign-in 98765 43214","Priya 98765 43210 · Ramesh, दो boutiques में 98765 43212 · Salma, पहली बार 98765 43214",,app:signIn.demo
+App: Sign in,New to AlterNote? Start a boutique,AlterNote पर नए हैं? Boutique शुरू करें,,app:signIn.startLink
+App: Password,Your password,आपका password,,app:password.title
+App: Password,+91 {phone},+91 {phone},,app:password.sub
+App: Password,Password,Password,,app:password.label
+App: Password,Enter your password.,Password डालें।,,app:password.required
+App: Password,First time? Use the temporary password your boutique gave you. You’ll set your own next.,पहली बार? Boutique से मिला temporary password डालें। उसके बाद आप अपना password बनाएँगे।,,app:password.firstTime
+App: Password,Sign in,Sign in करें,,app:password.signIn
+App: Password,Forgot password?,Password भूल गए?,,app:password.forgot
+App: Password,Change number,Number बदलें,,app:password.changeNumber
+App: Password,password boutique (Salma: salma123),password boutique (Salma: salma123),,app:password.demo
+App: Boutiques,Choose your boutique,Boutique चुनें,,app:boutiques.title
+App: Boutiques,"{count, plural, one {You’re on # team.} other {You’re on # teams.}}","{count, plural, one {आप # team में हैं।} other {आप # teams में हैं।}}",,app:boutiques.sub
+App: Boutiques,{city} · {role},{city} · {role},,app:boutiques.role
+App: No boutique,No boutique has added this number,किसी boutique ने यह number नहीं जोड़ा,,app:noBoutique.title
+App: No boutique,+91 {phone} isn’t on any team yet. Ask the boutique owner to add you in Team.,+91 {phone} अभी किसी team में नहीं है। Boutique owner से कहें कि Team में आपको जोड़ दें।,,app:noBoutique.sub
+App: No boutique,Start my own boutique,अपना boutique शुरू करें,,app:noBoutique.start
+App: No boutique,Try another number,दूसरा number डालें,,app:noBoutique.another
+App: Code,Check your messages,अपने messages देखें,,app:code.title
+App: Code,Enter the 6-digit code sent to +91 {phone}.,+91 {phone} पर भेजा गया 6 अंकों का code डालें।,,app:code.sub
+App: Code,6-digit code,6 अंकों का code,,app:code.label
+App: Code,Enter all 6 digits.,पूरे 6 अंक डालें।,,app:code.incomplete
+App: Code,Verify,Verify करें,,app:code.verify
+App: Code,Send a new code,नया code भेजें,,app:code.resend
+App: Code,New code in {seconds}s,{seconds}s में नया code,,app:code.resendIn
+App: Code,the code is 482913,code 482913 है,,app:code.demo
+App: New password,Set your own password,अपना password बनाएँ,,app:newPassword.setupTitle
+App: New password,Only you will know it. Your boutique’s temporary password stops working.,यह सिर्फ़ आपको पता होगा। Boutique का temporary password अब काम नहीं करेगा।,,app:newPassword.setupSub
+App: New password,Choose a new password,नया password चुनें,,app:newPassword.resetTitle
+App: New password,Your number is confirmed.,आपका number confirm हो गया।,,app:newPassword.resetSub
+App: New password,New password,नया password,,app:newPassword.password
+App: New password,At least 8 characters.,कम से कम 8 अक्षर।,,app:newPassword.passwordHint
+App: New password,App PIN,App PIN,,app:newPassword.pin
+App: New password,4 digits. Opens the app each day; fingerprint works too.,4 अंक। रोज़ app खोलने के लिए; fingerprint भी चलेगा।,,app:newPassword.pinHint
+App: New password,Save and continue,Save करके आगे बढ़ें,,app:newPassword.save
+App: Reset result,Password changed,Password बदल गया,,app:resetResult.doneTitle
+App: Reset result,Sign in with your new password. Your other phones were signed out.,नए password से sign in करें। आपके बाकी phones से sign out हो गया है।,,app:resetResult.doneSub
+App: Reset result,Waiting for your boutiques,Boutiques का इंतज़ार,,app:resetResult.waitingTitle
+App: Reset result,"You were away for a while, so the Admin of {boutiques} must confirm it’s you. Sign in with the new password once they have.","आप काफ़ी दिनों बाद आए हैं, इसलिए {boutiques} के Admin को confirm करना होगा कि यह आप ही हैं। उसके बाद नए password से sign in करें।",,app:resetResult.waitingSub
+App: Reset result,Go to sign in,Sign in पर जाएँ,,app:resetResult.signIn
+App: Forgot,Forgot password,Password भूल गए,,app:forgot.title
+App: Forgot,We’ll send a code to your number. Only you can reset your password.,हम आपके number पर code भेजेंगे। Password सिर्फ़ आप ही बदल सकते हैं।,,app:forgot.sub
+App: Forgot,Send code,Code भेजें,,app:forgot.send
+App: Signup,Create your boutique account,Boutique account बनाएँ,,app:signup.title
+App: Signup,"You sign in with your own number and password, and you become the first Admin.","आप अपने number और password से sign in करेंगे, और पहले Admin बनेंगे।",,app:signup.sub
+App: Signup,You,आप,,app:signup.you
+App: Signup,Your name,आपका नाम,,app:signup.name
+App: Signup,Your mobile number,आपका mobile number,,app:signup.phone
+App: Signup,You sign in with this. We send a 6-digit code to confirm it.,इसी से sign in होगा। Confirm करने के लिए हम 6 अंकों का code भेजेंगे।,,app:signup.phoneHint
+App: Signup,Your password,आपका password,,app:signup.password
+App: Signup,App PIN,App PIN,,app:signup.pin
+App: Signup,Your boutique,आपका boutique,,app:signup.boutique
+App: Signup,Boutique name,Boutique का नाम,,app:signup.boutiqueName
+App: Signup,Email,Email,,app:signup.email
+App: Signup,City,शहर,,app:signup.city
+App: Signup,Boutique code,Boutique code,,app:signup.code
+App: Signup,"A short unique name for invite links, like alternote.in/priyacouture. Nobody types it to sign in.","Invite links के लिए छोटा और अलग नाम, जैसे alternote.in/priyacouture। Sign in में इसकी ज़रूरत नहीं।",,app:signup.codeHint
+App: Signup,GSTIN (optional),GSTIN (ज़रूरी नहीं),,app:signup.gstin
+App: Signup,Only if you charge GST. You can add it later.,सिर्फ़ तब जब आप GST लेते हैं। बाद में भी जोड़ सकते हैं।,,app:signup.gstinHint
+App: Signup,Send verification code,Verification code भेजें,,app:signup.send
+App: Signup,Already registered? Sign in,पहले से account है? Sign in करें,,app:signup.signInLink
+App: Validate,Fill this in.,यह भरें।,,app:validate.required
+App: Validate,Use at least 8 characters.,कम से कम 8 अक्षर रखें।,,app:validate.password
+App: Validate,Use exactly 4 digits.,ठीक 4 अंक रखें।,,app:validate.pin
+App: Validate,Enter an email like name@gmail.com.,name@gmail.com जैसा email डालें।,,app:validate.email
+App: Validate,"Use 4 to 20 lowercase letters, numbers, dots or underscores.","4 से 20 छोटे अक्षर, अंक, dot या underscore रखें।",,app:validate.code
+App: Validate,"A GSTIN is 15 characters, like 08ABCDE1234F1Z5. Leave it empty to add later.","GSTIN 15 अक्षरों का होता है, जैसे 08ABCDE1234F1Z5। बाद में जोड़ना हो तो खाली छोड़ें।",,app:validate.gstin
+App: Validate,Enter a date like 25-12-1990.,तारीख़ ऐसे डालें: 25-12-1990।,,app:validate.date
+App: Validate,A UPI ID looks like name@bank.,UPI ID ऐसी होती है: name@bank।,,app:validate.upi
+App: Pin,"Hi {name}, enter your PIN","Hi {name}, अपना PIN डालें",,app:pin.title
+App: Pin,Use fingerprint,Fingerprint से खोलें,,app:pin.fingerprint
+App: Pin,Open AlterNote,AlterNote खोलें,,app:pin.fingerprintPrompt
+App: Pin,Not you? Sign out,आप नहीं हैं? Sign out करें,,app:pin.notYou
+App: Pin,{count} of 4 digits entered,4 में से {count} अंक डाले गए,,app:pin.entered
+App: Pin,Delete last digit,आख़िरी अंक हटाएँ,,app:pin.delete
+App: Pin,PIN 1234,PIN 1234,,app:pin.demo
+App: Pin,"{count, plural, one {Wrong PIN. # more try before AlterNote needs the internet to open.} other {Wrong PIN. # more tries before AlterNote needs the internet to open.}}","{count, plural, one {गलत PIN। # और कोशिश, फिर AlterNote खोलने के लिए internet चाहिए।} other {गलत PIN। # और कोशिशें, फिर AlterNote खोलने के लिए internet चाहिए।}}",,app:pin.wrongOffline
+App: Pin,Connect to the internet to open AlterNote this time.,इस बार AlterNote खोलने के लिए internet से जुड़ें।,,app:pin.needsInternet
+App: Tabs,Orders,Orders,,app:tabs.orders
+App: Tabs,My orders,मेरे Orders,,app:tabs.myOrders
+App: Tabs,Clients,Clients,,app:tabs.clients
+App: Tabs,Workshop,Workshop,,app:tabs.workshop
+App: Tabs,Bench,मेरा काम,,app:tabs.bench
+App: Tabs,Studio,Studio,,app:tabs.studio
+App: Tabs,Bills,Bills,,app:tabs.bills
+App: Tabs,Messages,Messages,,app:tabs.messages
+App: Account,Your account,आपका account,,app:account.open
+App: Account,{phone} · {boutique} · {role},{phone} · {boutique} · {role},,app:account.sub
+App: Account,Language,भाषा,,app:account.language
+App: Account,English,English,,app:account.english
+App: Account,हिंदी,हिंदी,,app:account.hindi
+App: Account,Switch boutique,Boutique बदलें,,app:account.switch
+App: Account,Sign out,Sign out करें,,app:account.signOut
+App: Create,"Add an order, alteration or client","Order, alteration या client जोड़ें",,app:create.open
+App: Create,Add,जोड़ें,,app:create.title
+App: Create,New order,नया order,,app:create.order
+App: Create,New alteration,नया alteration,,app:create.alteration
+App: Create,New client,नया client,,app:create.client
+App: Dates,"{count, plural, =0 {Today} one {Tomorrow} other {In # days}}","{count, plural, =0 {आज} one {कल} other {# दिन में}}",,app:dates.due
+App: Dates,"{count, plural, one {# day late} other {# days late}}","{count, plural, one {# दिन देर} other {# दिन देर}}",,app:dates.late
+App: Stages,Stage {n} of {total}: {stage},Stage {n} / {total}: {stage},,app:stages.bar
+App: Stages,Received,मिला,,app:stages.received
+App: Stages,In progress,काम चालू,,app:stages.in_progress
+App: Stages,For fitting,Fitting के लिए,,app:stages.for_fitting
+App: Stages,Fitting approved,Fitting ठीक,,app:stages.fitting_approved
+App: Stages,Completed,तैयार,,app:stages.completed
+App: Stages,Delivered,दे दिया,,app:stages.delivered
+App: Orders,"Namaste, {name}","नमस्ते, {name}",,app:orders.hello
+App: Orders,"{date, date, ::EEEEdMMMM} · {boutique}","{date, date, ::EEEEdMMMM} · {boutique}",,app:orders.dateline
+App: Orders,in work,काम में,,app:orders.sums.inWork
+App: Orders,due this week,इस हफ़्ते देने हैं,,app:orders.sums.thisWeek
+App: Orders,overdue,देर हो गई,,app:orders.sums.overdue
+App: Orders,Search,खोजें,,app:orders.search
+App: Orders,"Client, order number or garment","Client, order number या कपड़ा",,app:orders.searchHint
+App: Orders,Show,दिखाएँ,,app:orders.show
+App: Orders,{name} · {count},{name} · {count},,app:orders.filterCount
+App: Orders,All,सब,,app:orders.filter.all
+App: Orders,Rush,Rush,,app:orders.filter.rush
+App: Orders,Overdue,देर वाले,,app:orders.filter.overdue
+App: Orders,Waiting approval,Approval बाकी,,app:orders.filter.waiting
+App: Orders,Alterations,Alterations,,app:orders.filter.alterations
+App: Orders,Cancelled,Cancel हुए,,app:orders.filter.cancelled
+App: Orders,Arrange,क्रम,,app:orders.arrange
+App: Orders,By delivery date,Delivery date से,,app:orders.byDate
+App: Orders,By stage,Stage से,,app:orders.byStage
+App: Orders,"{date, date, ::EEEdMMM}","{date, date, ::EEEdMMM}",,app:orders.day
+App: Orders,Delivered recently,हाल में दिए गए,,app:orders.delivered
+App: Orders,Cancelled,Cancel हुए,,app:orders.cancelledGroup
+App: Orders,No orders match “{q}”.,“{q}” से कोई order नहीं मिला।,,app:orders.noMatch
+App: Orders,No orders here yet.,यहाँ अभी कोई order नहीं।,,app:orders.empty
+App: Orders,No orders due. Tap + to book one.,कोई order बाकी नहीं। + दबाकर order लें।,,app:orders.emptyBook
+App: Orders,Rush,Rush,,app:orders.stamp.rush
+App: Orders,Bridal,Bridal,,app:orders.stamp.bridal
+App: Orders,Alteration,Alteration,,app:orders.stamp.alteration
+App: Orders,Waiting,Approval बाकी,,app:orders.stamp.waiting
+App: Orders,Needs a tailor,Tailor चाहिए,,app:orders.stamp.needsTailor
+App: Orders,Cancelled,Cancel,,app:orders.stamp.cancelled
+App: Orders,{done} of {total} done,{total} में से {done} हो गए,,app:orders.partsDone
+App: Orders,Rush,Rush,,app:orders.tag.Rush
+App: Orders,Bridal,Bridal,,app:orders.tag.Bridal
+App: Orders,VIP,VIP,,app:orders.tag.VIP
+App: Orders,New design,नया design,,app:orders.tag.New design
+App: Order,"{to, select, in_progress {Start work} for_fitting {Ready for fitting} completed {Mark completed} delivered {Mark delivered} other {Move to {stage}}}","{to, select, in_progress {काम शुरू करें} for_fitting {Fitting के लिए तैयार} completed {तैयार हो गया} delivered {Client को दे दिया} other {{stage} पर ले जाएँ}}",,app:order.act.move_forward
+App: Order,Ask to move to {stage},Approval माँगें: {stage},,app:order.act.request_move
+App: Order,Fitting approved,Fitting ठीक,,app:order.act.fitting_approved
+App: Order,Needs changes,बदलाव चाहिए,,app:order.act.fitting_needs_changes
+App: Order,Move back to {stage},वापस {stage} पर,,app:order.act.move_back
+App: Order,Reopen,फिर खोलें,,app:order.act.reopen
+App: Order,Cancel this order,Order cancel करें,,app:order.act.cancel
+App: Order,Ask to cancel this order,Order cancel करने को कहें,,app:order.act.request_cancel
+App: Order,It moves to {stage}.,Order {stage} पर जाएगा।,,app:order.sure.move_forward
+App: Order,Your approver gets the request. The order moves when they approve.,Approver को request जाएगी। मंज़ूरी के बाद order आगे बढ़ेगा।,,app:order.sure.request_move
+App: Order,The fitting went well. It moves to Fitting approved.,"Fitting ठीक रही। Order ""Fitting ठीक"" पर जाएगा।",,app:order.sure.fitting_approved
+App: Order,It goes back to In progress. Note what needs changing.,"Order वापस ""काम चालू"" पर जाएगा। क्या बदलना है, लिखें।",,app:order.sure.fitting_needs_changes
+App: Order,It goes back to {stage}. Say why.,Order वापस {stage} पर जाएगा। वजह लिखें।,,app:order.sure.move_back
+App: Order,It goes back to Completed. Say why.,"Order वापस ""तैयार"" पर जाएगा। वजह लिखें।",,app:order.sure.reopen
+App: Order,The order stops here. The reason stays on it.,Order यहीं रुक जाएगा। वजह order पर रहेगी।,,app:order.sure.cancel
+App: Order,Your approver decides. The order stays as it is until then.,Approver तय करेंगे। तब तक order जैसा है वैसा रहेगा।,,app:order.sure.request_cancel
+App: Order,Say why it goes back.,वापस भेजने की वजह लिखें।,,app:order.reasonNeeded
+App: Order,"Enter the charge in rupees, like 500.","Charge रुपयों में लिखें, जैसे 500।",,app:order.chargeInvalid
+App: Order,Made here,यहीं बना,,app:order.madeHere
+App: Order,Made elsewhere,कहीं और बना,,app:order.madeElsewhere
+App: Order,"Delivery {date, date, ::EEEdMMM} · {when}","Delivery {date, date, ::EEEdMMM} · {when}",,app:order.delivery
+App: Order,"Fitting {date, date, ::EEEdMMM}","Fitting {date, date, ::EEEdMMM}",,app:order.fitting
+App: Order,Cancelled: {reason}.,Cancel हुआ: {reason}।,,app:order.cancelled
+App: Order,Charge {amount}.,Charge {amount}।,,app:order.charge
+App: Order,{name} asked to move it to {stage}.,{name} ने इसे {stage} पर ले जाने को कहा है।,,app:order.waitingMove
+App: Order,{name} asked to cancel it.,{name} ने इसे cancel करने को कहा है।,,app:order.waitingCancel
+App: Order,{name} (removed),{name} (हटाए गए),,app:order.removed
+App: Order,Approve,मंज़ूर करें,,app:order.approve
+App: Order,Decline,मना करें,,app:order.decline
+App: Order,A part has no tailor. Assign one so the work goes on.,"एक हिस्से का कोई tailor नहीं है। काम चलता रहे, इसलिए tailor चुनें।",,app:order.needsTailor
+App: Order,This order’s approver was removed from the team. The Admins decide for now.,इस order के approver team से हट गए हैं। अभी Admins तय करेंगे।,,app:order.approverRemoved
+App: Order,Parts,हिस्से,,app:order.parts
+App: Order,No tailor yet,अभी कोई tailor नहीं,,app:order.noTailor
+App: Order,Done,हो गया,,app:order.partDone
+App: Order,Done,हो गया,,app:order.partIsDone
+App: Order,Change tailors,Tailor बदलें,,app:order.changeTailors
+App: Order,Save tailors,Tailor save करें,,app:order.saveTailors
+App: Order,Changes,बदलाव,,app:order.changes
+App: Order,{current} → {target},{current} → {target},,app:order.change
+App: Order,Instructions,निर्देश,,app:order.instructions
+App: Order,Brief,काम का ब्योरा,,app:order.brief
+App: Order,Reference photos,Reference photos,,app:order.references
+App: Order,Reference photo {n},Reference photo {n},,app:order.reference
+App: Order,Approver: {name},Approver: {name},,app:order.approver
+App: Order,Approver: the Admins,Approver: Admins,,app:order.adminsDecide
+App: Order,On the same bill,इसी bill पर,,app:order.siblings
+App: Order,Edit dates and brief,तारीख़ और ब्योरा बदलें,,app:order.edit
+App: Order,Save,Save करें,,app:order.saveEdit
+App: Order,What needs changing (optional),क्या बदलना है (ज़रूरी नहीं),,app:order.note
+App: Order,Reason,वजह,,app:order.reason
+App: Order,Prefer not to say,नहीं बताना चाहते,,app:order.preferNot
+App: Order,Cancellation charge (optional),Cancel charge (ज़रूरी नहीं),,app:order.cancelCharge
+App: Order,Reason: {reason}.,वजह: {reason}।,,app:order.waitingReason
+App: Order,{done} of {total} parts are done. It can still go for fitting.,{total} में से {done} हिस्से हुए हैं। फिर भी fitting के लिए भेज सकते हैं।,,app:order.partsNotDone
+App: Order,No approver is picked for this order. The Admins decide until one is.,इस order का कोई approver नहीं चुना गया। तब तक Admins तय करेंगे।,,app:order.approverNeeded
+App: Order,Open the bill,Bill खोलें,,app:order.openBill
+App: Order,Make the bill,Bill बनाएँ,,app:order.makeBill
+App: Order,An alteration’s bill is made by hand: what was done and its price.,Alteration का bill हाथ से बनता है: क्या किया और उसका दाम।,,app:order.makeBillSub
+App: Order,Add a line,और line जोड़ें,,app:order.addLine
+App: Order,Tell the client on WhatsApp,Client को WhatsApp पर बताएँ,,app:order.tellClient
+App: Order,WhatsApp message: {text},WhatsApp message: {text},,app:order.messagePreview
+App: Booking,Who is it for?,किसके लिए?,,app:booking.step.client
+App: Booking,Garments,कपड़े,,app:booking.step.parts
+App: Booking,Details,Details,,app:booking.step.details
+App: Booking,Review,Review,,app:booking.step.review
+App: Booking,New order,नया order,,app:booking.newOrder
+App: Booking,Product {n},Product {n},,app:booking.product
+App: Booking,Client,Client,,app:booking.findClient
+App: Booking,Add a new client,नया client जोड़ें,,app:booking.newClient
+App: Booking,Price,दाम,,app:booking.price
+App: Booking,Tailors,Tailors,,app:booking.tailors
+App: Booking,Remove {name},{name} हटाएँ,,app:booking.removePart
+App: Booking,Add a garment,कपड़ा जोड़ें,,app:booking.addGarment
+App: Booking,Add another garment to this order,इस order में और कपड़ा जोड़ें,,app:booking.addAnother
+App: Booking,"A set (like blouse, lehenga and dupatta) is one order with several garments. Each garment can have its own tailor.","Set (जैसे blouse, lehenga और dupatta) एक order है जिसमें कई कपड़े हैं। हर कपड़े का अपना tailor हो सकता है।",,app:booking.setHint
+App: Booking,Next: details,आगे: details,,app:booking.toDetails
+App: Booking,Delivery date,Delivery की तारीख़,,app:booking.delivery
+App: Booking,Tailors and approvers get an alert 48 hours before.,Tailors और approvers को 48 घंटे पहले alert जाएगा।,,app:booking.deliveryHint
+App: Booking,Fitting date (optional),Fitting की तारीख़ (ज़रूरी नहीं),,app:booking.fittingOptional
+App: Booking,Tags,Tags,,app:booking.tags
+App: Booking,"Fabric, neckline, lining, anything the tailor must not change","कपड़ा, गला, lining, जो tailor को नहीं बदलना है",,app:booking.briefHint
+App: Booking,Approver,Approver,,app:booking.approver
+App: Booking,Next: review,आगे: review,,app:booking.toReview
+App: Booking,Reference photos · {n} of {max},Reference photos · {max} में से {n},,app:booking.references
+App: Booking,Edit,बदलें,,app:booking.editProduct
+App: Booking,Remove,हटाएँ,,app:booking.removeProduct
+App: Booking,Add another product to this bill,इसी bill में और product जोड़ें,,app:booking.addProduct
+App: Booking,Bill,Bill,,app:booking.bill
+App: Booking,Total,कुल,,app:booking.total
+App: Booking,Discount,छूट,,app:booking.discount
+App: Booking,Advance received,Advance मिला,,app:booking.advance
+App: Booking,Up to the bill’s total. Extra charges go on the bill later.,Bill के कुल तक। Extra charges बाद में bill पर जुड़ेंगे।,,app:booking.gstLater
+App: Booking,Paid by,कैसे मिला,,app:booking.method
+App: Booking,Cash,Cash,,app:booking.methods.cash
+App: Booking,UPI,UPI,,app:booking.methods.upi
+App: Booking,Card,Card,,app:booking.methods.card
+App: Booking,Bank transfer,Bank transfer,,app:booking.methods.bank
+App: Booking,"{count, plural, one {Place order} other {Place # orders}}","{count, plural, one {Order लें} other {# orders लें}}",,app:booking.place
+App: Booking,Which garment?,कौन सा कपड़ा?,,app:booking.pickSheet
+App: Booking,Add at least one garment.,कम से कम एक कपड़ा जोड़ें।,,app:booking.noParts
+App: Booking,Enter each garment’s price in rupees.,हर कपड़े का दाम रुपयों में लिखें।,,app:booking.priceInvalid
+App: Booking,Enter the delivery date as DD-MM-YYYY.,Delivery की तारीख़ DD-MM-YYYY में लिखें।,,app:booking.deliveryInvalid
+App: Booking,"Enter the fitting date as DD-MM-YYYY, or leave it empty.","Fitting की तारीख़ DD-MM-YYYY में लिखें, या खाली छोड़ें।",,app:booking.fittingInvalid
+App: Booking,The fitting comes before delivery.,Fitting delivery से पहले होती है।,,app:booking.fittingAfter
+App: Booking,Add a price: the total must be more than zero.,दाम लिखें: कुल शून्य से ज़्यादा होना चाहिए।,,app:booking.priceNeeded
+App: Booking,The discount can’t be more than the total.,छूट कुल से ज़्यादा नहीं हो सकती।,,app:booking.discountInvalid
+App: Booking,The advance can’t be more than the bill’s total.,Advance bill के कुल से ज़्यादा नहीं हो सकता।,,app:booking.advanceInvalid
+App: Alteration,New alteration,नया alteration,,app:alteration.title
+App: Alteration,Say which garment this is.,बताएँ कि कौन सा कपड़ा है।,,app:alteration.garmentNeeded
+App: Alteration,Garment,कपड़ा,,app:alteration.garment
+App: Alteration,"For example, cotton blouse, wedding sherwani","जैसे cotton blouse, शादी की sherwani",,app:alteration.garmentHint
+App: Alteration,Made by this boutique,इसी boutique में बना,,app:alteration.madeHere
+App: Alteration,Helps tailors find the original pattern.,इससे tailor को पुराना pattern मिल जाता है।,,app:alteration.madeHereHint
+App: Alteration,"What to change, and what must not be touched","क्या बदलना है, और क्या नहीं छूना",,app:alteration.instructionsHint
+App: Alteration,Where,कहाँ,,app:alteration.where
+App: Alteration,Now,अभी,,app:alteration.now
+App: Alteration,Make it,इतना करें,,app:alteration.makeIt
+App: Alteration,Add another change,और बदलाव जोड़ें,,app:alteration.addChange
+App: Alteration,Take in alteration,Alteration लें,,app:alteration.save
+App: Sync,Update {name}’s saved measurements?,{name} के saved नाप बदलें?,,app:sync.title
+App: Sync,This order has measurements that differ from the ones saved on the client.,इस order के कुछ नाप client के saved नाप से अलग हैं।,,app:sync.sub
+App: Sync,Update saved measurements,Saved नाप बदलें,,app:sync.update
+App: Sync,Only this order,सिर्फ़ इस order में,,app:sync.only
+App: Bills,Bills,Bills,,app:bills.title
+App: Bills,"{count, plural, one {# bill} other {# bills}}","{count, plural, one {# bill} other {# bills}}",,app:bills.count
+App: Bills,to collect,लेने बाकी,,app:bills.toCollect
+App: Bills,to refund,लौटाने बाकी,,app:bills.toRefund
+App: Bills,Search,खोजें,,app:bills.search
+App: Bills,"Client, bill or order number","Client, bill या order number",,app:bills.searchHint
+App: Bills,Show,दिखाएँ,,app:bills.show
+App: Bills,All,सब,,app:bills.filter.all
+App: Bills,Due,बाकी,,app:bills.filter.due
+App: Bills,Refund due,Refund देना है,,app:bills.filter.refund
+App: Bills,Paid,मिल गया,,app:bills.filter.paid
+App: Bills,Merged,जोड़ दिया,,app:bills.state.merged
+App: Bills,{amount} to refund,{amount} लौटाने हैं,,app:bills.state.refund_due
+App: Bills,Cancelled,Cancel हुआ,,app:bills.state.void
+App: Bills,Paid,मिल गया,,app:bills.state.paid
+App: Bills,{amount} due,{amount} बाकी,,app:bills.state.partially_paid
+App: Bills,{amount} due,{amount} बाकी,,app:bills.state.pending
+App: Bills,No bills yet. A bill is made when an order is booked.,अभी कोई bill नहीं। Order लेने पर bill बनता है।,,app:bills.empty
+App: Bills,Merged,जोड़ दिया,,app:bills.status.merged
+App: Bills,Refund due,Refund देना है,,app:bills.status.refund_due
+App: Bills,Cancelled,Cancel हुआ,,app:bills.status.void
+App: Bills,Paid,मिल गया,,app:bills.status.paid
+App: Bills,Part paid,कुछ मिला,,app:bills.status.partially_paid
+App: Bills,Pending,बाकी,,app:bills.status.pending
+App: Bills,Tax invoice,Tax invoice,,app:bills.taxInvoice
+App: Bills,Bill,Bill,,app:bills.plainBill
+App: Bills,Added to bill {number}. Its money counts there.,Bill {number} में जोड़ दिया। पैसे वहीं गिने जाएँगे।,,app:bills.mergedInto
+App: Bills,{label} (cancelled),{label} (cancel),,app:bills.cancelledLine
+App: Bills,GST {rate}%,GST {rate}%,,app:bills.gst
+App: Bills,{label} · GST {rate}%,{label} · GST {rate}%,,app:bills.lineRate
+App: Bills,GST,GST,,app:bills.gstMixed
+App: Bills,GST rate,GST rate,,app:bills.rate
+App: Bills,Remove {label}?,{label} हटाएँ?,,app:bills.removeTitle
+App: Bills,Remove,हटाएँ,,app:bills.remove
+App: Bills,Total,कुल,,app:bills.total
+App: Bills,Paid,मिला,,app:bills.paid
+App: Bills,To refund,लौटाने हैं,,app:bills.owedBack
+App: Bills,Balance due,पैसे बाकी,,app:bills.balance
+App: Bills,UPI QR code to pay {amount},{amount} देने का UPI QR code,,app:bills.qr
+App: Bills,Scan with any UPI app to pay {amount}.,किसी भी UPI app से scan करके {amount} दें।,,app:bills.scan
+App: Bills,Share the payment link,Payment link भेजें,,app:bills.shareLink
+App: Bills,Please pay {amount} for {number}: {link},कृपया {number} के लिए {amount} दें: {link},,app:bills.payMessage
+App: Bills,Record payment,पैसे मिले,,app:bills.recordPayment
+App: Bills,Mark fully paid,पूरा मिल गया,,app:bills.markPaid
+App: Bills,Record refund,Refund दिया,,app:bills.refund
+App: Bills,Add discount,छूट जोड़ें,,app:bills.addDiscount
+App: Bills,Add extra charge,Extra charge जोड़ें,,app:bills.addExtra
+App: Bills,Tax invoice (GST {rate}%),Tax invoice (GST {rate}%),,app:bills.gstSwitch
+App: Bills,With GST the bill is a tax invoice with your GSTIN.,GST के साथ bill आपके GSTIN वाला tax invoice बनता है।,,app:bills.gstHint
+App: Bills,Add an earlier order,पहले का order जोड़ें,,app:bills.addEarlier
+App: Bills,Share as PDF,PDF भेजें,,app:bills.sharePdf
+App: Bills,Money in and out,आए और गए पैसे,,app:bills.payments
+App: Bills,Advance,Advance,,app:bills.kind.advance
+App: Bills,Payment,Payment,,app:bills.kind.payment
+App: Bills,Paid in full,पूरा मिला,,app:bills.kind.full
+App: Bills,Refund,Refund,,app:bills.kind.refund
+App: Bills,Reversed,वापस लिया,,app:bills.kind.reversal
+App: Bills,"{at, date, ::dMMM}","{at, date, ::dMMM}",,app:bills.at
+App: Bills,Orders on this bill,इस bill के orders,,app:bills.orders
+App: Bills,Bills added here,यहाँ जोड़े गए bills,,app:bills.mergedHere
+App: Bills,Record payment,पैसे मिले,,app:bills.sheet.payment
+App: Bills,Mark fully paid,पूरा मिल गया,,app:bills.sheet.full
+App: Bills,Record refund,Refund दिया,,app:bills.sheet.refund
+App: Bills,Add discount,छूट जोड़ें,,app:bills.sheet.discount
+App: Bills,Add extra charge,Extra charge जोड़ें,,app:bills.sheet.extra
+App: Bills,Change GST rate,GST rate बदलें,,app:bills.sheet.rate
+App: Bills,Records the balance of {amount} as received.,बाकी {amount} मिले हुए लिखे जाएँगे।,,app:bills.fullSub
+App: Bills,What for,किस लिए,,app:bills.label
+App: Bills,"For example, Festive offer","जैसे, त्योहार की छूट",,app:bills.discountHint
+App: Bills,"For example, Delivery","जैसे, Delivery",,app:bills.extraHint
+App: Bills,Amount,रकम,,app:bills.amount
+App: Bills,Up to {amount},{amount} तक,,app:bills.upTo
+App: Bills,Discount on,छूट किस पर,,app:bills.discountFor
+App: Bills,The whole bill,पूरे bill पर,,app:bills.wholeBill
+App: Bills,The total becomes {amount}.,कुल {amount} हो जाएगा।,,app:bills.after
+App: Bills,Add your GSTIN,अपना GSTIN जोड़ें,,app:bills.gstinTitle
+App: Bills,A tax invoice shows your boutique’s GSTIN.,Tax invoice पर boutique का GSTIN आता है।,,app:bills.gstinSub
+App: Bills,Save and switch GST on,Save करें और GST चालू करें,,app:bills.gstinSave
+App: Bills,Ask your boutique’s Admin to add the GSTIN in the boutique profile.,Boutique के Admin से boutique profile में GSTIN जुड़वाएँ।,,app:bills.gstinAsk
+App: Bills,"Its orders, discounts and money come onto this bill.","उसके orders, छूट और पैसे इस bill पर आ जाएँगे।",,app:bills.mergeSub
+App: Bills,Enter up to {amount}.,{amount} तक लिखें।,,app:bills.overCap
+App: Bills,"Enter an amount in rupees, like 500.","रकम रुपयों में लिखें, जैसे 500।",,app:bills.amountInvalid
+App: Bills,Say what it is for.,बताएँ किस लिए है।,,app:bills.labelNeeded
+App: Bills,Give each line a name and a price.,हर line का नाम और दाम लिखें।,,app:bills.linesInvalid
+App: Bills,Send a payment reminder,Payment reminder भेजें,,app:bills.remind
+App: Bills,Reminder sent on WhatsApp.,WhatsApp पर reminder भेज दिया।,,app:bills.reminded
+App: Analytics,Analytics,हिसाब-किताब,,app:analytics.title
+App: Analytics,Your boutique at a glance.,आपकी boutique एक नज़र में।,,app:analytics.sub
+App: Analytics,owed to you,लेने बाकी,,app:analytics.owed
+App: Analytics,orders in work,orders काम में,,app:analytics.inWork
+App: Analytics,late,देर वाले,,app:analytics.late
+App: Analytics,"Money in, last six months","आए पैसे, पिछले छह महीने",,app:analytics.moneyIn
+App: Analytics,"{month, date, ::MMMM}: {amount}","{month, date, ::MMMM}: {amount}",,app:analytics.month
+App: Analytics,"{month, date, ::MMM}","{month, date, ::MMM}",,app:analytics.monthShort
+App: Analytics,Orders in work by stage,"काम में orders, stage से",,app:analytics.byStage
+App: Analytics,Top clients by billing,सबसे बड़े clients,,app:analytics.topClients
+App: Workshop,Workshop,Workshop,,app:workshop.title
+App: Workshop,"Who is making what, soonest delivery first.","कौन क्या बना रहा है, जल्दी वाली delivery पहले।",,app:workshop.sub
+App: Workshop,Bench,मेरा काम,,app:workshop.bench
+App: Workshop,"Your work still to finish, soonest delivery first.","आपका बाकी काम, जल्दी वाली delivery पहले।",,app:workshop.benchSub
+App: Workshop,Needs a tailor,Tailor चाहिए,,app:workshop.needsTailor
+App: Workshop,Nothing in work right now.,अभी कोई काम नहीं चल रहा।,,app:workshop.empty
+App: Team,Team,Team,,app:team.title
+App: Team,"{count, plural, one {# person} other {# people}}","{count, plural, one {# व्यक्ति} other {# लोग}}",,app:team.sub
+App: Team,Add team member,Team member जोड़ें,,app:team.add
+App: Team,{role} · you,{role} · आप,,app:team.you
+App: Team,{role} · paused,{role} · रोका गया,,app:team.paused
+App: Team,{role} · not signed in yet,{role} · अभी sign in नहीं किया,,app:team.notSignedIn
+App: Team,{state} · reset waiting,{state} · reset बाकी,,app:team.withReset
+App: Invite,Add team member,Team member जोड़ें,,app:invite.title
+App: Invite,"They sign in with this number and the temporary password, then set their own.","वे इस number और temporary password से sign in करेंगे, फिर अपना password बनाएँगे।",,app:invite.sub
+App: Invite,Name,नाम,,app:invite.name
+App: Invite,Mobile number,Mobile number,,app:invite.phone
+App: Invite,Role,Role,,app:invite.role
+App: Invite,Temporary password,Temporary password,,app:invite.tempPassword
+App: Invite,At least 8 characters. They replace it with their own at first sign-in.,कम से कम 8 अक्षर। पहली बार sign in पर वे इसे बदल देंगे।,,app:invite.tempPasswordHint
+App: Invite,Add to team,Team में जोड़ें,,app:invite.add
+App: Invite,{name} added. Share the temporary password with them.,{name} जुड़ गए। Temporary password उन्हें बता दें।,,app:invite.added
+App: Invite,{name} already uses AlterNote. Your boutique appears at their next sign-in.,{name} पहले से AlterNote इस्तेमाल करते हैं। अगली बार sign in पर आपका boutique उन्हें दिखेगा।,,app:invite.existing
+App: Member,Role,Role,,app:member.role
+App: Member,Role saved. It applies from their next tap.,Role save हो गया। उनके अगले tap से लागू होगा।,,app:member.roleSaved
+App: Member,Pause access,Access रोकें,,app:member.pause
+App: Member,Restore access,Access वापस दें,,app:member.restore
+App: Member,Access paused. They can’t open your boutique until you restore it.,"Access रोक दिया। जब तक आप वापस नहीं देंगे, वे आपका boutique नहीं खोल पाएँगे।",,app:member.paused
+App: Member,Access restored.,Access वापस मिल गया।,,app:member.restored
+App: Member,Remove from team,Team से हटाएँ,,app:member.remove
+App: Member,Remove {name}?,{name} को हटाएँ?,,app:member.removeTitle
+App: Member,They lose access to {boutique} at once. Their account and other boutiques stay as they are.,{boutique} का access तुरंत बंद हो जाएगा। उनका account और बाकी boutiques वैसे ही रहेंगे।,,app:member.removeSub
+App: Member,Remove,हटाएँ,,app:member.removeConfirm
+App: Member,{name} asked to reset their password after being away. Confirm only if you know it’s them.,{name} काफ़ी दिनों बाद आए हैं और password reset करना चाहते हैं। तभी confirm करें जब आपको पता हो कि यह वही हैं।,,app:member.resetSub
+App: Member,Confirm it’s them,"हाँ, यह वही हैं",,app:member.resetConfirm
+App: Member,Confirmed.,Confirm हो गया।,,app:member.resetDone
+App: Studio,Studio,Studio,,app:studio.title
+App: Studio,Team,Team,,app:studio.team
+App: Studio,Roles,Roles,,app:studio.roles
+App: Studio,Measurement sheets,नाप की sheets,,app:studio.sheets
+App: Studio,Measurements library,नाप की सूची,,app:studio.fields
+App: Studio,Boutique profile,Boutique profile,,app:studio.boutique
+App: Studio,Workshop,Workshop,,app:studio.workshop
+App: Studio,Analytics,हिसाब-किताब,,app:studio.analytics
+App: Studio,Messages,Messages,,app:studio.messages
+App: Studio,Alert settings,Alert settings,,app:studio.alerts
+App: Studio,WhatsApp messages,WhatsApp messages,,app:studio.whatsapp
+App: Studio,Plan,Plan,,app:studio.plan
+App: Studio,@{code},@{code},,app:studio.code
+App: Boutique,Boutique phone,Boutique का phone,,app:boutique.phone
+App: Boutique,Address,पता,,app:boutique.address
+App: Boutique,UPI ID,UPI ID,,app:boutique.upi
+App: Boutique,"Printed on bills so clients can pay, like priyacouture@okaxis.","Bill पर छपता है ताकि clients pay कर सकें, जैसे priyacouture@okaxis।",,app:boutique.upiHint
+App: Boutique,Save details,Details save करें,,app:boutique.save
+App: Boutique,Saved.,Save हो गया।,,app:boutique.saved
+App: Boutique,GST rate on bills,Bills पर GST rate,,app:boutique.gstRate
+App: Boutique,Measure in,नाप किसमें,,app:boutique.unit
+App: Boutique,Inches,Inch,,app:boutique.inches
+App: Boutique,Centimetres,Centimetre,,app:boutique.cm
+App: Boutique,WhatsApp messages in,WhatsApp messages की भाषा,,app:boutique.waLang
+App: Boutique,Send WhatsApp messages from,WhatsApp messages किस number से,,app:boutique.waMode
+App: Boutique,Our own number,हमारा अपना number,,app:boutique.waOwn
+App: Boutique,AlterNote’s number,AlterNote का number,,app:boutique.waAlternote
+App: Boutique,"Open WhatsApp, we press send","WhatsApp खुलेगा, send हम दबाएँगे",,app:boutique.waPrefill
+App: Boutique,Tailors see client names,Tailors को clients के नाम दिखें,,app:boutique.tailorNames
+App: Boutique,Off: tailors see only the order number and the first name’s initial.,बंद हो तो tailors को सिर्फ़ order number और नाम का पहला अक्षर दिखेगा।,,app:boutique.tailorNamesHint
+App: Setup,Set up your boutique,अपना boutique set up करें,,app:setup.title
+App: Setup,Step 1 of 2. What your bills show. You can change all of it later in Studio.,Step 1 / 2. आपके bills पर क्या छपेगा। बाद में Studio में सब बदल सकते हैं।,,app:setup.sub
+App: Setup,Next,आगे,,app:setup.next
+App: Setup,Do this later,बाद में करें,,app:setup.later
+App: Setup,Pick measurement sheets,नाप की sheets चुनें,,app:setup.sheetsTitle
+App: Setup,Step 2 of 2. The sheets your team fills in for each garment. Add your own later.,Step 2 / 2. हर कपड़े के लिए आपकी team कौन-सी sheet भरेगी। अपनी sheets बाद में जोड़ें।,,app:setup.sheetsSub
+App: Setup,Pick at least one sheet.,कम से कम एक sheet चुनें।,,app:setup.needsOne
+App: Setup,Start using AlterNote,AlterNote शुरू करें,,app:setup.done
+App: Sheets,The measurements your team takes for each garment.,हर कपड़े के लिए आपकी team कौन-से नाप लेती है।,,app:sheets.sub
+App: Sheets,"{count, plural, one {# measurement} other {# measurements}}","{count, plural, other {# नाप}}",,app:sheets.count
+App: Sheets,Add sheet,Sheet जोड़ें,,app:sheets.add
+App: Sheets,From AlterNote’s library,AlterNote की library से,,app:sheets.fromLibrary
+App: Sheets,Or start blank,या खाली sheet से शुरू करें,,app:sheets.blank
+App: Sheets,Sheet name,Sheet का नाम,,app:sheets.name
+App: Sheets,Turn on at least one measurement.,कम से कम एक नाप चालू करें।,,app:sheets.needsOne
+App: Sheets,Save sheet,Sheet save करें,,app:sheets.save
+App: Sheets,Delete sheet,Sheet हटाएँ,,app:sheets.delete
+App: Sheets,Delete {name}?,{name} हटाएँ?,,app:sheets.deleteTitle
+App: Sheets,Values already taken stay on old orders.,पुराने orders पर लिए गए नाप वैसे ही रहेंगे।,,app:sheets.deleteSub
+App: Fields,Every measurement your sheets can use. Body measurements are kept on each client.,हर नाप जो आपकी sheets में आ सकता है। शरीर के नाप हर client के साथ रहते हैं।,,app:fields.sub
+App: Fields,Add measurement,नाप जोड़ें,,app:fields.add
+App: Fields,Name,नाम,,app:fields.label
+App: Fields,Part of the body,शरीर का हिस्सा,,app:fields.zone
+App: Fields,Kind,किस्म,,app:fields.kind
+App: Fields,Body,शरीर,,app:fields.body
+App: Fields,Garment,कपड़ा,,app:fields.garment
+App: Fields,Choices,विकल्प,,app:fields.options
+App: Fields,"Leave empty for a number. For a choice, list them with commas: A-line, Straight, Flared.","Number के लिए खाली छोड़ें। विकल्प हों तो comma से लिखें: A-line, Straight, Flared।",,app:fields.optionsHint
+App: Fields,Save measurement,नाप save करें,,app:fields.save
+App: Fields,Delete measurement,नाप हटाएँ,,app:fields.delete
+App: Fields,Delete {name}?,{name} हटाएँ?,,app:fields.deleteTitle
+App: Fields,It comes off every sheet. Values already taken stay on old orders.,यह हर sheet से हट जाएगा। पुराने orders पर लिए गए नाप वैसे ही रहेंगे।,,app:fields.deleteSub
+App: Zones,Upper body,ऊपरी हिस्सा,,app:zones.upper
+App: Zones,Lower body,निचला हिस्सा,,app:zones.lower
+App: Zones,Full length,पूरी लंबाई,,app:zones.full
+App: Roles,What each role can see and do.,हर role क्या देख और कर सकता है।,,app:roles.sub
+App: Roles,"{count, plural, =0 {Nobody yet} one {# person} other {# people}}","{count, plural, =0 {अभी कोई नहीं} one {# व्यक्ति} other {# लोग}}",,app:roles.members
+App: Roles,Everything,सब कुछ,,app:roles.everything
+App: Roles,Add role,Role जोड़ें,,app:roles.add
+App: Roles,Role name,Role का नाम,,app:roles.name
+App: Roles,Colour,रंग,,app:roles.color
+App: Roles,Rose,गुलाबी,,app:roles.colors.0
+App: Roles,Slate,स्लेटी,,app:roles.colors.1
+App: Roles,Blue,नीला,,app:roles.colors.2
+App: Roles,Green,हरा,,app:roles.colors.3
+App: Roles,Gold,सुनहरा,,app:roles.colors.4
+App: Roles,Plum,जामुनी,,app:roles.colors.5
+App: Roles,Moving orders between stages,Orders को अगले stage पर ले जाना,,app:roles.stage.label
+App: Roles,Moves them,खुद ले जाएँ,,app:roles.stage.direct
+App: Roles,Asks for approval,Approval माँगें,,app:roles.stage.request
+App: Roles,Can’t move them,नहीं ले जा सकते,,app:roles.stage.none
+App: Roles,Cancelling orders,Orders cancel करना,,app:roles.cancel.label
+App: Roles,Cancels them,खुद cancel करें,,app:roles.cancel.direct
+App: Roles,Asks for approval,Approval माँगें,,app:roles.cancel.request
+App: Roles,Can’t cancel,Cancel नहीं कर सकते,,app:roles.cancel.none
+App: Roles,Clients,Clients,,app:roles.groups.clients
+App: Roles,Orders,Orders,,app:roles.groups.orders
+App: Roles,Measurements,नाप,,app:roles.groups.measurements
+App: Roles,Bills,Bills,,app:roles.groups.billing
+App: Roles,Studio,Studio,,app:roles.groups.settings
+App: Roles,See clients,Clients देखें,,app:roles.perm.clients_view
+App: Roles,Add clients,Clients जोड़ें,,app:roles.perm.clients_add
+App: Roles,Edit clients,Clients बदलें,,app:roles.perm.clients_edit
+App: Roles,Delete clients,Clients हटाएँ,,app:roles.perm.clients_delete
+App: Roles,See all orders,सारे orders देखें,,app:roles.perm.orders_view
+App: Roles,Book orders,Orders book करें,,app:roles.perm.orders_create
+App: Roles,Edit orders,Orders बदलें,,app:roles.perm.orders_edit
+App: Roles,Approve requests,Requests approve करें,,app:roles.perm.orders_approve
+App: Roles,See measurements,नाप देखें,,app:roles.perm.measurements_view
+App: Roles,Take and edit measurements,नाप लें और बदलें,,app:roles.perm.measurements_edit
+App: Roles,See bills,Bills देखें,,app:roles.perm.billing_view
+App: Roles,Make bills,Bills बनाएँ,,app:roles.perm.billing_create
+App: Roles,Send bills,Bills भेजें,,app:roles.perm.billing_send
+App: Roles,Record payments,Payments दर्ज करें,,app:roles.perm.billing_record_payment
+App: Roles,Merge orders into one bill,Orders को एक bill में जोड़ें,,app:roles.perm.billing_merge
+App: Roles,Boutique profile,Boutique profile,,app:roles.perm.settings_business
+App: Roles,Team,Team,,app:roles.perm.settings_staff
+App: Roles,Roles,Roles,,app:roles.perm.settings_roles
+App: Roles,Measurement sheets,नाप की sheets,,app:roles.perm.settings_templates
+App: Roles,The Admin role always has everything. It can’t be changed or deleted.,Admin role के पास हमेशा सब कुछ रहता है। इसे बदला या हटाया नहीं जा सकता।,,app:roles.adminFixed
+App: Roles,Analytics and the boutique’s earnings stay with Admins only.,Analytics और boutique की कमाई सिर्फ़ Admins देखते हैं।,,app:roles.financeNote
+App: Roles,Save role,Role save करें,,app:roles.save
+App: Roles,Delete role,Role हटाएँ,,app:roles.delete
+App: Roles,Delete {name}?,{name} हटाएँ?,,app:roles.deleteTitle
+App: Roles,Only a role nobody holds can be deleted.,सिर्फ़ वही role हट सकता है जो किसी के पास न हो।,,app:roles.deleteSub
+App: Clients,Clients,Clients,,app:clients.title
+App: Clients,"{count, plural, one {# client} other {# clients}}","{count, plural, one {# client} other {# clients}}",,app:clients.count
+App: Clients,Add client,Client जोड़ें,,app:clients.add
+App: Clients,Search,खोजें,,app:clients.search
+App: Clients,"Name, number or note","नाम, number या note",,app:clients.searchHint
+App: Clients,Show,दिखाएँ,,app:clients.show
+App: Clients,Everyone,सब,,app:clients.all
+App: Clients,Occasions soon,जल्द मौके,,app:clients.occasions
+App: Clients,To measure,नाप बाकी,,app:clients.toMeasure
+App: Clients,No clients here yet.,यहाँ अभी कोई client नहीं।,,app:clients.empty
+App: Clients,Jump to letter,अक्षर पर जाएँ,,app:clients.index
+App: Clients,Section,हिस्सा,,app:clients.section
+App: Clients,"{count, plural, =0 {Not measured yet} one {# measurement} other {# measurements}}","{count, plural, =0 {अभी नाप नहीं लिया} other {# नाप}}",,app:clients.measured
+App: Clients,"{count, plural, =0 {Birthday today} one {Birthday tomorrow} other {Birthday in # days}}","{count, plural, =0 {आज जन्मदिन है} one {कल जन्मदिन है} other {# दिन में जन्मदिन}}",,app:clients.occasion.birthday
+App: Clients,"{count, plural, =0 {Anniversary today} one {Anniversary tomorrow} other {Anniversary in # days}}","{count, plural, =0 {आज सालगिरह है} one {कल सालगिरह है} other {# दिन में सालगिरह}}",,app:clients.occasion.anniversary
+App: Clients,Overview,जानकारी,,app:clients.overview
+App: Clients,Measurements,नाप,,app:clients.measurements
+App: Clients,"Last measured by {name} on {date, date, medium}","आख़िरी नाप {name} ने {date, date, medium} को लिया",,app:clients.measuredBy
+App: Clients,Name,नाम,,app:clients.name
+App: Clients,Email,Email,,app:clients.email
+App: Clients,Birthday,जन्मदिन,,app:clients.birthday
+App: Clients,Anniversary,सालगिरह,,app:clients.anniversary
+App: Clients,Tags,Tags,,app:clients.tags
+App: Clients,Bridal,Bridal,,app:clients.tag.Bridal
+App: Clients,VIP,VIP,,app:clients.tag.VIP
+App: Clients,Regular,Regular,,app:clients.tag.Regular
+App: Clients,Referral,Referral,,app:clients.tag.Referral
+App: Clients,Notes,Notes,,app:clients.notes
+App: Clients,WhatsApp language,WhatsApp की भाषा,,app:clients.waLang
+App: Clients,Same as the boutique,Boutique वाली,,app:clients.waBoutique
+App: Clients,Save client,Client save करें,,app:clients.save
+App: Clients,Save anyway,फिर भी save करें,,app:clients.saveAnyway
+App: Clients,Edit details,Details बदलें,,app:clients.edit
+App: Clients,Delete client,Client हटाएँ,,app:clients.delete
+App: Clients,Erase personal data,Personal data मिटाएँ,,app:clients.erase
+App: Clients,Delete {name}?,{name} को हटाएँ?,,app:clients.deleteTitle
+App: Clients,They leave the register. Their old orders and bills stay.,वे register से हट जाएँगे। उनके पुराने orders और bills रहेंगे।,,app:clients.deleteSub
+App: Clients,Erase {name}’s personal data?,{name} का personal data मिटाएँ?,,app:clients.eraseTitle
+App: Clients,"Their number, email, dates, notes and measurements are wiped for good. Orders and bills keep only the name. This can’t be undone.","उनका number, email, तारीख़ें, notes और नाप हमेशा के लिए मिट जाएँगे। Orders और bills पर सिर्फ़ नाम रहेगा। यह वापस नहीं होगा।",,app:clients.eraseSub
+App: Clients,Personal data erased,Personal data मिटा दिया गया,,app:clients.erased
+App: Clients,This client asked for their personal data to be erased.,इस client ने अपना personal data मिटाने को कहा था।,,app:clients.erasedNote
+App: Clients,DD-MM-YYYY,दिन-महीना-साल,,app:clients.datePlaceholder
+App: Clients,In work · {when},काम में · {when},,app:clients.due
+App: Clients,By upcoming work,आने वाले काम से,,app:clients.upcoming
+App: Clients,Orders,Orders,,app:clients.orders
+App: Clients,Account,हिसाब,,app:clients.account
+App: Clients,Billed to date,अब तक का bill,,app:clients.billed
+App: Clients,Balance due,पैसे बाकी,,app:clients.balance
+App: Measure,Save,Save करें,,app:measure.save
+App: Measure,Clear,मिटाएँ,,app:measure.clear
+App: Measure,"Enter a measurement above 0, up to {max}.",0 से ज़्यादा और {max} तक नाप डालें।,,app:measure.invalid
+App: Measure,In inches,Inch में,,app:measure.inInches
+App: Measure,In centimetres,Centimetre में,,app:measure.inCm
+App: Measure,—,—,,app:measure.none
+App: Measure,{value}″,{value}″,,app:measure.inches
+App: Measure,{value} cm,{value} cm,,app:measure.cm
+App: Photos,Take photo,Photo खींचें,,app:photos.take
+App: Photos,Choose photo,Photo चुनें,,app:photos.choose
+App: Photos,Remove photo,Photo हटाएँ,,app:photos.remove
+App: Photos,The photo didn’t upload. Try again.,Photo upload नहीं हुई। फिर से करें।,,app:photos.failed
+App: Photos,Allow AlterNote to use the camera in your phone’s settings.,Phone की settings में AlterNote को camera इस्तेमाल करने दें।,,app:photos.noCamera
+App: Photos,Photo of {name},{name} की photo,,app:photos.client
+App: Photos,Boutique logo,Boutique का logo,,app:photos.logo
+App: Errors,That number and password don’t match.,Number और password मेल नहीं खाते।,,app:errors.wrong_password
+App: Errors,"{count, plural, one {# try left.} other {# tries left.}}","{count, plural, one {# कोशिश बाकी।} other {# कोशिशें बाकी।}}",,app:errors.triesLeft
+App: Errors,Too many wrong tries. Try again in {minutes} minutes.,बहुत बार ग़लत डाला गया। {minutes} मिनट बाद फिर कोशिश करें।,,app:errors.locked
+App: Errors,Wait a minute before asking for another code.,नया code माँगने से पहले एक मिनट रुकें।,,app:errors.too_soon
+App: Errors,Too many wrong codes. Try again in {minutes} minutes.,बहुत बार ग़लत code डाला गया। {minutes} मिनट बाद फिर कोशिश करें।,,app:errors.otp_blocked
+App: Errors,That code doesn’t match. Check the SMS and try again.,Code मेल नहीं खाता। SMS देखकर फिर डालें।,,app:errors.wrong_code
+App: Errors,This code has expired. Send a new one.,यह code पुराना हो गया। नया code भेजें।,,app:errors.otp_expired
+App: Errors,This code was already used or replaced. Send a new one.,यह code इस्तेमाल हो चुका या बदल गया। नया code भेजें।,,app:errors.otp_used
+App: Errors,This step timed out. Please start again.,समय निकल गया। फिर से शुरू करें।,,app:errors.bad_ticket
+App: Errors,That PIN is wrong.,PIN ग़लत है।,,app:errors.wrong_pin
+App: Errors,Please sign in again.,फिर से sign in करें।,,app:errors.bad_token
+App: Errors,Please sign in again.,फिर से sign in करें।,,app:errors.token_expired
+App: Errors,Please sign in again.,फिर से sign in करें।,,app:errors.signed_out
+App: Errors,You’re not on this boutique’s team.,आप इस boutique की team में नहीं हैं।,,app:errors.not_member
+App: Errors,Your role can’t do this. Ask your boutique’s Admin.,आपका role यह नहीं कर सकता। Boutique के Admin से कहें।,,app:errors.not_allowed
+App: Errors,This number is already on your team.,यह number पहले से आपकी team में है।,,app:errors.already_member
+App: Errors,Your boutique needs at least one Admin. Make someone else Admin first.,Boutique में कम से कम एक Admin चाहिए। पहले किसी और को Admin बनाएँ।,,app:errors.last_admin
+App: Errors,This boutique code is taken. Try another.,यह boutique code किसी और ने ले लिया है। दूसरा आज़माएँ।,,app:errors.code_taken
+App: Errors,"You’re the only Admin of {boutique}, so nobody there can confirm it’s you. Contact AlterNote support.","आप {boutique} के अकेले Admin हैं, इसलिए वहाँ कोई confirm नहीं कर सकता। AlterNote support से संपर्क करें।",,app:errors.contact_support
+App: Errors,There’s no password reset waiting for this person.,इस व्यक्ति का कोई password reset बाकी नहीं है।,,app:errors.no_reset
+App: Errors,"This was deleted, or isn’t in your boutique.","यह हटा दिया गया है, या आपके boutique में नहीं है।",,app:errors.not_found
+App: Errors,Check the highlighted field.,लाल रंग वाला field ठीक करें।,,app:errors.invalid
+App: Errors,Something went wrong on our side. Please try again.,हमारी तरफ़ से कुछ गड़बड़ हुई। फिर कोशिश करें।,,app:errors.server_error
+App: Errors,Can’t reach AlterNote. Check your internet and try again.,AlterNote से जुड़ नहीं पा रहे। Internet देखकर फिर कोशिश करें।,,app:errors.network
+App: Errors,You were removed from {boutique}.,आपको {boutique} से हटा दिया गया है।,,app:errors.ended.removed
+App: Errors,{boutique} has paused your access.,{boutique} ने आपका access रोक दिया है।,,app:errors.ended.locked
+App: Errors,You signed out on this phone.,आपने इस phone पर sign out किया।,,app:errors.ended.logout
+App: Errors,Too many wrong PINs. Sign in with your password.,बहुत बार ग़लत PIN। Password से sign in करें।,,app:errors.ended.pin
+App: Errors,Your password was changed. Sign in again.,आपका password बदल गया। फिर से sign in करें।,,app:errors.ended.reset
+App: Errors,Please sign in again.,फिर से sign in करें।,,app:errors.ended.reuse
+App: Errors,It’s been 30 days. Sign in with your password.,30 दिन हो गए। Password से sign in करें।,,app:errors.ended.expired
+App: Errors,Someone changed this just now. You’re seeing their version; make your change again.,अभी-अभी किसी और ने इसे बदला। अब उनका version दिख रहा है; अपना बदलाव फिर से करें।,,app:errors.stale
+App: Errors,This number is already saved for {name}. Save anyway to keep both.,यह number पहले से {name} के नाम पर save है। दोनों रखने के लिए फिर भी save करें।,,app:errors.duplicate_phone
+App: Errors,There’s already a measurement with this name.,इस नाम का नाप पहले से है।,,app:errors.label_taken
+App: Errors,That name is already used. Pick another.,यह नाम पहले से है। कोई और नाम चुनें।,,app:errors.name_taken
+App: Errors,Someone on the team has this role. Give them another role first.,Team में किसी के पास यह role है। पहले उन्हें दूसरा role दें।,,app:errors.role_in_use
+App: Errors,The Admin role always has everything. It can’t be changed or deleted.,Admin role के पास हमेशा सब कुछ रहता है। इसे बदला या हटाया नहीं जा सकता।,,app:errors.admin_role
+App: Errors,Photos aren’t switched on yet.,Photos अभी चालू नहीं हैं।,,app:errors.uploads_off
+App: Errors,That photo didn’t reach storage. Pick it again.,Photo storage तक नहीं पहुँची। फिर से चुनें।,,app:errors.bad_photo
+App: Errors,This client has orders in work. Deliver or cancel them first.,इस client के orders चल रहे हैं। पहले उन्हें deliver या cancel करें।,,app:errors.orders_in_work
+App: Errors,"{name} changed this at {at, time, short} on {at, date, ::dMMM}. You’re seeing their version; make your change again.","{name} ने इसे {at, date, ::dMMM} को {at, time, short} पर बदला। आप उनका version देख रहे हैं; अपना बदलाव फिर से करें।",,app:errors.staleBy
+App: Errors,Add your GSTIN to make a tax invoice.,Tax invoice के लिए अपना GSTIN जोड़ें।,,app:errors.gstin_needed
+App: Errors,"This order is completed or cancelled, so its chat is read only.","यह order पूरा या cancel हो गया है, इसलिए इसकी chat सिर्फ़ पढ़ने के लिए है।",,app:errors.chat_closed
+App: Errors,"That file didn’t upload, or isn’t a kind this takes (under 5 MB).","File upload नहीं हुई, या यह इस तरह की file नहीं है (5 MB तक)।",,app:errors.bad_file
+App: Errors,Your plan holds {limit}. Choose a bigger plan to add more.,आपके plan की सीमा: {limit}। और जोड़ने के लिए बड़ा plan चुनें।,,app:errors.plan_limit
+App: Errors,This comes with {plan} and up.,यह {plan} और उससे ऊपर के plans में है।,,app:errors.plan_locked
+App: Errors,Your trial has ended. Choose a plan to add and change things again; everything you saved is still here.,आपका trial खत्म हो गया। फिर से जोड़ने और बदलने के लिए plan चुनें; आपका सब saved data यहीं है।,,app:errors.read_only
+App: Errors,You’re offline. This needs a connection.,आप offline हैं। इसके लिए internet चाहिए।,,app:errors.offline
+App: Errors,We couldn’t send the code. Try again in a minute.,Code नहीं भेज पाए। एक minute बाद फिर कोशिश करें।,,app:errors.sms_failed
+App: Chats,Messages,Messages,,app:chats.title
+App: Chats,Talk to your team. Each order has a chat for everyone on it.,अपनी team से बात करें। हर order की एक chat उसके सब लोगों के लिए है।,,app:chats.sub
+App: Chats,Chats,Chats,,app:chats.open
+App: Chats,"{count, plural, one {Chats, # unread} other {Chats, # unread}}","{count, plural, one {Chats, # नया} other {Chats, # नए}}",,app:chats.openUnread
+App: Chats,Chats,Chats,,app:chats.chats
+App: Chats,Order messages,Order की chats,,app:chats.orders
+App: Chats,New chat,नई chat,,app:chats.new
+App: Chats,Workroom,Workroom,,app:chats.workroom
+App: Chats,Everyone,सब लोग,,app:chats.everyone
+App: Chats,You,आप,,app:chats.you
+App: Chats,No order chats yet. Open an order and write in its chat.,अभी कोई order chat नहीं। Order खोलकर उसकी chat में लिखें।,,app:chats.noOrderChats
+App: Chats,Photo,Photo,,app:chats.preview.photo
+App: Chats,Document,Document,,app:chats.preview.doc
+App: Chats,Voice note,Voice note,,app:chats.preview.voice
+App: Chats,Order,Order,,app:chats.preview.order
+App: Chats,Note,Note,,app:chats.preview.system
+App: Chats,Message,Message,,app:chats.preview.text
+App: Chats,{by}: {text},{by}: {text},,app:chats.last
+App: Chats,{count} new,"{count, plural, one {# नया} other {# नए}}",,app:chats.unread
+App: Chats,"{at, time, short}","{at, time, short}",,app:chats.time
+App: Chats,"{at, date, ::dMMM}","{at, date, ::dMMM}",,app:chats.day
+App: Chats,Say hello to start.,Hello कहकर शुरू करें।,,app:chats.emptyThread
+App: Chats,Talk about this order here. Everyone on it can read along.,इस order की बात यहाँ करें। इस पर सब लोग पढ़ सकते हैं।,,app:chats.emptyOrder
+App: Chats,"This order is completed or cancelled, so its chat is read only.","यह order पूरा या cancel हो गया है, इसलिए इसकी chat सिर्फ़ पढ़ने के लिए है।",,app:chats.closed
+App: Chats,Show earlier messages,पहले के messages देखें,,app:chats.earlier
+App: Chats,Open the order,Order खोलें,,app:chats.openOrder
+App: Chats,Message,Message,,app:chats.write
+App: Chats,Send,भेजें,,app:chats.send
+App: Chats,"Attach a photo, document, order or voice note","Photo, document, order या voice note जोड़ें",,app:chats.attach
+App: Chats,"Attach a photo, document or voice note","Photo, document या voice note जोड़ें",,app:chats.attachFile
+App: Chats,Send,भेजें,,app:chats.attachTitle
+App: Chats,Take a photo,Photo खींचें,,app:chats.photo
+App: Chats,Choose a photo,Photo चुनें,,app:chats.library
+App: Chats,Choose a PDF,PDF चुनें,,app:chats.doc
+App: Chats,An order,कोई order,,app:chats.order
+App: Chats,Record a voice note,Voice note record करें,,app:chats.voice
+App: Chats,Recording… {seconds} s,Record हो रहा है… {seconds} सेकंड,,app:chats.recording
+App: Chats,Stop and send,रोककर भेजें,,app:chats.stopSend
+App: Chats,Discard,हटाएँ,,app:chats.discard
+App: Chats,"{seconds, plural, one {Play voice note, # second} other {Play voice note, # seconds}}","Voice note चलाएँ, {seconds} सेकंड",,app:chats.play
+App: Chats,Pause voice note,Voice note रोकें,,app:chats.pause
+App: Chats,0:{seconds},0:{seconds},,app:chats.seconds
+App: Chats,Send an order,Order भेजें,,app:chats.pickOrder
+App: Chats,"Client, order number or garment","Client, order number या कपड़ा",,app:chats.searchOrders
+App: Chats,Only people on your team can be added.,सिर्फ़ आपकी team के लोग जोड़े जा सकते हैं।,,app:chats.newSub
+App: Chats,People,लोग,,app:chats.people
+App: Chats,Group name,Group का नाम,,app:chats.groupName
+App: Chats,"For example, Bridal team","जैसे, Bridal team",,app:chats.groupHint
+App: Chats,Open chat,Chat खोलें,,app:chats.openChat
+App: Chats,Create group,Group बनाएँ,,app:chats.createGroup
+App: Chats,Order chat,Order chat,,app:chats.orderChat
+App: Chats,That didn’t send. Try again.,नहीं भेजा जा सका। फिर कोशिश करें।,,app:chats.failed
+App: Chats,AlterNote needs the microphone to record a voice note.,Voice note record करने के लिए AlterNote को microphone चाहिए।,,app:chats.micDenied
+App: Chats,Show,दिखाएँ,,app:chats.show
+App: Chats,Search,खोजें,,app:chats.search
+App: Chats,You can’t open this order.,आप यह order नहीं खोल सकते।,,app:chats.cantOpen
+App: Alerts,Alerts,Alerts,,app:alerts.open
+App: Alerts,"{count, plural, one {Alerts, # new} other {Alerts, # new}}","{count, plural, one {Alerts, # नया} other {Alerts, # नए}}",,app:alerts.openNew
+App: Alerts,Alerts,Alerts,,app:alerts.title
+App: Alerts,Delivery alerts come 48 hours before. Overdue orders are flagged each night.,Delivery alerts 48 घंटे पहले आते हैं। देर वाले orders हर रात flag होते हैं।,,app:alerts.sub
+App: Alerts,You’re all caught up.,कोई नया alert नहीं।,,app:alerts.empty
+App: Alerts,New order {number},नया order {number},,app:alerts.kinds.new_order.title
+App: Alerts,{title},{title},,app:alerts.kinds.new_order.body
+App: Alerts,{number} was cancelled,{number} cancel हो गया,,app:alerts.kinds.cancelled.title
+App: Alerts,{title},{title},,app:alerts.kinds.cancelled.body
+App: Alerts,"{request, select, cancel {{by} asks to cancel {number}} other {{by} asks to move {number} to {stage}}}","{request, select, cancel {{by} {number} cancel करना चाहते हैं} other {{by} {number} को {stage} में ले जाना चाहते हैं}}",,app:alerts.kinds.approval_request.title
+App: Alerts,{title},{title},,app:alerts.kinds.approval_request.body
+App: Alerts,A request on {number} is still waiting,{number} पर request अब भी रुकी है,,app:alerts.kinds.approval_waiting.title
+App: Alerts,No one has acted on it for 6 hours.,6 घंटे से किसी ने जवाब नहीं दिया।,,app:alerts.kinds.approval_waiting.body
+App: Alerts,"{approved, select, 1 {Your request on {number} was approved} other {Your request on {number} was declined}}","{approved, select, 1 {{number} पर आपकी request मंज़ूर हुई} other {{number} पर आपकी request मना हुई}}",,app:alerts.kinds.request_decided.title
+App: Alerts,{title},{title},,app:alerts.kinds.request_decided.body
+App: Alerts,{number} is due in 2 days,{number} की delivery 2 दिन में है,,app:alerts.kinds.delivery_soon.title
+App: Alerts,{title},{title},,app:alerts.kinds.delivery_soon.body
+App: Alerts,Fitting tomorrow: {number},कल fitting: {number},,app:alerts.kinds.fitting_tomorrow.title
+App: Alerts,{title},{title},,app:alerts.kinds.fitting_tomorrow.body
+App: Alerts,{number} is overdue,{number} देर से है,,app:alerts.kinds.overdue.title
+App: Alerts,"{title}. It was due {due, date, ::dMMM}.","{title}. Delivery {due, date, ::dMMM} को थी।",,app:alerts.kinds.overdue.body
+App: Alerts,{number} needs changes after the fitting,{number} में fitting के बाद बदलाव चाहिए,,app:alerts.kinds.needs_changes.title
+App: Alerts,{note},{note},,app:alerts.kinds.needs_changes.body
+App: Alerts,{number} went back a stage,{number} एक stage पीछे गया,,app:alerts.kinds.moved_back.title
+App: Alerts,{reason},{reason},,app:alerts.kinds.moved_back.body
+App: Alerts,{number} was reopened,{number} फिर से खुला,,app:alerts.kinds.reopened.title
+App: Alerts,{reason},{reason},,app:alerts.kinds.reopened.body
+App: Alerts,{number} needs a tailor,{number} को tailor चाहिए,,app:alerts.kinds.needs_tailor.title
+App: Alerts,Its tailor left the team. Pick someone else.,इसका tailor team छोड़ गया। किसी और को चुनें।,,app:alerts.kinds.needs_tailor.body
+App: Alerts,{from} was added to {into},{from} को {into} में जोड़ा गया,,app:alerts.kinds.bill_merged.title
+App: Alerts,Someone who isn’t an Admin merged these bills.,Admin के अलावा किसी ने ये bills जोड़े।,,app:alerts.kinds.bill_merged.body
+App: Alerts,{name} was signed out,{name} sign out हो गए,,app:alerts.kinds.profile_locked.title
+App: Alerts,Five wrong PINs on their phone. They sign in with their password next time.,उनके phone पर 5 बार गलत PIN। अगली बार password से sign in करेंगे।,,app:alerts.kinds.profile_locked.body
+App: Alerts,{days} days left in your trial,Trial में {days} दिन बाकी,,app:alerts.kinds.trial_ending.title
+App: Alerts,Choose a plan to keep adding and changing things.,जोड़ना और बदलना जारी रखने के लिए plan चुनें।,,app:alerts.kinds.trial_ending.body
+App: Alerts,Approve,मंज़ूर करें,,app:alerts.approve
+App: Alerts,Decline,मना करें,,app:alerts.decline
+App: Alerts,Approved.,मंज़ूर किया।,,app:alerts.approved
+App: Alerts,Declined.,मना किया।,,app:alerts.declined
+App: Alert settings,Alert settings,Alert settings,,app:alertSettings.title
+App: Alert settings,"Who hears about what, and when.",किसे क्या और कब पता चले।,,app:alertSettings.sub
+App: Alert settings,Payment reminders to clients,Clients को payment reminders,,app:alertSettings.reminders
+App: Alert settings,Sent on WhatsApp while a balance is due. You can always send one by hand from the bill.,बाकी रकम होने तक WhatsApp पर जाते हैं। Bill से कभी भी हाथ से भेज सकते हैं।,,app:alertSettings.remindersHint
+App: Alert settings,When the order is ready for fitting,जब order fitting के लिए तैयार हो,,app:alertSettings.fitting
+App: Alert settings,"{count, plural, one {# day before delivery} other {# days before delivery}}","{count, plural, one {Delivery से # दिन पहले} other {Delivery से # दिन पहले}}",,app:alertSettings.before
+App: Alert settings,"{count, plural, one {# day after delivery} other {# days after delivery}}","{count, plural, one {Delivery के # दिन बाद} other {Delivery के # दिन बाद}}",,app:alertSettings.after
+App: Alert settings,The last reminder.,आखिरी reminder।,,app:alertSettings.lastHint
+App: Alert settings,Days before delivery,Delivery से कितने दिन पहले,,app:alertSettings.beforeDays
+App: Alert settings,Days after delivery,Delivery के कितने दिन बाद,,app:alertSettings.after1Days
+App: Alert settings,"Days after delivery, last reminder","Delivery के कितने दिन बाद, आखिरी reminder",,app:alertSettings.after2Days
+App: Alert settings,"{count, plural, one {# day} other {# days}}","{count, plural, one {# दिन} other {# दिन}}",,app:alertSettings.days
+App: Alert settings,Team alerts,Team alerts,,app:alertSettings.team
+App: Alert settings,Delivery due in 48 hours,48 घंटे में delivery,,app:alertSettings.switches.delivery
+App: Alert settings,"Everyone on the order, whoever approves it, and the Admins.","Order के सब लोग, उसके approver और Admins.",,app:alertSettings.switches.deliveryHint
+App: Alert settings,Overdue orders,देर वाले orders,,app:alertSettings.switches.overdue
+App: Alert settings,Flagged at 12:01 AM each day.,हर रात 12:01 बजे flag होते हैं।,,app:alertSettings.switches.overdueHint
+App: Alert settings,New orders and cancellations,नए orders और cancel,,app:alertSettings.switches.newOrders
+App: Alert settings,"The order’s tailors, whoever approves it, and the Admins.","Order के tailors, उसके approver और Admins.",,app:alertSettings.switches.newOrdersHint
+App: Alert settings,Approval requests,Approval requests,,app:alertSettings.switches.approvals
+App: Alert settings,"Whoever decides them, and the Admins after 6 hours.","जो फ़ैसला करते हैं, और 6 घंटे बाद Admins.",,app:alertSettings.switches.approvalsHint
+App: Whatsapp,WhatsApp messages,WhatsApp messages,,app:whatsapp.title
+App: Whatsapp,"What clients receive, and when. Tap a message to change it.",Clients को क्या और कब मिलता है। बदलने के लिए message पर tap करें।,,app:whatsapp.sub
+App: Whatsapp,"Your boutique sends messages by hand: each one opens on the phone, ready to send.","आपका boutique messages हाथ से भेजता है: हर message phone पर खुलता है, भेजने के लिए तैयार।",,app:whatsapp.byHand
+App: Whatsapp,Language,भाषा,,app:whatsapp.language
+App: Whatsapp,Order placed,Order लगा,,app:whatsapp.keys.placed
+App: Whatsapp,Work started,काम शुरू,,app:whatsapp.keys.in_progress
+App: Whatsapp,Ready for fitting,Fitting के लिए तैयार,,app:whatsapp.keys.for_fitting
+App: Whatsapp,Delivered,Delivered,,app:whatsapp.keys.delivered
+App: Whatsapp,Payment due,Payment बाकी,,app:whatsapp.keys.payment_due
+App: Whatsapp,Order cancelled,Order cancel,,app:whatsapp.keys.cancelled
+App: Whatsapp,Changed,बदला गया,,app:whatsapp.changed
+App: Whatsapp,"Fitting approved and Completed are internal, so clients never get a message for them.","Fitting approved और Completed अंदर के stages हैं, इनके लिए client को message नहीं जाता।",,app:whatsapp.internal
+App: Whatsapp,"Use '{name}', '{order}', '{garment}', '{boutique}', '{due}', '{amount}' and '{invoice}': each is filled in for the client.","'{name}', '{order}', '{garment}', '{boutique}', '{due}', '{amount}' और '{invoice}' लिखें: हर एक client के लिए भरा जाता है।",,app:whatsapp.fills
+App: Whatsapp,Message,Message,,app:whatsapp.message
+App: Whatsapp,Use AlterNote’s words,AlterNote के शब्द लौटाएँ,,app:whatsapp.useOurs
+App: Plans,Plan,Plan,,app:plans.title
+App: Plans,"{count, plural, one {Free trial · # day left} other {Free trial · # days left}}","{count, plural, one {Free trial · # दिन बाकी} other {Free trial · # दिन बाकी}}",,app:plans.trial
+App: Plans,You’re on {plan}.,आप {plan} पर हैं।,,app:plans.on
+App: Plans,Your trial has ended. Your data is safe and nothing is deleted.,"आपका trial खत्म हो गया। आपका data सुरक्षित है, कुछ delete नहीं होता।",,app:plans.ended
+App: Plans,Billing,Payment,,app:plans.period
+App: Plans,Monthly,हर महीने,,app:plans.monthly
+App: Plans,Yearly · save 20%,हर साल · 20% बचत,,app:plans.yearly
+App: Plans,{amount}/month,{amount}/महीना,,app:plans.perMonth
+App: Plans,{amount}/year,{amount}/साल,,app:plans.perYear
+App: Plans,Free trial,Free trial,,app:plans.names.free_trial
+App: Plans,Solo,Solo,,app:plans.names.solo
+App: Plans,Studio,Studio,,app:plans.names.studio
+App: Plans,Growth,Growth,,app:plans.names.growth
+App: Plans,Pro,Pro,,app:plans.names.pro
+App: Plans,Couture,Couture,,app:plans.names.couture
+App: Plans,"{count, plural, one {# client} other {# clients}}",{count} clients,,app:plans.clients
+App: Plans,"{count, plural, one {# person on the team} other {# people on the team}}","{count, plural, one {Team में # व्यक्ति} other {Team में # लोग}}",,app:plans.staff
+App: Plans,"{count, plural, one {# measurement sheet} other {# measurement sheets}}","{count, plural, one {नाप की # sheet} other {नाप की # sheets}}",,app:plans.sheets
+App: Plans,Unlimited clients,जितने चाहें clients,,app:plans.unlimitedClients
+App: Plans,Unlimited team,जितनी चाहें बड़ी team,,app:plans.unlimitedStaff
+App: Plans,Unlimited measurement sheets,नाप की जितनी चाहें sheets,,app:plans.unlimitedSheets
+App: Plans,WhatsApp messages to clients,Clients को WhatsApp messages,,app:plans.features.whatsapp
+App: Plans,Payment reminders,Payment reminders,,app:plans.features.reminders
+App: Plans,Team chat,Team chat,,app:plans.features.teamchat
+App: Plans,Analytics,Analytics,,app:plans.features.analytics
+App: Plans,Web dashboard,Web dashboard,,app:plans.features.web
+App: Plans,Custom roles,अपने roles,,app:plans.features.customRoles
+App: Plans,Hide client names from tailors,Tailors से client के नाम छिपाएँ,,app:plans.features.hideNames
+App: Plans,"Now: {clients} clients, {staff} on the team, {sheets} sheets.","अभी: {clients} clients, team में {staff}, {sheets} sheets।",,app:plans.using
+App: Plans,Current plan,अभी का plan,,app:plans.current
+App: Plans,Choose {plan},{plan} चुनें,,app:plans.choose
+App: Plans,"You’re on {plan} now. Payments aren’t switched on yet, so nothing is charged.","अब आप {plan} पर हैं। Payments अभी चालू नहीं हैं, इसलिए कोई charge नहीं लगा।",,app:plans.chosen
+App: Plans,Your Admin chooses the plan.,Plan आपके Admin चुनते हैं।,,app:plans.adminChooses
+App: Plans,Choose a plan,Plan चुनें,,app:plans.choosePlan
+App: Plans,"{count, plural, one {# day left in your trial.} other {# days left in your trial.}}","{count, plural, one {Trial में # दिन बाकी।} other {Trial में # दिन बाकी।}}",,app:plans.trialBanner
+App: Plans,Your trial has ended. You can still see everything; choose a plan to keep working.,आपका trial खत्म हो गया। आप सब देख सकते हैं; काम जारी रखने के लिए plan चुनें।,,app:plans.readOnlyBanner
+App: Plans,Your trial has ended. You can still see everything; ask your Admin to choose a plan.,आपका trial खत्म हो गया। आप सब देख सकते हैं; अपने Admin से plan चुनने को कहें।,,app:plans.readOnlyAsk
+App: Plans,Your trial ends today,आपका trial आज खत्म होता है,,app:plans.lastDay
+App: Plans,"After today you can still see everything, but adding and changing things needs a plan. Nothing you saved is deleted.","आज के बाद आप सब देख सकेंगे, पर जोड़ने और बदलने के लिए plan चाहिए। आपका saved data delete नहीं होता।",,app:plans.lastDaySub
+App: Plans,Later,बाद में,,app:plans.later
+App: Plans,{feature} comes with {plan} and up.,{feature} {plan} और उससे ऊपर के plans में है।,,app:plans.locked
+App: Plans,See the plans,Plans देखें,,app:plans.see
+App: Plans,{line} · you have {count},{line} · अभी {count} हैं,,app:plans.overLimit
+App: Plans,"Payments aren’t switched on yet: choosing a plan records it, and nothing is charged.","Payments अभी चालू नहीं हैं: plan चुनने पर वह दर्ज होता है, कोई charge नहीं लगता।",,app:plans.notCharged
+App: Offline,You’re offline. You can look at what was last loaded; changes need a connection.,आप offline हैं। जो आखिरी बार खुला था वह देख सकते हैं; बदलाव के लिए internet चाहिए।,,app:offline.banner
+Dashboard: Title,AlterNote dashboard,AlterNote dashboard,,dashboard:title
+Dashboard: Nav,Dashboard,Dashboard,,dashboard:nav.label
+Dashboard: Nav,Orders,Orders,,dashboard:nav.orders
+Dashboard: Nav,Clients,Clients,,dashboard:nav.clients
+Dashboard: Nav,Bills,Bills,,dashboard:nav.bills
+Dashboard: Nav,Analytics,Analytics,,dashboard:nav.analytics
+Dashboard: Nav,Messages,Messages,,dashboard:nav.messages
+Dashboard: Nav,Team,Team,,dashboard:nav.team
+Dashboard: Nav,Settings,Settings,,dashboard:nav.settings
+Dashboard: Sign in,Sign in to the dashboard,Dashboard में sign in करें,,dashboard:signIn.title
+Dashboard: Sign in,For boutique Admins. Everyone else uses the AlterNote app.,Boutique के Admins के लिए। बाकी सब AlterNote app इस्तेमाल करते हैं।,,dashboard:signIn.sub
+Dashboard: Sign in,Sign in,Sign in,,dashboard:signIn.submit
+Dashboard: Sign in,Pick a boutique,Boutique चुनें,,dashboard:signIn.pick
+Dashboard: Sign in,"First sign-in, a new boutique or a forgotten password: use the AlterNote app.","पहली बार sign in, नया boutique या password भूल गए: AlterNote app इस्तेमाल करें।",,dashboard:signIn.inApp
+Dashboard: Blocked,Error 403 · Admins only,Error 403 · सिर्फ़ Admins,,dashboard:blocked.code
+Dashboard: Blocked,The web dashboard is for Admins,Web dashboard Admins के लिए है,,dashboard:blocked.title
+Dashboard: Blocked,Your orders and chats are in the AlterNote app on your phone.,आपके orders और chats आपके phone के AlterNote app में हैं।,,dashboard:blocked.body
+Dashboard: Blocked,Sign in as someone else,किसी और की तरह sign in करें,,dashboard:blocked.again
+Dashboard: Plan locked,The web dashboard comes with {plan} and up,Web dashboard {plan} और उससे ऊपर के plans में है,,dashboard:planLocked.title
+Dashboard: Plan locked,"An Admin chooses the plan in the AlterNote app: Studio, then Plan.","Plan Admin AlterNote app में चुनते हैं: Studio, फिर Plan।",,dashboard:planLocked.body
+Dashboard: Sign out,Sign out,Sign out,,dashboard:signOut
+Dashboard: Close,Close panel,Panel बंद करें,,dashboard:close
+Dashboard: In app,{what}: in the AlterNote app for now.,{what}: अभी AlterNote app में।,,dashboard:inApp
+Dashboard: Orders,{inWork} in work · {late} late,{inWork} काम में · {late} देर से,,dashboard:orders.sub
+Dashboard: Orders,Search orders,Orders खोजें,,dashboard:orders.searchLabel
+Dashboard: Orders,Nothing here.,यहाँ कुछ नहीं।,,dashboard:orders.nothing
+Dashboard: Orders,Late,देर,,dashboard:orders.late
+Dashboard: Orders,Waiting approval,Approval बाकी,,dashboard:orders.waiting
+Dashboard: Orders,"Booking orders and alterations, moving back, reopening and cancelling","Orders और alterations लेना, पीछे ले जाना, फिर खोलना और cancel करना",,dashboard:orders.moreInApp
+Dashboard: Order,Client,Client,,dashboard:order.client
+Dashboard: Order,Stage,Stage,,dashboard:order.stage
+Dashboard: Order,Move to {stage},{stage} पर ले जाएँ,,dashboard:order.move
+Dashboard: Order,Tell the client on WhatsApp,Client को WhatsApp पर बताएँ,,dashboard:order.notify
+Dashboard: Order,Moved to {stage}.,{stage} पर ले गए।,,dashboard:order.moved
+Dashboard: Clients,Search clients,Clients खोजें,,dashboard:clients.searchLabel
+Dashboard: Clients,Name,नाम,,dashboard:clients.name
+Dashboard: Clients,Mobile,Mobile,,dashboard:clients.mobile
+Dashboard: Clients,Tags,Tags,,dashboard:clients.tags
+Dashboard: Clients,Next delivery,अगली delivery,,dashboard:clients.nextDelivery
+Dashboard: Clients,Measured,नाप,,dashboard:clients.measured
+Dashboard: Clients,Contact,संपर्क,,dashboard:clients.contact
+Dashboard: Clients,Orders,Orders,,dashboard:clients.orders
+Dashboard: Clients,No orders yet.,अभी कोई order नहीं।,,dashboard:clients.noOrders
+Dashboard: Clients,Body measurements,शरीर के नाप,,dashboard:clients.body
+Dashboard: Clients,Not measured yet.,अभी नाप नहीं लिए।,,dashboard:clients.notMeasured
+Dashboard: Clients,Adding clients and editing details or measurements,Client जोड़ना और details या नाप बदलना,,dashboard:clients.moreInApp
+Dashboard: Bills,Bill,Bill,,dashboard:bills.number
+Dashboard: Bills,Client,Client,,dashboard:bills.client
+Dashboard: Bills,Orders,Orders,,dashboard:bills.orders
+Dashboard: Bills,Total,कुल,,dashboard:bills.total
+Dashboard: Bills,Balance,पैसे बाकी,,dashboard:bills.balance
+Dashboard: Bills,Status,हाल,,dashboard:bills.status
+Dashboard: Bills,On this bill,इस bill में,,dashboard:bills.lines
+Dashboard: Bills,Amount in rupees,रकम (रुपये),,dashboard:bills.amount
+Dashboard: Bills,Paid by,कैसे मिले,,dashboard:bills.method
+Dashboard: Bills,Record payment,Payment दर्ज करें,,dashboard:bills.record
+Dashboard: Bills,Payment recorded.,Payment दर्ज हो गया।,,dashboard:bills.recorded
+Dashboard: Bills,"Enter the amount in rupees, like 1500.","रकम रुपये में लिखें, जैसे 1500।",,dashboard:bills.amountInvalid
+Dashboard: Bills,"Discounts, extras, GST, refunds and merging bills","Discount, extra, GST, refund और bills जोड़ना",,dashboard:bills.moreInApp
+Dashboard: Messages,Pick a chat on the left to read it.,पढ़ने के लिए बाईं ओर कोई chat चुनें।,,dashboard:messages.pick
+Dashboard: Messages,Send,भेजें,,dashboard:messages.send
+Dashboard: Messages,No messages yet.,अभी कोई message नहीं।,,dashboard:messages.noMessages
+Dashboard: Messages,"Photos, documents and voice notes","Photos, documents और voice notes",,dashboard:messages.moreInApp
+Dashboard: Team,Name,नाम,,dashboard:team.name
+Dashboard: Team,Role,Role,,dashboard:team.role
+Dashboard: Team,Mobile,Mobile,,dashboard:team.mobile
+Dashboard: Team,Status,हाल,,dashboard:team.status
+Dashboard: Team,Active,चालू,,dashboard:team.active
+Dashboard: Team,Paused,रोका गया,,dashboard:team.locked
+Dashboard: Team,"Adding, pausing and removing people, and roles","लोगों को जोड़ना, रोकना, हटाना और roles",,dashboard:team.moreInApp
+Dashboard: Settings,Boutique profile,Boutique profile,,dashboard:settings.profile
+Dashboard: Settings,Saved.,Save हो गया।,,dashboard:settings.saved
+Dashboard: Settings,Plan,Plan,,dashboard:settings.plan
+Dashboard: Settings,"Measurement sheets, WhatsApp messages, alert settings and choosing a plan","नाप की sheets, WhatsApp messages, alert settings और plan चुनना",,dashboard:settings.moreInApp

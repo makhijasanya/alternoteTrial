@@ -69,4 +69,6 @@ Ask 2 or 3 people (an owner, a manager, a tailor) to use the app in Hindi for a 
 - any English word they would rather see in Hindi, or the other way round;
 - anything cut off or crowded on their phone.
 
-Changes go into `hi.json`; a rule that changes goes into this file and the test's list.
+They can also go through `docs/hindi-review.csv` (made by `python3 scripts/hindi-review.py`; run it again after the wording changes): every line of the app and the web dashboard in English and Hindi, by screen, with a column for their comments. Text in `{ }` is filled in by the app (a name, a number); only the words around it need checking.
+
+Changes go into `hi.json` (the dashboard's own lines: `web.hi.json`); a rule that changes goes into this file and the test's list.

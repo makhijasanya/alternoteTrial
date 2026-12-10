@@ -34,7 +34,7 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 | Database | Supabase Postgres, Mumbai region; Supabase for live updates; local Postgres 16 while building | Settled (B4) |
 | Files | AWS S3, Mumbai; private, server-signed uploads, short-lived links | Settled (B5) |
 | Scheduled work | Outbox table + worker; Supabase's scheduler starts it every minute; no Redis yet | Outbox Settled (D4); scheduler Proposed |
-| Errors | Sentry on app, web, backend | Proposed (R10) |
+| Errors | Sentry on app, web, backend; off until each DSN is set | Settled (B23) |
 
 ## Tenancy and identity (Settled)
 
@@ -159,10 +159,10 @@ A job queue fires: payment reminders (configurable timings), 48 h delivery alert
 
 | Service | Use | Status |
 |---|---|---|
-| MSG91 | OTP SMS | Settled (ADR) |
+| MSG91 | OTP SMS, through a Flow with the DLT-approved template | Settled (ADR); built (B23) |
 | WhatsApp | Per-boutique mode: own number via provider (default, Studio+), AlterNote number, or prefilled link; per-language templates approved by Meta | Settled (A8) |
 | UPI deep link + QR | `upi://pay?pa=…&am=…&tn=INV…`; no auto-confirmation | Settled (Q15) |
-| Expo push | Alerts | Settled |
+| Expo push | Alerts (Android through a free Firebase FCM key) | Settled; built (B23) |
 | Razorpay Subscriptions | Boutiques paying AlterNote | Proposed (R11) |
 | Shiprocket | Shipping (Studio+) | Settled (plans) |
 | Invoice PDF | Server-side, Devanagari font, shared by link | Proposed |
