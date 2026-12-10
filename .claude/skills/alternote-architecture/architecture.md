@@ -19,7 +19,7 @@ Status per item: **Settled** or **Proposed** (Claude's recommendation; the user 
 |---|---|
 | backend — `makhijasanya/alternote_backend` | API, database schema + migrations, jobs, integrations, PDF generation, OpenAPI spec |
 | mobile — `makhijasanya/alternote_beta` | Expo app for every role (Expo Router), offline cache, push, i18n strings |
-| web dashboard | Next.js admin-only dashboard (min 1280×800), same API |
+| web dashboard — `alternote_web` (local until the repo exists) | Next.js admin-only dashboard (min 1280×800), same API through its own cookie-session route (B20) |
 
 **API contract (Settled, B6):** the backend publishes an OpenAPI spec each release; both apps generate their typed client from it, so a renamed field fails the app build, not the live app. Old app versions in the field are why this matters.
 
