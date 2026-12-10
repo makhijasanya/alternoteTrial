@@ -58,6 +58,13 @@ Removing someone from a boutique archives their link (instant; see `architecture
 ## Register
 - Opens A to Z: plain list, name + grey mono phone, rose dot if orders in work, side A–Z index (tap/drag; dimmed letters disabled; hidden while searching). Second view: By upcoming work cards.
 
+## Messages
+- Everyone is in the boutique's **Workroom**. Direct chats (one per pair) and named groups take only people on the team.
+- An **order's chat** is for its tailors, its approver and roles that see all orders. It turns read only once the order is Completed (or Delivered) or cancelled, and then leaves the Messages list; it stays readable from the order.
+- **Unread**: messages from others since the person last read the chat (up to the newest message shown on screen), or since they joined the team.
+- **Files**: photos (JPEG, PNG, WebP), PDFs and voice notes up to 59 s, each up to 5 MB.
+- **Order cards**: number, title and stage for everyone in the chat; the client only for people who may open the order. Not offered inside an order's own chat.
+
 ## Plans and trial
 - Locked features visible with a lock + upgrade prompt; limits (clients 50 Solo / 150 Studio; staff) block new adds only.
 - Trial 14 days: banner + push day 11, full-screen reminder day 14, read-only from day 15; data never deleted.

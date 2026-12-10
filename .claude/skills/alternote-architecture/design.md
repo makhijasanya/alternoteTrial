@@ -32,7 +32,7 @@ Tokens live in one JSON source that generates the RN theme and the web CSS varia
 - Devanagari: a font with Devanagari support (e.g. Noto Sans Devanagari) for Hindi.
 
 ## Key components and rules
-- **Dock**: the + is always dead centre; roles without + get a Messages tab when the tab count is odd.
+- **Dock**: the + is always dead centre; a role whose tab count leaves the bar unbalanced gets a Messages tab (an even number of tabs beside the +, an odd number without one).
 - **Register A–Z**: plain list rows (≥56 px), sticky side index, letter bubble on drag.
 - **Order ticket**: tag card with stamps, countdown, fitting date line, 6-stop stage bar, parts with tailor names and done ticks.
 - Sheets for confirmations (stage, cancel with reason, GSTIN, measurement sync, move back/reopen).
