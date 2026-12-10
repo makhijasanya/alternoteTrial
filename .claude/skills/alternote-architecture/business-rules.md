@@ -72,5 +72,8 @@ Removing someone from a boutique archives their link (instant; see `architecture
 - **Order cards**: number, title and stage for everyone in the chat; the client only for people who may open the order. Not offered inside an order's own chat.
 
 ## Plans and trial
-- Locked features visible with a lock + upgrade prompt; limits (clients 50 Solo / 150 Studio; staff) block new adds only.
-- Trial 14 days: banner + push day 11, full-screen reminder day 14, read-only from day 15; data never deleted.
+- Plans (B18): Solo ₹499 (50 clients, 1 person, 2 sheets), Studio ₹799 (150, 3, 5; WhatsApp, reminders), Growth ₹1,499 (no client or sheet limit, 5 people; team chat, analytics, web), Pro ₹2,499 (10 people; custom roles, hide names), Couture ₹3,999 (everything). Yearly: 12 months less 20%, whole rupees.
+- Locked features visible with a lock naming the plan that brings them; limits (the team counts the owner) block new adds only.
+- Without WhatsApp on the plan, client messages and reminders go by hand (wa.me); without team chat, every chat is locked.
+- Only an Admin chooses the plan; it applies at once. Payments are off (B16): choosing records it and charges nothing.
+- Trial 14 days: banner + push day 11 (10:00 India time), full-screen reminder day 14, read-only from day 15 (choosing a plan still works); data never deleted.
