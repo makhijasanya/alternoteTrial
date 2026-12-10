@@ -27,9 +27,11 @@ total = Σ live lines − discounts + extras + GST(if gst_on)        balance = t
 ```
 - Status: paid (balance 0), partially paid, pending, refund due (credit > 0), void (all lines cancelled, nothing held), merged.
 - GST switch per invoice: on → "Tax invoice" with GSTIN; off → "Bill". Turning on without GSTIN prompts for it.
-- Payments: advance / payment / full / refund / reversal, with method, order link, who, when. Append-only.
+- GST per line (Q14): each line at its own rate, the bill's unless changed; extras at the bill's rate; rounded once, to the paisa (B14).
+- Discounts come off the garments only: an order's off its own lines, then whole-bill ones off what is left, shared by amount. Neither can be more than the lines it comes off. A cancellation charge stays as it is (B14).
+- Payments: advance / payment / full / refund / reversal, with method, who, when. Append-only.
 - Mark fully paid records the balance with a method. Only `billing.record_payment` roles.
-- Add an earlier order (`billing.merge`): same client, moves its lines, discounts, extras, payments and notes; the old invoice becomes "merged into"; Admin notified when non-admins do it.
+- Add an earlier order (`billing.merge`): same client; its orders, lines, discounts and extras move; its payments stay where they were recorded and count here; the old invoice becomes "merged into" and shows ₹0; Admin notified when non-admins do it (with alerts, M6).
 - Alteration invoices are created by hand.
 
 ## Payment collection and reminders

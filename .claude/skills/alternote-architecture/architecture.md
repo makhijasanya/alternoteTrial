@@ -127,7 +127,7 @@ Service ──▶ outbox row (same transaction) ──▶ worker ──▶ push 
     "orders":    ["view", "book", "edit", "assign_tailor", "mark_part_done", "move_forward", "request_move",
                   "move_back", "reopen", "fitting_approved", "fitting_needs_changes", "cancel", "request_cancel",
                   "approve_request", "reject_request", "open_chat"],
-    "bills":     ["view", "record_payment", "mark_paid", "refund", "add_discount", "add_extra", "switch_gst",
+    "bills":     ["view", "create", "record_payment", "mark_paid", "refund", "add_discount", "add_extra", "switch_gst",
                   "add_earlier_order", "send_reminder", "share"],
     "analytics": ["view"],
     "settings":  ["team", "roles", "templates", "boutique"],
