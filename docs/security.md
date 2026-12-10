@@ -13,6 +13,7 @@ How AlterNote keeps each boutique's data to itself, and what it does when someth
 | Files | boutique logo, client photos, order reference images, chat attachments | S3 private bucket, Mumbai (B5) |
 | Messages | team and order chats | Postgres |
 | Sign-in | sessions (refresh token hashes, device ids), SMS codes (hashes, 5-minute life) | Postgres |
+| On the phone | the refresh token, and a salted hash of the PIN for opening offline (secure store: Keychain / Keystore); what the screens last loaded, for 7 days (the app's private storage, which the phone encrypts) | the phone, cleared when the session ends |
 
 Everything is stored in India (R7). Two things leave the country, and carry as little as possible:
 - **Push notifications** go through Expo, then Google or Apple. A push names the order number and the client's first name, never measurements, money or phone numbers.
@@ -66,7 +67,7 @@ India's Digital Personal Data Protection Act lets a person ask a boutique to era
 | Threat | Guard |
 |---|---|
 | A boutique reading another's data | door check + forced row-level security + a test on every route |
-| A stolen phone | PIN or fingerprint each day, device-bound refresh, the Admin can remove or pause the person at once |
+| A stolen phone | PIN or fingerprint each day, device-bound refresh, the Admin can remove or pause the person at once. Offline, the phone shows only what it last loaded, behind the PIN; five wrong PINs offline forget the saved check, and a removed person's phone signs out as soon as it is online |
 | A recycled phone number | the 15-day rule on password reset |
 | Guessing passwords, PINs or codes | locks and blocks that hold under parallel requests |
 | A copied refresh token | rotation; a reused token ends the session |

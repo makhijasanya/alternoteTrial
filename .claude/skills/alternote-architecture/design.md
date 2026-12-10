@@ -29,7 +29,7 @@ Tokens live in one JSON source that generates the RN theme and the web CSS varia
 - **Gloock**: display headings, key numbers.
 - **Hanken Grotesk** (400–800): all UI.
 - **IBM Plex Mono**: phone numbers, order/invoice numbers, amounts.
-- Devanagari: a font with Devanagari support (e.g. Noto Sans Devanagari) for Hindi.
+- Devanagari (B19): in Hindi, text uses Noto Sans Devanagari (400, 700) and headings Noto Serif Devanagari (600); both carry Latin letters, so mixed lines read as one face.
 
 ## Key components and rules
 - **Dock**: the + is always dead centre; a role whose tab count leaves the bar unbalanced gets a Messages tab (an even number of tabs beside the +, an odd number without one).
@@ -40,4 +40,4 @@ Tokens live in one JSON source that generates the RN theme and the web CSS varia
 - Web dashboard: admin-only, ≥1280×800, orders board with 5 stage columns, side drawer for details.
 
 ## Hindi
-Everyday Hindi with common English words kept in English script: Order, Bill, Fitting, Advance, UPI, PIN, Client, Stage. Examples: "काम चालू", "Fitting के लिए तैयार", "पैसे बाकी", "A से Z". Client names, notes and briefs are never translated. The prototype's `HI` map in `core.js` is the starting glossary.
+Everyday Hindi with common English words kept in English script: Order, Bill, Fitting, Advance, UPI, PIN, Client, Stage. Examples: "काम चालू", "Fitting के लिए तैयार", "पैसे बाकी", "A से Z". Client names, notes and briefs are never translated. Latin digits with Indian grouping (₹1,25,000) in both languages; dates follow the language. The glossary (words kept in English, words said in Hindi, renderings ruled out) is `docs/hindi.md`; the app's tests enforce it.

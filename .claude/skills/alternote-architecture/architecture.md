@@ -149,7 +149,7 @@ Version column on mutable rows; a write with a stale version → 409 with the cu
 
 ## Live updates and offline (Proposed R4, R5)
 
-Per-boutique realtime channel invalidates cached queries on every app; chat rides it. The app persists the last-seen orders, bills and chats on the device for offline viewing (TanStack Query + MMKV); writes need a connection.
+Per-boutique realtime channel invalidates cached queries on every app; chat rides it. Offline viewing (built in Milestone 8, B19): the app keeps what its screens loaded for 7 days (TanStack Query's persister on AsyncStorage; previews and searches left out), NetInfo drives the online state, every screen shows an offline banner and saves are refused. It opens offline with the PIN, checked against a salted hash kept at the last online unlock. If a boutique's saved copy nears AsyncStorage's 2 MB row limit on Android, move it to MMKV or SQLite.
 
 ## Scheduled work (Proposed R6)
 
