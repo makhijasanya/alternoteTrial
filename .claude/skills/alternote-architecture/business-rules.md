@@ -58,6 +58,12 @@ Removing someone from a boutique archives their link (instant; see `architecture
 ## Register
 - Opens A to Z: plain list, name + grey mono phone, rose dot if orders in work, side A–Z index (tap/drag; dimmed letters disabled; hidden while searching). Second view: By upcoming work cards.
 
+## Alerts and reminders
+- **Who hears:** an order's alerts reach its tailors, whoever decides its requests (its approver, or the Admins when there is none) and the Admins, never the person who acted. Each shows in the app and goes to their phones.
+- **Team alerts:** new order, cancelled, approval request (the Admins again after 6 hours if no one acts), request decided, delivery in 48 hours, fitting tomorrow, overdue (swept daily at 00:01 IST), needs changes, moved back, reopened, needs a tailor after a removal, a bill merged by a non-Admin, a session ended by 5 wrong PINs. The boutique switches delivery, overdue, new orders and approvals alerts on or off.
+- **Client WhatsApp:** on booking, In progress, For fitting, Delivered and a cancel (staff can switch it off on the sheet), in the client's language (or the boutique's). Payment reminders while a balance is due: at For fitting, N days before delivery, N and M days after; one a day per bill; they move when the delivery date changes.
+- **Times:** reminders go at 10:00 IST on their day.
+
 ## Messages
 - Everyone is in the boutique's **Workroom**. Direct chats (one per pair) and named groups take only people on the team.
 - An **order's chat** is for its tailors, its approver and roles that see all orders. It turns read only once the order is Completed (or Delivered) or cancelled, and then leaves the Messages list; it stays readable from the order.
