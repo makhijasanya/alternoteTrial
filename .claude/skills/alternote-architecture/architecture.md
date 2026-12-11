@@ -160,10 +160,10 @@ A job queue fires: payment reminders (configurable timings), 48 h delivery alert
 | Service | Use | Status |
 |---|---|---|
 | MSG91 | OTP SMS, through a Flow with the DLT-approved template | Settled (ADR); built (B23) |
-| WhatsApp | Per-boutique mode: own number via provider (default, Studio+), AlterNote number, or prefilled link; per-language templates approved by Meta | Settled (A8) |
+| WhatsApp | Meta Cloud API. Per-boutique mode: AlterNote's number (default for now), the boutique's own number (after Meta's Tech Provider review), or prefilled link; per-language templates approved by Meta | Settled (A8, B24) |
 | UPI deep link + QR | `upi://pay?pa=…&am=…&tn=INV…`; no auto-confirmation | Settled (Q15) |
 | Expo push | Alerts (Android through a free Firebase FCM key) | Settled; built (B23) |
-| Razorpay Subscriptions | Boutiques paying AlterNote | Proposed (R11) |
+| Razorpay Subscriptions | Boutiques paying AlterNote | Out for now (B24) |
 | Shiprocket | Shipping (Studio+) | Settled (plans) |
 | Invoice PDF | Server-side, Devanagari font, shared by link | Proposed |
 
