@@ -27,7 +27,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
   - Tailors see only their assigned orders, clients' first names (or none, by boutique setting), and measurements only for their own parts.
   - Without `billing.view` there is no money: the API answers 403 and the app leaves money out of the screen entirely.
   - Analytics are Admin only. Finance can never be granted to another role.
-  - A role can't grant a permission its own holder doesn't have. Only an Admin can make someone Admin or change an Admin.
+  - A role can't grant a permission its own holder doesn't have, and nobody removes, pauses or weakens someone whose role has more than theirs. Only an Admin can make someone Admin or change an Admin.
 - **Removing someone is instant.** Their link is archived and their sessions at that boutique end in the same transaction. Their next request is refused.
 
 ## Signing in
@@ -35,6 +35,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 - Passwords, PINs and SMS codes are stored as salted scrypt hashes. Refresh tokens are stored as SHA-256 hashes.
 - Every 5 wrong passwords make that number wait at that address: 10 minutes at first, twice as long each time. 200 in a day pause the number until the day ends. SMS codes are capped per address, per number and per day. 5 wrong SMS codes (counted across resends) block codes for 30 minutes. Only the newest code works, and a verified code unlocks one step only. The checks hold under parallel requests (row locks).
 - Access tokens last 15 minutes. Refresh tokens last 30 days, rotate on every use, and are tied to one phone. The token before the newest works for 30 more seconds, for requests that refresh together; after that a reused token ends the session. The app asks for the PIN again after 5 minutes in the background. 5 wrong PINs end the phone's session.
+- Someone who never signed in uses the temporary password from their Admin; "Forgot password" doesn't replace it.
 - Someone away 15+ days who resets their password waits for the Admins of each boutique they have opened to confirm, in case the number now belongs to someone else.
 - On the phone, the refresh token lives in the iOS Keychain / Android Keystore (SecureStore). On the web dashboard, the session lives in an httpOnly, SameSite cookie, never in page storage.
 
@@ -42,7 +43,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 
 - One private bucket; each boutique's files sit under its own folder (`<boutique id>/<use>/<random id>`, where the use is `logo`, `client_photo` and later order and chat files). The server signs an upload form for one new file in the caller's own folder, valid 5 minutes, up to 5 MB, images only; a save attaches a file only after the server has checked it is in that folder, uploaded, an image and under 5 MB.
 - The phone asks the server for an upload link. The server checks the person's role, then signs a 5-minute link for one file, in that boutique's folder, with a size limit and an image or document type.
-- Files are shown through read links the server signs for 15 minutes, after the same role check. There are no public links.
+- Files are shown through read links the server signs for 15 minutes, after the same role check. There are no public links. One person can upload 200 files a day.
 - Photos are shrunk on the phone before upload, and a client's photo is uploaded only when the client is saved. Files no record points to (a save that failed after its upload) are deleted by a daily sweep (Milestone 6).
 
 ## Secrets and logs

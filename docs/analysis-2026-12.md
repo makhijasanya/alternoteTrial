@@ -2,7 +2,7 @@
 
 A review of all four repos at their latest local commits: the backend (about 8,700 lines), the app (9,700), the web dashboard (1,700) and the planning repo. The published report is https://claude.ai/artifact/MVUBskG3oskkQknx4EdTGa; each finding is also a decision in `docs/open-decisions.md`.
 
-**Verdict.** AlterNote is well built: tenancy, sign-in and money handling are careful and heavily tested. A closer audit on 22 December found twelve problems the first review missed (N1–N12), five of them serious. All are fixed in local commits (decision B25); nothing is pushed or deployed.
+**Verdict.** AlterNote is well built: tenancy, sign-in and money handling are careful and heavily tested. Two closer audits found 23 problems the first review missed (N1–N23), seven of them serious; N13 and N15 came in with the first round of fixes. All are fixed in local commits (decisions B25, B26); nothing is pushed or deployed.
 
 **Correction.** The 15 December version said a client's data could be erased in full, and that logs left out names. Both were wrong. Both are true now, except for the limits noted under N2.
 
@@ -27,7 +27,7 @@ A review of all four repos at their latest local commits: the backend (about 8,7
 
 **Findings:**
 
-S findings are from 15 December; N findings from 22 December. Automated tests cover the fixes, except S4, S5 and S7, which were checked by reading the code.
+S findings are from 15 December, N1 to N12 from 22 December, and N13 to N23 from a second pass over the fixed code. Automated tests cover the fixes, except S4, S5 and S7, which were checked by reading the code, and N23, which was tried by hand on a test database.
 
 | ID | Risk | What was wrong | Now |
 |---|---|---|---|
@@ -37,6 +37,8 @@ S findings are from 15 December; N findings from 22 December. Automated tests co
 | N3 | High | The dashboard signed people out after 15 idle minutes, when several requests refreshed the session at once. | Fixed: requests that refresh together get the same new token for 30 seconds. |
 | N4 | High | The bills list copied every garment into every bill: 2.2 GB of memory at 4,000 bills. | Fixed: 34 MB at 4,000 bills. |
 | N5 | High | A payment or booking sent again after a lost reply was recorded twice. | Fixed: each carries an id and is recorded once. |
+| N13 | High | When the host showed its own error page, the new “Try again” screen crashed and left the app or dashboard blank. | Fixed: it counts as no answer, and the screen says so. |
+| N14 | High | A deleted client’s reopened order couldn’t be delivered again, and reminders to an erased client went to an empty number. | Fixed: they get no messages, and their orders still move. |
 | N6 | Medium | Adding someone’s number to a team stopped them signing up, and made their password reset wait for that boutique. | Fixed: an invitation counts only once the person has opened the boutique. |
 | N7 | Medium | A team manager who isn’t an Admin could confirm an Admin’s password reset. | Fixed: only an Admin can. |
 | N8 | Medium | The app asked for the PIN only when it started afresh. | Fixed: it asks again after 5 minutes in the background. |
@@ -44,6 +46,10 @@ S findings are from 15 December; N findings from 22 December. Automated tests co
 | N10 | Medium | Every order ever made was sent to every open screen each 30 seconds. | Fixed: orders in work and the last 30 days; older ones come through search. |
 | S2 | Medium | Anyone who knew a staff member’s number could keep them locked out. | Fixed: the wait grows per number and address, so it doesn’t reach the person elsewhere. 200 wrong passwords in a day still pause a number for that day. |
 | S3 | Medium | No general rate limiting. | Fixed for sign-in, signup, SMS codes and resets: 100 calls in 10 minutes per address. |
+| N15 | Medium | Someone invited could skip their temporary password with “Forgot password”. | Fixed: until they first sign in, only the temporary password works. A number that already has an AlterNote account still joins without one. |
+| N16 | Medium | A short server error signed the Admin out of the dashboard. | Fixed: only a refused session ends it. |
+| N17 | Medium | Every finished order’s chat was loaded each 30 seconds. | Fixed: only chats of orders still being made. |
+| N18 | Medium | Nothing limited how many files one account could upload. | Fixed: 200 a day per person. |
 | N11 | Low | The worker kept a database transaction open while it called Expo. | Fixed. |
 | N12 | Low | Reminders by hand skipped the once-a-day rule, two people could raise the same request, very large amounts caused an error, and old codes, alerts and sessions were kept for ever. | Fixed. Amounts stop at ₹1 crore; old records go after 90 days. |
 | S4 | Low | Sign-in answered faster for unregistered numbers. | Fixed. |
@@ -52,6 +58,11 @@ S findings are from 15 December; N findings from 22 December. Automated tests co
 | S7 | Low | The API allowed browsers on any site. | Fixed: none in production. |
 | S8 | Low | Client message text was written to the server log. | Fixed: only which message it was. |
 | S9 | Low | The offline PIN is a SHA-256 hash in the phone’s secure store. | Kept as it is. |
+| N19 | Low | Erasing a client could wipe an order booked at the same moment. | Fixed: the erase waits for the booking, then is refused. |
+| N20 | Low | Checking a password, PIN or SMS code held a database connection while it hashed. | Fixed. |
+| N21 | Low | A team manager who isn’t an Admin could remove, pause or weaken someone with a stronger role. | Fixed: only an Admin, or someone with at least the same rights, can. |
+| N22 | Low | Two people merging the same two bills into each other could get a server error. | Fixed. |
+| N23 | Low | The tables for people and sign-in codes had no lock of their own, which matters if Supabase’s own data API is on. | Fixed: a migration takes that API’s access away, and the setup steps turn it off. |
 
 **Dependencies** (npm audit, runtime packages):
 - Backend: 1 moderate issue, in `serveStatic`, which the API doesn't use.
@@ -63,11 +74,11 @@ S findings are from 15 December; N findings from 22 December. Automated tests co
 - **Backend (very good).**
   - The layers hold everywhere: no model calls a service, and no controller touches a model.
   - No `any` and no suppressed type errors. The API contract generates both apps' types.
-  - 216 tests run against real Postgres.
+  - 226 tests run against real Postgres.
   - The main foreign keys now have indexes, and the bills and orders lists stay small as a boutique grows.
 - **App (good, one risk).**
   - Its own components, translation keys everywhere, and pseudo-language tests.
-  - *Risk:* `src/api/demo.ts` (1,507 lines) re-implements the backend for the preview. The 92 Jest tests run against it, so they can pass while the real backend differs; only 3 end-to-end journeys use the real server. *Fix:* run the scenarios against the real backend in CI, or cut the stand-in down to sample data. It no longer ships inside the real app.
+  - *Risk:* `src/api/demo.ts` (1,507 lines) re-implements the backend for the preview. The 93 Jest tests run against it, so they can pass while the real backend differs; only 3 end-to-end journeys use the real server. *Fix:* run the scenarios against the real backend in CI, or cut the stand-in down to sample data. It no longer ships inside the real app.
 - **Dashboard (good, small).** Its session logic is unit-tested. It has no CI until its repo exists.
 - **Across repos.** Copy scripts keep API types, wording, tokens and the architecture notes in step. Only the backend's CI checks freshness (see A7).
 

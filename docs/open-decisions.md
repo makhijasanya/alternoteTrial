@@ -172,7 +172,7 @@ SEC-2 to SEC-8 are fixed (B25).
 - **DS-2** · Yours · The dashboard's board is sparse at 1280 px. *Show more per card, or add a list view.*
 
 ## DB and QA: database and tests (from the health check)
-- **QA-1** · Yours · The app's 92 tests run against a 1,500-line stand-in server, not the real backend. *Run the same scenarios against the real backend in CI.*
+- **QA-1** · Yours · The app's 93 tests run against a 1,500-line stand-in server, not the real backend. *Run the same scenarios against the real backend in CI.*
 - **QA-2** · Yours · The dashboard has no CI until its repo exists. *Add it with the repo.*
 
 ## A and AR: architecture
