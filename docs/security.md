@@ -33,9 +33,9 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 ## Signing in
 
 - Passwords, PINs and SMS codes are stored as salted scrypt hashes. Refresh tokens are stored as SHA-256 hashes.
-- 5 wrong passwords lock the person for 10 minutes. 5 wrong SMS codes (counted across resends) block codes for 30 minutes. Only the newest code works, and a verified code unlocks one step only. The checks hold under parallel requests (row locks).
-- Access tokens last 15 minutes. Refresh tokens last 30 days, rotate on every use, and are tied to one phone; a reused token ends the session. 5 wrong PINs end the phone's session.
-- Someone away 15+ days who resets their password waits for each of their boutiques' Admins to confirm, in case the number now belongs to someone else.
+- Every 5 wrong passwords make that number wait at that address: 10 minutes at first, twice as long each time. 200 in a day pause the number until the day ends. SMS codes are capped per address, per number and per day. 5 wrong SMS codes (counted across resends) block codes for 30 minutes. Only the newest code works, and a verified code unlocks one step only. The checks hold under parallel requests (row locks).
+- Access tokens last 15 minutes. Refresh tokens last 30 days, rotate on every use, and are tied to one phone. The token before the newest works for 30 more seconds, for requests that refresh together; after that a reused token ends the session. The app asks for the PIN again after 5 minutes in the background. 5 wrong PINs end the phone's session.
+- Someone away 15+ days who resets their password waits for the Admins of each boutique they have opened to confirm, in case the number now belongs to someone else.
 - On the phone, the refresh token lives in the iOS Keychain / Android Keystore (SecureStore). On the web dashboard, the session lives in an httpOnly, SameSite cookie, never in page storage.
 
 ## Files
@@ -48,7 +48,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 ## Secrets and logs
 
 - Keys (database, JWT, AWS, MSG91, WhatsApp, Razorpay, Expo) live only in the hosting provider's environment settings. They are entered through the secure credential form, never in chat or in the repository.
-- Logs never contain passwords, PINs, SMS codes, tokens or measurements. The one exception is `OTP_MODE=log`, which writes codes to the log for local development; in production the server refuses to send codes that way.
+- Logs never contain passwords, PINs, SMS codes, tokens, measurements or the text of messages to clients. The one exception is `OTP_MODE=log`, which writes codes to the log for local development; in production the server refuses to send codes that way.
 - An append-only audit log records who did what for money, permission, stage and cancel events (R10).
 
 ## Backups and recovery
@@ -60,7 +60,7 @@ Everything is stored in India (R7). Two things leave the country, and carry as l
 
 India's Digital Personal Data Protection Act lets a person ask a boutique to erase their data.
 - **Delete** (roles with `clients.delete`) hides the client from the register and keeps their history.
-- **Erase** (Admin only) removes the phone, email, birthday, anniversary, notes, measurements and photos for good, and marks the client "Erased". The name stays on past bills, because GST law requires tax invoices to be kept for at least 6 years. The photo file is deleted before the record is wiped (so a failure can be retried); the bucket's 30-day version history then ages it out, as backups do for the database.
+- **Erase** (Admin only) removes the phone, email, birthday, anniversary, notes, measurements and photos for good, on their orders too, along with the orders' briefs and the messages written to them, and marks the client "Erased". It is refused while an order is in work. Team chats, and reasons kept in the audit log, stay as people typed them. The name stays on past bills, because GST law requires tax invoices to be kept for at least 6 years. The photo file is deleted before the record is wiped (so a failure can be retried); the bucket's 30-day version history then ages it out, as backups do for the database.
 
 ## What we guard against
 

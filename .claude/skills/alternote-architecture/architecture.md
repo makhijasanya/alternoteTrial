@@ -63,12 +63,12 @@ Ramesh ───────────── Ramesh ↔ Silk Route  · Tailor 
 Settled:
 - Sign-in: number → password (one per person) → pick a boutique from only that person's active links (the last one used is remembered; "Switch boutique" in the app). No active link → "No boutique has added this number" (ask your boutique, or start one).
 - First sign-in with a temporary password: OTP, then the person sets their own password and PIN.
-- 5 wrong passwords → 10-minute lock on that person. No profile picker; daily PIN or biometric; full password after logout, 30 days or a new phone.
-- **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes (counted across resends) block OTP for 30 minutes.
+- 5 wrong passwords → that number waits 10 minutes at that address, twice as long each time (B25); 200 in a day pause the number. The app asks for the PIN again after 5 minutes in the background. No profile picker; daily PIN or biometric; full password after logout, 30 days or a new phone.
+- **Forgot password** is the person's own reset; admins can't reset it. OTP to their number: valid 5 minutes, single use, resend after 60 s, 5 wrong codes (counted across resends) block OTP for 30 minutes. Codes are capped per address, per number and per day (B25).
 - **Dormant 15+ days:** a reset also needs each linked boutique's Admin to confirm, which guards against a recycled phone number. **Exception:** where the person is that boutique's only active Admin, the owner's Google sign-in replaces that confirmation, or AlterNote support if they have no Google sign-in.
 
 **Accepted (R3, B7):**
-- Access token 15 min; refresh token 30 days, rotating, stored hashed, bound to the device.
+- Access token 15 min; refresh token 30 days, rotating, stored hashed, bound to the device. The token before the newest works for 30 more seconds, for requests that refresh together (B25).
 - PIN/biometric unlocks the device's refresh; the PIN is checked server-side; 5 wrong PINs → full password.
 - Every request reads the session and the membership record (link status, role) from the database, so a role change applies on the next request and a removal at once. No cache and no token blocklist yet.
 - Logout/removal ends the session on that record; the door check refuses it.
@@ -87,8 +87,8 @@ Settled:
 | Table | Key fields |
 |---|---|
 | businesses | id, name, code (unique handle), city, phone, email, logo, gstin (nullable), gst_rate, upi_id, address, unit (in/cm), wa_lang, wa_mode (own/alternote/prefill), reminder settings, plan, trial_ends_at, tailor_names_visible |
-| users | id, name, phone (unique), password_hash, temp_password_hash, pin_hash, lang, google_email (owners), locked_until, last_seen_at |
-| user_business_map | user_id, business_id, role_id, status (active/locked/archived), invited_by, joined_at, archived_by/at; unique (user_id, business_id) |
+| users | id, name, phone (unique), password_hash, temp_password_hash, pin_hash, lang, google_email (owners), last_seen_at |
+| user_business_map | user_id, business_id, role_id, status (active/locked/archived), invited_by, joined_at, accepted_at (first opened; until then the link holds nothing), archived_by/at; unique (user_id, business_id) |
 | roles / role_permissions | name (unique per boutique, case-insensitive), color, stage_mode, cancel_mode / permission key, granted_by |
 | clients | name, phone (warn on duplicate), email, tags[], notes, birthday, anniversary, wa_lang, body (json field→value), body_updated_by/at, deleted_at |
 | fields / templates | label, unit, kind (body/garment), zone / name, field_ids[] |
@@ -101,6 +101,8 @@ Settled:
 | approvals | order_id, kind (stage/cancel), from/to stage, requested_by, approver_id, status, note |
 | chats / messages | kind (dm/group/order), order_id (nullable), members / kind (text/photo/doc/voice/order card/system) |
 | audit_log | actor, action, entity, before/after, at — append-only (Proposed R10) |
+| limits | key, count, ends_at, blocked_until — tries per address, number or day (B25) |
+| requests | business_id, id (from the app), result — a booking or payment sent again gets its first answer (B25) |
 | counters | business_id, kind (ORD/INV/ALT), year, next — row-locked |
 | message_templates | business_id, channel, key, lang, text, provider_status |
 | outbox | business_id, event, payload, send_at, status — written in the same transaction as the change |

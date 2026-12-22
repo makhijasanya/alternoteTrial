@@ -1,15 +1,16 @@
-# AlterNote health check (15 Dec 2026)
+# AlterNote health check (15 Dec 2026, updated 22 Dec)
 
-A read-only review of all four repos at their latest local commits: the backend (about 8,700 lines), the app (9,700), the web dashboard (1,700) and the planning repo. The published report is https://claude.ai/artifact/MVUBskG3oskkQknx4EdTGa; each finding is also a decision in `docs/open-decisions.md`.
+A review of all four repos at their latest local commits: the backend (about 8,700 lines), the app (9,700), the web dashboard (1,700) and the planning repo. The published report is https://claude.ai/artifact/MVUBskG3oskkQknx4EdTGa; each finding is also a decision in `docs/open-decisions.md`.
 
-**Verdict.** AlterNote is well built: tenancy, sign-in and money handling are careful and heavily tested, above average for a product that hasn't launched. One gap must close before real SMS goes out (S1). Most other points are fine for the pilot and worth fixing before you grow.
+**Verdict.** AlterNote is well built: tenancy, sign-in and money handling are careful and heavily tested. A closer audit on 22 December found twelve problems the first review missed (N1–N12), five of them serious. All are fixed in local commits (decision B25); nothing is pushed or deployed.
 
-**Do these first:**
-1. **Before MSG91 goes live:** cap SMS codes by IP address and per day, and add a free bot check on signup (S1).
-2. **Before the pilot:** slow down repeated wrong passwords instead of locking accounts outright (S2, S3).
-3. **Soon:** run the app's tests against the real backend, not only its 1,500-line stand-in server.
-4. **Before about 50 boutiques:** add database indexes on the main foreign keys.
-5. **Decide:** Supabase Storage instead of AWS S3 (A4), and one repo instead of three (A7).
+**Correction.** The 15 December version said a client's data could be erased in full, and that logs left out names. Both were wrong. Both are true now, except for the limits noted under N2.
+
+**Still yours to do:**
+1. **Before MSG91 goes live:** add a free bot check on signup, and set MSG91's own daily limit (S1).
+2. **Before the first tax invoice:** ask your CA which GST rate applies when two bills are merged. Today the earlier bill's garments take the new bill's rate (BI-15).
+3. **Soon:** run the app's tests against the real backend, not only its 1,500-line stand-in server (QA-1).
+4. **Decide:** Supabase Storage instead of AWS S3 (A4), and one repo instead of three (A7).
 
 ## Security
 
@@ -22,25 +23,39 @@ A read-only review of all four repos at their latest local commits: the backend 
 - **Secrets.** Salted scrypt for passwords, PINs and SMS codes; the worker secret is compared in constant time; no secrets are committed.
 - **Input and files.** Every route is validated against the API contract. Uploads are signed for one key, one type and 5 MB, for 5 minutes; read links expire.
 - **Dashboard.** Tokens live only in httpOnly, SameSite=Strict, Secure cookies, and changes need a CSRF header.
-- **Data.** A client's data can be erased; error reports and logs leave out names, phones and measurements; all data stays in Mumbai.
+- **Data.** A client's data can be erased, on their orders too; error reports and logs leave out names, phones and measurements; all data stays in Mumbai.
 
 **Findings:**
 
-| ID | Risk | What and where | Fix |
+S findings are from 15 December; N findings from 22 December. Automated tests cover the fixes, except S4, S5 and S7, which were checked by reading the code.
+
+| ID | Risk | What was wrong | Now |
 |---|---|---|---|
-| S1 | High | SMS cost abuse: `POST /auth/otp` texts any number for signup, limited only to one code a minute per number, with no per-IP or daily limit (`services/otp.ts`). | A per-IP and daily cap in Postgres, a free bot check (such as Cloudflare Turnstile) on signup, and MSG91's daily limit. |
-| S2 | Medium | Lockout abuse: 5 wrong passwords lock a phone's password sign-in for 10 minutes, repeatable by anyone who knows the number (`services/auth.ts`). | Key the lock on phone plus IP address, or add a growing delay instead. |
-| S3 | Medium | No general rate limiting; password guesses spread across many numbers aren't slowed. | As S1. |
-| S4 | Low | Sign-in answers faster for unregistered numbers, which reveals who has an account. | Check a dummy hash. |
-| S5 | Low | scrypt at Node's default cost (N=16384) (`secrets.ts`). | N=2^17, or argon2id. |
-| S6 | Low | The dashboard passes `..` in paths on to the backend; no CSP or frame-ancestors headers. | Reject `..` segments; add the headers. |
-| S7 | Low | The API allows any origin (safe with bearer tokens). | Allow only the dashboard and the preview. |
-| S8 | Low | While WhatsApp is in log mode, client message text is written to the server log. | Log the message key only. |
-| S9 | Low | The offline PIN is a SHA-256 hash in the phone's secure store. | Acceptable. |
+| N1 | High | A team member who manages the team, but isn’t an Admin, could give themselves or a new number a stronger role, billing included. | Fixed: nobody gives a role with more than their own has. |
+| N2 | High | Erasing a client left their measurements, notes, photos and WhatsApp texts on their orders. | Fixed. What people typed in team chats, and the reasons kept in the audit log, stay. |
+| S1 | High | SMS cost abuse: codes had no limit per address or per day, and parallel requests got past the one-a-minute rule. | Fixed: 30 an hour per address, 10 a day per number, 500 a day for new numbers in all. A bot check on signup and MSG91’s own daily limit are still yours to add. |
+| N3 | High | The dashboard signed people out after 15 idle minutes, when several requests refreshed the session at once. | Fixed: requests that refresh together get the same new token for 30 seconds. |
+| N4 | High | The bills list copied every garment into every bill: 2.2 GB of memory at 4,000 bills. | Fixed: 34 MB at 4,000 bills. |
+| N5 | High | A payment or booking sent again after a lost reply was recorded twice. | Fixed: each carries an id and is recorded once. |
+| N6 | Medium | Adding someone’s number to a team stopped them signing up, and made their password reset wait for that boutique. | Fixed: an invitation counts only once the person has opened the boutique. |
+| N7 | Medium | A team manager who isn’t an Admin could confirm an Admin’s password reset. | Fixed: only an Admin can. |
+| N8 | Medium | The app asked for the PIN only when it started afresh. | Fixed: it asks again after 5 minutes in the background. |
+| N9 | Medium | Screens stayed blank, or said there was nothing, when loading failed. | Fixed in the app and the dashboard: they say why and offer “Try again”. |
+| N10 | Medium | Every order ever made was sent to every open screen each 30 seconds. | Fixed: orders in work and the last 30 days; older ones come through search. |
+| S2 | Medium | Anyone who knew a staff member’s number could keep them locked out. | Fixed: the wait grows per number and address, so it doesn’t reach the person elsewhere. 200 wrong passwords in a day still pause a number for that day. |
+| S3 | Medium | No general rate limiting. | Fixed for sign-in, signup, SMS codes and resets: 100 calls in 10 minutes per address. |
+| N11 | Low | The worker kept a database transaction open while it called Expo. | Fixed. |
+| N12 | Low | Reminders by hand skipped the once-a-day rule, two people could raise the same request, very large amounts caused an error, and old codes, alerts and sessions were kept for ever. | Fixed. Amounts stop at ₹1 crore; old records go after 90 days. |
+| S4 | Low | Sign-in answered faster for unregistered numbers. | Fixed. |
+| S5 | Low | Password hashing ran at Node’s default cost. | Fixed: scrypt at an OWASP setting (N=2^15, p=3). |
+| S6 | Low | The dashboard passed `..` in paths on, and sent no page policy or framing headers. | Fixed. The policy still allows inline scripts, which Next.js needs. |
+| S7 | Low | The API allowed browsers on any site. | Fixed: none in production. |
+| S8 | Low | Client message text was written to the server log. | Fixed: only which message it was. |
+| S9 | Low | The offline PIN is a SHA-256 hash in the phone’s secure store. | Kept as it is. |
 
 **Dependencies** (npm audit, runtime packages):
 - Backend: 1 moderate issue, in `serveStatic`, which the API doesn't use.
-- App: 25 moderate issues, all in build and test tooling that doesn't ship.
+- App: 36 (24 moderate, 12 high). The ones traced are in build tools, or in a part of the icon library the app doesn't use.
 - Dashboard: none.
 
 ## Code
@@ -48,11 +63,11 @@ A read-only review of all four repos at their latest local commits: the backend 
 - **Backend (very good).**
   - The layers hold everywhere: no model calls a service, and no controller touches a model.
   - No `any` and no suppressed type errors. The API contract generates both apps' types.
-  - 199 tests run against real Postgres.
-  - *Gap:* only 12 indexes. `order_parts.order_id`, `payments`, `sessions` and `orders.client_id` have none; add them in one migration before about 50 boutiques.
+  - 216 tests run against real Postgres.
+  - The main foreign keys now have indexes, and the bills and orders lists stay small as a boutique grows.
 - **App (good, one risk).**
   - Its own components, translation keys everywhere, and pseudo-language tests.
-  - *Risk:* `src/api/demo.ts` (1,507 lines) re-implements the backend for the preview. The 88 Jest tests run against it, so they can pass while the real backend differs; only 3 end-to-end journeys use the real server. *Fix:* run the scenarios against the real backend in CI, or cut the stand-in down to sample data.
+  - *Risk:* `src/api/demo.ts` (1,507 lines) re-implements the backend for the preview. The 92 Jest tests run against it, so they can pass while the real backend differs; only 3 end-to-end journeys use the real server. *Fix:* run the scenarios against the real backend in CI, or cut the stand-in down to sample data. It no longer ships inside the real app.
 - **Dashboard (good, small).** Its session logic is unit-tested. It has no CI until its repo exists.
 - **Across repos.** Copy scripts keep API types, wording, tokens and the architecture notes in step. Only the backend's CI checks freshness (see A7).
 
@@ -84,7 +99,7 @@ A read-only review of all four repos at their latest local commits: the backend 
 
 ## How this was checked
 
-- **Read-only, at the latest local commits.** Nothing since Milestone 10 is pushed.
+- **15 December: read-only, at the latest local commits.** Nothing since Milestone 10 is pushed.
 - **What was covered:**
   - the source;
   - the 17 migrations and their security policies;
@@ -94,5 +109,5 @@ A read-only review of all four repos at their latest local commits: the backend 
   - an `npm audit` of each repo;
   - a scan for committed secrets;
   - the end-to-end screenshots.
-- **Test counts** come from the last full runs, 10–11 December.
-- **Not run:** a load test or a penetration test. S1–S3 come from reading the code.
+- **22 December: audited again, line by line.** Each server finding got a test, or a simulation, that showed the problem before it was fixed. All tests, and the 5 end-to-end journeys on the real backend, ran after the fixes.
+- **Not run:** a load test or a penetration test. Nothing has met the real SMS, push or WhatsApp services.

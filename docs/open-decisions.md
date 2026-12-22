@@ -1,6 +1,6 @@
 # Open decisions
 
-Every decision AlterNote is still waiting on, in one place: 141 items by area. Settled decisions live in `.claude/skills/alternote-architecture/decisions.md`; an answered item moves there and leaves this file.
+Every decision AlterNote is still waiting on, in one place: 139 items by area. Settled decisions live in `.claude/skills/alternote-architecture/decisions.md`; an answered item moves there and leaves this file.
 
 **How to answer:**
 - By ID: "SEC-1 yes", "OR-7: no, make it 60 days".
@@ -15,14 +15,14 @@ Every decision AlterNote is still waiting on, in one place: 141 items by area. S
 The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-12.md` (report: https://claude.ai/artifact/MVUBskG3oskkQknx4EdTGa).
 
 ## Start here: the ten that matter most
-1. **SEC-1:** cap SMS codes before MSG91 goes live.
+1. **SEC-1:** set MSG91's daily limit and choose a bot check for signup before SMS goes live.
 2. **W1–W3:** WhatsApp opt-in, the auto-answer, Tech Provider timing. These unblock the last code.
 3. **RP-1:** push the work that exists only in this container.
 4. **SI-1:** build Google sign-in for owners.
 5. **A4:** Supabase Storage instead of AWS S3.
 6. **A7:** one repo instead of three.
 7. **QA-1:** test the app against the real backend.
-8. **BI-1:** a CA checks the GST slabs.
+8. **BI-1, BI-15:** a CA checks the GST slabs, and the rate on merged bills.
 9. **PL-1:** final prices.
 10. **AC-1:** which accounts to open, and when.
 
@@ -34,14 +34,9 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - The web dashboard keeps its split with the app for the pilot.
 
 ## SEC: security (from the health check)
-- **SEC-1** · Yours · SMS cost abuse: `/auth/otp` texts any number for signup, with no per-IP or daily cap. *Before MSG91 goes live: an IP and daily cap in Postgres, a free bot check (such as Cloudflare Turnstile) on signup, and MSG91's daily limit.*
-- **SEC-2** · Yours · Five wrong passwords lock a staff member's password sign-in for 10 minutes, and anyone who knows the number can repeat it. *Key the lock on phone plus IP address, or add a growing delay.*
-- **SEC-3** · Yours · No general rate limiting. *Same mechanism as SEC-1.*
-- **SEC-4** · Yours · Sign-in reveals which numbers are registered (it answers faster for unknown ones). *Check a dummy hash.*
-- **SEC-5** · Yours · scrypt runs at Node's default cost. *Raise N to 2^17, or move to argon2id.*
-- **SEC-6** · Yours · The dashboard forwards `..` in paths, and sends no CSP or frame-ancestors headers. *Reject `..` and add the headers.*
-- **SEC-7** · Yours · The API allows any origin. *Restrict it to the dashboard and the preview before launch.*
-- **SEC-8** · Yours · In WhatsApp log mode, client message text reaches the server log. *Log the message key only.*
+SEC-2 to SEC-8 are fixed (B25).
+
+- **SEC-1** · Yours · SMS codes now have limits: 30 an hour per address, 10 a day per number, 500 a day for new numbers in all (`SIGNUP_CODES_A_DAY`). What is left needs you. *Before MSG91 goes live: set MSG91's own daily limit, and add a free bot check (such as Cloudflare Turnstile) on signup.*
 - **SEC-9** · Built · The offline PIN is a SHA-256 hash in the phone's secure store. *Keep.*
 
 ## W: WhatsApp (blocks the last code)
@@ -70,6 +65,8 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - **SI-9** · Built · The account sheet holds language, switching boutique and signing out.
 - **SI-10** · Later · Changing your own name or PIN in the app.
 - **SI-11** · Built · Onboarding after signup sits behind its own guard, remembered on the phone until the app closes.
+- **SI-12** · Built · The app asks for the PIN again after 5 minutes in the background. A half-filled form is lost then. *Keep 5 minutes; keep the form if staff complain.*
+- **SI-13** · Built · Wrong passwords: every 5 make that number wait at that address, 10 minutes at first and twice as long each time. 200 in a day, from anywhere, pause the number until the day ends. *Keep.*
 
 ## CL: clients, measurements, roles
 - **CL-1** · Built · Erasing a client's data is Admin-only (`clients.erase`), and works even after the client was deleted.
@@ -79,6 +76,7 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - **CL-5** · Built · Body measurements are lengths only (no choice lists).
 - **CL-6** · Built · A save that lost a race reloads the winner's version, with a note that doesn't name who saved (orders do name them).
 - **CL-7** · Built · Register rows show the nearest delivery of the client's orders in work.
+- **CL-8** · Built · Erasing is refused while the client has orders in work. It clears their orders and messages too; team chats, and reasons kept in the audit log, stay as people typed them. *Keep.*
 
 ## OR: orders
 - **OR-1** · Yours · Q36: stage on the whole order (as built) or on each part. *Keep it per order for the pilot.*
@@ -94,6 +92,7 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - **OR-11** · Built · Roles without money book without prices.
 - **OR-12** · Built · Orders record who changed them last, so a late save can name them.
 - **OR-13** · Built · Alterations share the orders table, with their own ALT numbers.
+- **OR-14** · Built · The orders list holds what is in work and what changed in the last 30 days; older orders come through search or the client's card. *Keep.*
 
 ## BI: bills and money
 - **BI-1** · Yours · Q14: a CA confirms the GST slabs for garments before launch. *Book one before the pilot.*
@@ -110,6 +109,8 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - **BI-12** · Built · Bill PDFs and UPI QR codes are made on the phone. Server-side PDFs were the proposal; see AR-6.
 - **BI-13** · Yours · Razorpay: when it comes back. *After the pilot, before plans start charging.*
 - **BI-14** · Later · A "payment received" message to the client (needs Razorpay).
+- **BI-15** · Yours · Merging two bills with different GST rates: the earlier bill's garments take the new bill's rate. *Ask the CA before the pilot.*
+- **BI-16** · Built · One amount is ₹1 crore at most; a bigger balance is paid in parts. *Keep.*
 
 ## PL: plans and trial
 - **PL-1** · Yours · Q44: final prices (Solo ₹499, Studio ₹799, Growth ₹1,499, Pro ₹2,499, Couture ₹3,999). *Confirm before launch.*
@@ -171,8 +172,7 @@ The health check behind the SEC, DB, QA, A and DS items is `docs/analysis-2026-1
 - **DS-2** · Yours · The dashboard's board is sparse at 1280 px. *Show more per card, or add a list view.*
 
 ## DB and QA: database and tests (from the health check)
-- **DB-1** · Yours · Add indexes on the main foreign keys (`order_parts.order_id`, `payments`, `sessions`, `orders.client_id`, …). *One migration, before about 50 boutiques.*
-- **QA-1** · Yours · The app's 88 tests run against a 1,507-line stand-in server, not the real backend. *Run the same scenarios against the real backend in CI.*
+- **QA-1** · Yours · The app's 92 tests run against a 1,500-line stand-in server, not the real backend. *Run the same scenarios against the real backend in CI.*
 - **QA-2** · Yours · The dashboard has no CI until its repo exists. *Add it with the repo.*
 
 ## A and AR: architecture

@@ -25,12 +25,13 @@ A staging copy, meaning a second Supabase project and Vercel preview deployments
 |---|---|---|
 | API (Vercel) | `DATABASE_URL` | Supabase's transaction pooler (port 6543) as `alternote_app.<project ref>`, the role the boutique lock applies to |
 | | `MIGRATE_DATABASE_URL` | Supabase's session pooler (port 5432) as the owner `postgres.<project ref>`; only for migrations, never given to the running API |
-| | `JWT_SECRET`, `WORKER_SECRET` | long random strings; the setup script makes them |
+| | `JWT_SECRET`, `WORKER_SECRET`, `WEB_SECRET` | long random strings; the setup script makes them |
+| | `SIGNUP_CODES_A_DAY` | the most signup SMS codes in a day, for all numbers together; 500 if not set |
 | | `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the Mumbai bucket and an IAM user that may only use it. No `S3_ENDPOINT` in production |
 | | `MSG91_AUTH_KEY`, `MSG91_FLOW_ID` | MSG91's key and the Flow that uses the DLT-approved template (the code is its `OTP` variable) |
 | | `SENTRY_DSN` | the alternote-api Sentry project |
 | | `OTP_MODE` | not set in production (`log` is refused there) |
-| Dashboard (Vercel) | `BACKEND_URL`, `NEXT_PUBLIC_SENTRY_DSN` | the API's address; the alternote-web Sentry project |
+| Dashboard (Vercel) | `BACKEND_URL`, `NEXT_PUBLIC_SENTRY_DSN`, `WEB_SECRET` | the API's address; the alternote-web Sentry project; the same secret as the API's. Without it, the API's limits count all dashboard visitors as one |
 | App (EAS) | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SENTRY_DSN` | the API's address and the alternote-app Sentry project, in the `preview` and `production` environments on expo.dev |
 
 The code reads `S3_*`, not `AWS_*`, names, because hosts keep those for themselves. The setup script keeps every value in `alternote_backend/.env.production`, which is git-ignored. Keep a copy in the owner's password manager.
